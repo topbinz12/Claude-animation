@@ -1,0 +1,196 @@
+{
+  "name": "topbinz-video-studio",
+  "owner": {
+    "name": "topbinz12"
+  },
+  "description": "Every repo with Claude skills from the '25 GitHub repos for animated videos' doc, as installable plugins.",
+  "plugins": [
+    {
+      "name": "animation-skills",
+      "source": {
+        "source": "github",
+        "repo": "artemnovitckii/claude-animation-skills"
+      },
+      "description": "#1 Claude Animation Skills: stick-figure, zach-d-films 3D, kurzgesagt, minecraft, low-poly, dan-koe, minimalistic-graphics, graph, map-route, breakdown."
+    },
+    {
+      "name": "stickman-video-director",
+      "source": {
+        "source": "github",
+        "repo": "kaomei/stickman-video-director"
+      },
+      "description": "#2 Stickman / whiteboard videos from notes or scripts.",
+      "strict": false,
+      "skills": [
+        "./skills/directing-stickman-videos"
+      ]
+    },
+    {
+      "name": "lemo-opuscar",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/lemomo-ai/lemo-opuscar.git",
+        "path": "plugin"
+      },
+      "description": "#3 Lemo Opuscar: short films made entirely in code."
+    },
+    {
+      "name": "mcp-for-blender",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/ahujasid/mcp-for-blender.git",
+        "path": "integrations/claude/mcp-for-blender"
+      },
+      "description": "#4 Control Blender (3D) from Claude. Needs Blender on your computer."
+    },
+    {
+      "name": "hyperframes",
+      "source": {
+        "source": "github",
+        "repo": "heygen-com/hyperframes"
+      },
+      "description": "#6 HyperFrames: HTML-to-video studio, ~450 blocks, slideshows, proven styles."
+    },
+    {
+      "name": "pixelfx",
+      "source": {
+        "source": "github",
+        "repo": "patch-gg/pixelfx"
+      },
+      "description": "#7 PixelFX: pixel-art effects and sprite animations."
+    },
+    {
+      "name": "cartoon-3d-shorts",
+      "source": {
+        "source": "github",
+        "repo": "mromidev/claude-animated-shorts"
+      },
+      "description": "#10 Cartoon 3D story shorts (2D characters in a 3D world).",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "remotion",
+      "source": {
+        "source": "github",
+        "repo": "remotion-dev/skills"
+      },
+      "description": "#11 Remotion: videos built in React code, captions, maps, rendering.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "manim",
+      "source": {
+        "source": "github",
+        "repo": "adithya-s-k/manim_skill"
+      },
+      "description": "#12 Manim: 3Blue1Brown-style math animation.",
+      "strict": false,
+      "skills": [
+        "./skills/"
+      ]
+    },
+    {
+      "name": "video-shotcraft",
+      "source": {
+        "source": "github",
+        "repo": "Vincentwei1021/video-shotcraft"
+      },
+      "description": "#13 Cinematic product videos of a website.",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "yue-music",
+      "source": {
+        "source": "github",
+        "repo": "multimodal-art-projection/YuE"
+      },
+      "description": "#15 YuE: AI songs and instrumentals (needs a GPU).",
+      "strict": false,
+      "skills": [
+        "./skills/yue2-music"
+      ]
+    },
+    {
+      "name": "earshot",
+      "source": {
+        "source": "github",
+        "repo": "Leonxlnx/earshot"
+      },
+      "description": "#17 Earshot: sound effects and real soundtracks."
+    },
+    {
+      "name": "rea-video",
+      "source": {
+        "source": "github",
+        "repo": "JuneYaooo/rea-video"
+      },
+      "description": "#18 Rea Video: break down how any video was made."
+    },
+    {
+      "name": "moneyprinterturbo",
+      "source": {
+        "source": "github",
+        "repo": "harry0703/MoneyPrinterTurbo"
+      },
+      "description": "#19 MoneyPrinterTurbo: auto video from a topic (needs API keys).",
+      "strict": false,
+      "skills": [
+        "./docs/skill"
+      ]
+    },
+    {
+      "name": "anatomy",
+      "source": {
+        "source": "github",
+        "repo": "wheresryan22/anatomy"
+      },
+      "description": "#20 Anatomy: isometric 'how it works' diagrams.",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    },
+    {
+      "name": "ace-step",
+      "source": {
+        "source": "github",
+        "repo": "ACE-Music/ACE-Step-1.5"
+      },
+      "description": "#21 ACE-Step: AI music, lyric videos, song covers (needs ACE-Step running).",
+      "strict": false,
+      "skills": [
+        "./.claude/skills/"
+      ]
+    },
+    {
+      "name": "openscreen",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/getopenscreen/openscreen.git",
+        "path": "plugin"
+      },
+      "description": "#24 OpenScreen: polished screen-recording demos."
+    },
+    {
+      "name": "srt-whiteboard-animation",
+      "source": {
+        "source": "github",
+        "repo": "geeklee/srt-whiteboard-animation"
+      },
+      "description": "#25 Whiteboard animation from subtitles.",
+      "strict": false,
+      "skills": [
+        "./"
+      ]
+    }
+  ]
+}
