@@ -1,0 +1,88 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="lib.js"></script><script src="chars.js"></script><script src="env.js"></script><script src="env2.js"></script>
+<script>
+const SON = { cols: ['#2f7fe0', '#2f7fe0'], hat: 'tuft', hatCol: '#3a2a22', belt: false };
+const GRAMPS = { cols: ['#7a4bc4', '#7a4bc4'], hat: 'none', belt: false };
+// grandpa's hair, glasses, moustache and the drooping face (left side of his face sags)
+function grampsExtras(ctx, x, y, s, flip=1){
+  ctx.save(); ctx.translate(x,y); ctx.scale(s*flip,s);
+  const hx=0, hy=-.765, hr=.19, lw=.017;
+  // grey side tufts
+  for (const sd of [-1,1]) { ellipse(ctx, hx+sd*hr*.92, hy-hr*.25, hr*.22, hr*.36, sd*.3); fillStroke(ctx,'#cfd3d8',lw); }
+  circle(ctx,hx,hy,hr); fillStroke(ctx,null,lw);
+  // forehead wrinkles
+  for (let i=0;i<2;i++){ ctx.beginPath(); ctx.moveTo(hx-.06,hy-.12-i*.025); ctx.quadraticCurveTo(hx,hy-.135-i*.025,hx+.06,hy-.12-i*.025); ctx.lineWidth=.008; ctx.strokeStyle=INK; ctx.stroke(); }
+  // glasses
+  for (const sd of [-1,1]) { circle(ctx,hx+sd*.072,hy-.005 + (sd>0?.012:0),.058); ctx.lineWidth=.011; ctx.strokeStyle=INK; ctx.stroke(); }
+  line(ctx,hx-.014,hy-.01,hx+.014,hy-.005,.011);
+  // moustache, tilted down on his right (viewer's right) side
+  ctx.save(); ctx.translate(hx,hy+.06); ctx.rotate(.18);
+  ctx.beginPath(); ctx.moveTo(-.07,.012); ctx.quadraticCurveTo(-.035,-.03,0,-.004); ctx.quadraticCurveTo(.035,-.03,.07,.012); ctx.quadraticCurveTo(0,.02,-.07,.012); fillStroke(ctx,'#cfd3d8',.01);
+  ctx.restore();
+  // drooping mouth: flat on one side, sagging on the other
+  ctx.beginPath(); ctx.moveTo(hx-.05,hy+.105); ctx.quadraticCurveTo(hx+.01,hy+.11,hx+.06,hy+.15); ctx.lineWidth=.014; ctx.strokeStyle=INK; ctx.lineCap='round'; ctx.stroke();
+  ctx.restore();
+}
+function drawGramps(ctx, x, y, s, flip=1){
+  drawStick(ctx, Object.assign({}, GRAMPS, { x, y, s, flip, shadow:false,
+    arms:{ L:[.35,-.2], R:[.15,-.05] }, legs:{ L:[.1,-.04], R:[.1,-.04] },
+    face:{ eyesR:'half', eyes:'normal', mouth:'none', brow:false, look:[0,.2] } }));
+  grampsExtras(ctx,x,y,s,flip);
+}
+function drawScreamSon(ctx, x, y, s){
+  ctx.save(); ctx.translate(x, y-.765*s); ctx.globalAlpha=.95;
+  burst(ctx,0,0,s*.52,14,'#ff4a3d',4,.62); burst(ctx,0,0,s*.33,12,'#ffd23a',6,.6); ctx.restore();
+  drawStick(ctx, Object.assign({}, SON, { x, y, s, shadow:false, arms:{L:[2.6,.25],R:[2.6,.25]}, armLen:1.05,
+    legs:{L:[.9,-1.8],R:[.9,-1.8]}, headTilt:-.12, face:{ eyes:'squint', mouth:'scream', browAng:-.35 } }));
+}
+function fastPills(ctx, x, y, size, gap){
+  const L=[['F','#e8352e'],['A','#f2a52a'],['S','#2f7fe0'],['T','#3fa35b']];
+  L.forEach(([c,col],i)=>{ const cx=x+i*gap; rrect(ctx,cx-size/2,y-size/2,size,size,size*.22); fillStroke(ctx,col,size*.07); text(ctx,c,cx,y+size*.04,size*.66,'#fff',INK,0); });
+}
+function bigText(ctx,str,x,y,size,fill='#fff',align='center'){
+  ctx.save(); ctx.shadowColor='rgba(0,0,0,.5)'; ctx.shadowBlur=size*.25; ctx.shadowOffsetY=size*.08;
+  text(ctx,str,x,y,size,fill,'#111',size*.2,'Poppins',700,align); ctx.shadowColor='transparent';
+  text(ctx,str,x,y,size,fill,'#111',0,'Poppins',700,align); ctx.restore();
+}
+function grade(ctx,w,h){ const g=ctx.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.75); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(10,5,20,.35)'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h); }
+function inset(ctx, cx, cy, r){ // round inset with grandpa's face close up
+  ctx.save(); circle(ctx,cx,cy,r); ctx.fillStyle='#fff7e0'; ctx.fill(); ctx.clip();
+  drawKitchenBg(ctx, cx, cy, r*2.4, 'blur(4px)');
+  drawGramps(ctx, cx, cy+r*2.05, r*2.6);
+  ctx.restore(); circle(ctx,cx,cy,r); ctx.lineWidth=r*.07; ctx.strokeStyle='#fff'; ctx.stroke(); ctx.lineWidth=r*.025; ctx.strokeStyle=INK; ctx.stroke();
+}
+// kitchen drawn in its 1080x1920 world, scaled into a box
+function drawKitchenBg(ctx, cx, cy, h, filter){
+  ctx.save(); const k=h/1920; ctx.translate(cx,cy); ctx.scale(k,k); ctx.translate(-540,-960);
+  const T=ctx.getTransform(); const oldApply=window.applyCam;
+  window.applyCam=(c,cam)=>{ c.setTransform(T); };
+  ctx.filter=filter||'none'; drawKitchen(ctx,{x:540,y:960,z:1},2,{floor:1150});
+  window.applyCam=oldApply; ctx.restore();
+}
+
+// ---------- 16:9 thumbnail ----------
+function wide(){
+  const c=document.getElementById('wide').getContext('2d'); const w=1280,h=720;
+  c.save(); c.translate(0,0); drawKitchenBg(c, 640, 560, 2300, 'blur(7px)'); c.restore();
+  drawScreamSon(c, 400, 1080, 900);
+  inset(c, 1020, 430, 215);
+  label(c,'face droop?',1020,690,34,'#e8352e');
+  grade(c,w,h);
+  bigText(c,'ACT',60,105,104,'#fff','left');
+  fastPills(c,330,95,104,118);
+}
+// ---------- 9:16 cover ----------
+function tall(){
+  const c=document.getElementById('tall').getContext('2d'); const w=1080,h=1920;
+  drawKitchenBg(c,540,1000,2100,'blur(7px)');
+  drawScreamSon(c, 540, 1720, 1200);
+  inset(c, 790, 1250, 230);
+  label(c,'face droop?',790,1530,44,'#e8352e');
+  grade(c,w,h);
+  bigText(c,'ACT',540,250,140);
+  fastPills(c,540-1.5*165,400,130,165);
+}
+document.fonts.load('700 40px Poppins').then(()=>{ wide(); tall(); window.DONE=true; });
+</script></body></html>
