@@ -1,0 +1,1 @@
+{"key": "Check breathing for ten seconds.|af_heart|1.0", "words": [{"w": "Check", "s": 0.3, "e": 0.525}, {"w": "breathing", "s": 0.525, "e": 0.9}, {"w": "for", "s": 0.9, "e": 1.025}, {"w": "ten", "s": 1.025, "e": 1.275}, {"w": "seconds", "s": 1.275, "e": 2.0}, {"w": ".", "s": 2.0, "e": 2.15}]}

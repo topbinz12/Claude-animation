@@ -1,0 +1,19 @@
+{
+  "title": "S2E3 fainting",
+  "vo_at": 3.4,
+  "gap": 0.24,
+  "tail": 0.5,
+  "endcard": 2.6,
+  "lines": [
+    "Stay calm. Most people wake up within thirty seconds.",
+    "Gently shake their shoulders. Ask loudly: are you okay?",
+    "No answer? Shout for help. Tilt the head back, lift the chin.",
+    "Check breathing for ten seconds.",
+    {
+      "text": "Breathing? Keep them on their back, and raise their legs.",
+      "pre": 0.4
+    },
+    "Not breathing, or not awake in a minute? Call emergency services.",
+    "Save this before your next festival."
+  ]
+}

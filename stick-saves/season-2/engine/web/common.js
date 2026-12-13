@@ -42,6 +42,12 @@ function tracker(ctx, steps, active, lt, a = 1, style = 'tiles', y = 225) {
     const f = (active + clamp(p)) / n; rrect(ctx, x0, y - 14, Math.max(28, (x1 - x0) * f), 28, 14); fillStroke(ctx, steps[Math.min(active, n - 1)][2], 5);
     label(ctx, steps[active][1], 540, y + 62, 34, steps[active][2], clamp(p)); ctx.restore(); return;
   }
+  if (style === 'side') {
+    steps.forEach(([n0, sub, col], i) => { const yy = y + i * 108, on = i === active, done = i < active, r = on ? 44 * p : 32;
+      ctx.save(); ctx.globalAlpha = a * (on || done ? 1 : .6); circle(ctx, 86, yy, r); fillStroke(ctx, on ? col : done ? '#3fb35b' : '#ffffff', 6); text(ctx, done ? '' : n0, 86, yy + 3, r * 1.1, on ? '#fff' : INK); ctx.restore();
+      if (done) badge(ctx, 86, yy, 26, 'check', a); if (on) { ctx.save(); ctx.textAlign = 'left'; ctx.font = '700 36px Poppins'; const w = ctx.measureText(sub).width + 40; rrect(ctx, 140, yy - 30, w * clamp(p), 60, 30); fillStroke(ctx, col, 4); ctx.globalAlpha = a * clamp(p); text(ctx, sub, 140 + w / 2, yy + 2, 36, '#fff'); ctx.restore(); } });
+    ctx.restore(); return;
+  }
   steps.forEach(([n0, sub, col], i) => {
     const x = 540 + (i - (n - 1) / 2) * (style === 'dots' ? 150 : 160), on = i === active, done = i < active;
     ctx.save(); ctx.globalAlpha = a * (on || done ? 1 : .55);

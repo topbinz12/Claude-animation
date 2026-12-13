@@ -128,3 +128,42 @@ function drawPark(ctx, cam, t, o = {}) {
   if (o.swing !== false) drawSwing(ctx, o.swingX || 900, fy + 40, 480, t, o.swingOn == null ? 1 : o.swingOn);
   if (o.bench) drawBench(ctx, o.bench[0], o.bench[1], o.bench[2] || 420);
 }
+
+// festival at sunset: purple-orange sky, stage with truss + light beams, crowd silhouettes, bunting, grass. fy = ground line
+function drawFestival(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1000, beat = o.beat == null ? t * 124 / 60 : o.beat;
+  applyCam(ctx, cam, .3);
+  const g = ctx.createLinearGradient(0, -700, 0, fy); g.addColorStop(0, '#4a2f9e'); g.addColorStop(.55, '#ff7a59'); g.addColorStop(1, '#ffd27a'); ctx.fillStyle = g; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  circle(ctx, 300, fy - 330, 150); ctx.fillStyle = '#ffb347'; ctx.fill(); circle(ctx, 300, fy - 330, 110); ctx.fillStyle = '#ffd27a'; ctx.fill();
+  for (let i = 0; i < 14; i++) { const R = rng(i + 3); circle(ctx, -400 + R() * 2000, -500 + R() * 600, 3 + R() * 3); ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fill(); }
+  applyCam(ctx, cam, .55);
+  // stage
+  const sx = 640, sy = fy - 220, sw = 1100;
+  rrect(ctx, sx - sw / 2, sy - 520, sw, 520, 10); fillStroke(ctx, '#2a1f45', 8);
+  for (let k = 0; k < 2; k++) { const lx = sx - sw / 2 + 20 + k * (sw - 40); line(ctx, lx, sy, lx, sy - 600, 14, '#8a93a6'); }
+  line(ctx, sx - sw / 2, sy - 590, sx + sw / 2, sy - 590, 16, '#8a93a6');
+  for (let i = 0; i < 10; i++) { const x0 = sx - sw / 2 + i * sw / 10; line(ctx, x0, sy - 600, x0 + sw / 20, sy - 580, 5, '#8a93a6'); line(ctx, x0 + sw / 20, sy - 580, x0 + sw / 10, sy - 600, 5, '#8a93a6'); }
+  rrect(ctx, sx - 260, sy - 500, 520, 90, 20); fillStroke(ctx, '#ff5fa8', 7); text(ctx, 'STICK FEST', sx, sy - 452, 62, '#fff', INK, 8);
+  for (const sd of [-1, 1]) { rrect(ctx, sx + sd * 430 - 70, sy - 300, 140, 300, 12); fillStroke(ctx, '#1a1426', 6); for (const yy of [-230, -110]) { circle(ctx, sx + sd * 430, sy + yy, 46 + 3 * Math.max(0, Math.sin(beat * Math.PI * 2))); fillStroke(ctx, '#3a2f55', 6); } }
+  // light beams
+  ctx.save(); ctx.globalCompositeOperation = 'screen';
+  ['#ff5fa8', '#5fd3ff', '#ffd23a', '#7dff8a'].forEach((col, i) => { const a = Math.sin(t * .9 + i * 1.7) * .5, x0 = sx - 390 + i * 260, y0 = sy - 560; ctx.save(); ctx.translate(x0, y0); ctx.rotate(a); ctx.globalAlpha = .28; const bg = ctx.createLinearGradient(0, 0, 0, 1300); bg.addColorStop(0, col); bg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = bg; path(ctx, [[-14, 0], [14, 0], [170, 1300], [-170, 1300]]); ctx.fill(); ctx.restore(); });
+  ctx.restore();
+  rrect(ctx, sx - sw / 2 - 30, sy - 10, sw + 60, 60, 8); fillStroke(ctx, '#3a2f55', 6);
+  applyCam(ctx, cam, .8);
+  // crowd silhouettes, bouncing on the beat
+  const R2 = rng(9);
+  for (let row = 0; row < 2; row++) for (let i = 0; i < 16; i++) {
+    const x = -500 + i * 150 + row * 75 + R2() * 40, by = fy - 120 + row * 70, b = Math.abs(Math.sin((beat + R2()) * Math.PI)) * 18 * (o.crowd == null ? 1 : o.crowd), up = R2() > .55;
+    ctx.fillStyle = row ? '#3a2558' : '#2a1b40';
+    rrect(ctx, x - 34, by - 150 - b, 68, 150, 30); ctx.fill(); circle(ctx, x, by - 185 - b, 34); ctx.fill();
+    if (up) { line(ctx, x - 26, by - 135 - b, x - 50, by - 230 - b - b * .5, 14, ctx.fillStyle); line(ctx, x + 26, by - 135 - b, x + 50, by - 230 - b - b * .5, 14, ctx.fillStyle); }
+  }
+  applyCam(ctx, cam, 1);
+  ctx.fillStyle = '#4caf50'; ctx.fillRect(-1600, fy - 40, 4300, 2600); line(ctx, -1600, fy - 40, 2700, fy - 40, 6);
+  const R = rng(5); ctx.strokeStyle = 'rgba(20,80,20,.35)'; ctx.lineWidth = 5; for (let i = 0; i < 80; i++) { const gx = -1200 + R() * 3400, gy = fy + R() * 1500; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx - 8, gy - 20); ctx.moveTo(gx, gy); ctx.lineTo(gx + 8, gy - 18); ctx.stroke(); }
+  // bunting across the top
+  if (o.bunting !== false) { ctx.beginPath(); ctx.moveTo(-200, 120); ctx.quadraticCurveTo(540, 300, 1280, 120); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+    const cols = ['#ff5fa8', '#ffd23a', '#5fd3ff', '#7dff8a']; for (let i = 0; i < 12; i++) { const k = i / 11, x = lerp(-200, 1280, k), y = (1 - k) * (1 - k) * 120 + 2 * (1 - k) * k * 300 + k * k * 120; path(ctx, [[x - 30, y], [x + 30, y], [x + Math.sin(t * 3 + i) * 4, y + 70]]); fillStroke(ctx, cols[i % 4], 5); } }
+}
+function cooler(ctx, x, y, s) { rrect(ctx, x - s * .5, y - s * .5, s, s * .5, s * .06); fillStroke(ctx, '#2f7fe0', s * .03); rrect(ctx, x - s * .54, y - s * .6, s * 1.08, s * .14, s * .05); fillStroke(ctx, '#ffffff', s * .03); }
