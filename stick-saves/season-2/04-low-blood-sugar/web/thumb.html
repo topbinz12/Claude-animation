@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../engine/web/lib.js"></script><script src="../../engine/web/chars.js"></script><script src="../../engine/web/env.js"></script><script src="../../engine/web/env2.js"></script><script src="../../engine/web/common.js"></script><script src="../../engine/web/sets.js"></script>
+<script>window.WORDS = []; window.LINES = []; window.END = 30; window.TOTAL = 32;</script><script src="shots.js"></script>
+<script>
+// S2E4 cover: red PRICE-TAG sign hanging top-right, son screaming left, Dad slumped centre, CAN-shaped inset ("DIET?" crossed)
+function bg(ctx, cx, cy, h, blur) {
+  const off = document.createElement('canvas'); off.width = ctx.canvas.width; off.height = ctx.canvas.height; const o = off.getContext('2d');
+  const k = h / 1920; o.translate(cx, cy); o.scale(k, k); o.translate(-540, -960);
+  const T = o.getTransform(); const old = window.applyCam; window.applyCam = c => c.setTransform(T);
+  drawSupermarket(o, { x: 540, y: 960, z: 1 }, 1, { floor: 1000, sign: false }); window.applyCam = old;
+  ctx.save(); ctx.filter = blur ? `blur(${blur}px)` : 'none'; ctx.drawImage(off, 0, 0); ctx.restore();
+}
+function grade(ctx, w, h) { const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .35, w / 2, h / 2, Math.max(w, h) * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,5,20,.38)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); }
+function sonScream(ctx, x, y, s) {
+  ctx.save(); ctx.translate(x, y - .765 * s); burst(ctx, 0, 0, s * .5, 14, '#ff4a3d', 4, .62); burst(ctx, 0, 0, s * .32, 12, '#ffd23a', 6, .6); ctx.restore();
+  drawStick(ctx, C(SON, { x, y, s, shadow: false, arms: { L: [2.6, .25], R: [2.6, .25] }, armLen: 1.05, legs: { L: [.9, -1.8], R: [.9, -1.8] }, headTilt: .1, face: { eyes: 'squint', mouth: 'scream', browAng: -.35 } }));
+}
+function dadSlump(ctx, x, y, s) {
+  drawStick(ctx, C(DAD, { x, y: y + .2 * s, s, shadow: false, lean: .2, headTilt: .25, legs: { L: [2.05, -2.45], R: [2.05, -2.45] }, arms: { L: [.25, -.4], R: [.6, -.4] }, face: { eyes: 'spiral', mouth: 'o', browAng: .3 }, t: 1 }));
+  for (let i = 0; i < 3; i++) sweat(ctx, x + [-.2, .22, .05][i] * s + .12 * s, y - [.62, .58, .78][i] * s, s * .035, 1);
+}
+function priceTag(ctx, x, y, w, l1, l2, size, rot) {
+  const h = w * .62; ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  line(ctx, -w * .62, -h * .9, -w * .5, 0, w * .012); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = w * .05; ctx.shadowOffsetY = w * .02;
+  const shape = () => path(ctx, [[-w * .5, 0], [-w * .3, -h / 2], [w * .5, -h / 2], [w * .5, h / 2], [-w * .3, h / 2]]);
+  shape(); ctx.fillStyle = '#e8352e'; ctx.fill(); ctx.shadowColor = 'transparent'; shape(); fillStroke(ctx, '#e8352e', w * .02);
+  circle(ctx, -w * .36, 0, w * .035); fillStroke(ctx, '#fff', w * .012);
+  for (const [s, yy, c] of [[l1, -size * .52, '#ffffff'], [l2, size * .58, '#ffd23a']]) { text(ctx, s, w * .08, yy, size, c, INK, size * .15); text(ctx, s, w * .08, yy, size, c, INK, 0); }
+  ctx.restore();
+}
+function canInset(ctx, cx, cy, w, rot) {
+  const h = w * 1.8; ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = w * .1; ctx.shadowOffsetY = w * .04;
+  rrect(ctx, -w / 2, -h / 2, w, h, w * .16); ctx.fillStyle = '#dfe4ec'; ctx.fill(); ctx.shadowColor = 'transparent';
+  rrect(ctx, -w / 2, -h / 2, w, h, w * .16); fillStroke(ctx, '#dfe4ec', w * .04);
+  rrect(ctx, -w / 2, -h / 2, w, h * .13, w * .1); fillStroke(ctx, '#b9c0cc', w * .04);
+  text(ctx, 'DIET', 0, -h * .08, w * .34, '#fff', INK, w * .05); text(ctx, '0 g sugar', 0, h * .12, w * .14, '#55607a');
+  ctx.restore(); noStamp(ctx, cx, cy, w * .82, 1, -.3);
+}
+function wide() {
+  const c = document.getElementById('wide').getContext('2d');
+  bg(c, 640, 300, 1700, 6);
+  sonScream(c, 230, 1080, 820);
+  dadSlump(c, 700, 700, 560);
+  grade(c, 1280, 720);
+  canInset(c, 1120, 480, 160, .1);
+  priceTag(c, 950, 150, 430, 'SUGAR', 'CRASH!', 58, .06);
+}
+function tall() {
+  const c = document.getElementById('tall').getContext('2d');
+  bg(c, 540, 860, 2200, 11);
+  sonScream(c, 330, 2250, 1250);
+  dadSlump(c, 790, 1280, 860);
+  grade(c, 1080, 1920);
+  canInset(c, 900, 1700, 180, .1);
+  priceTag(c, 600, 380, 700, 'SUGAR', 'CRASH!', 96, .06);
+}
+document.fonts.load('700 40px Poppins').then(() => { wide(); tall(); window.DONE = true; });
+</script></body></html>

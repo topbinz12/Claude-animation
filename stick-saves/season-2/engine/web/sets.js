@@ -167,3 +167,76 @@ function drawFestival(ctx, cam, t, o = {}) {
     const cols = ['#ff5fa8', '#ffd23a', '#5fd3ff', '#7dff8a']; for (let i = 0; i < 12; i++) { const k = i / 11, x = lerp(-200, 1280, k), y = (1 - k) * (1 - k) * 120 + 2 * (1 - k) * k * 300 + k * k * 120; path(ctx, [[x - 30, y], [x + 30, y], [x + Math.sin(t * 3 + i) * 4, y + 70]]); fillStroke(ctx, cols[i % 4], 5); } }
 }
 function cooler(ctx, x, y, s) { rrect(ctx, x - s * .5, y - s * .5, s, s * .5, s * .06); fillStroke(ctx, '#2f7fe0', s * .03); rrect(ctx, x - s * .54, y - s * .6, s * 1.08, s * .14, s * .05); fillStroke(ctx, '#ffffff', s * .03); }
+
+// supermarket aisle: cream wall, strip lights, hanging aisle sign, a long shelf of products, glossy grey floor. fy = floor line
+const PROD_COLS = ['#e8352e', '#2f7fe0', '#ffd23a', '#2fb3a1', '#ff8a3d', '#ff5fa8', '#7a4bc4', '#3fa35b', '#ffffff'];
+function sCan(ctx, x, y, s, col, lab) {   // y = bottom
+  rrect(ctx, x - s * .28, y - s, s * .56, s, s * .08); fillStroke(ctx, col, s * .05);
+  rrect(ctx, x - s * .28, y - s, s * .56, s * .12, s * .05); fillStroke(ctx, '#d7dbe3', s * .05);
+  if (lab) text(ctx, lab, x, y - s * .48, s * .2, '#fff', INK, s * .04); else { ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fillRect(x - s * .28 + s * .03, y - s * .62, s * .5, s * .16); }
+}
+function sBottle(ctx, x, y, s, col) {
+  path(ctx, [[x - s * .22, y], [x - s * .22, y - s * .6], [x - s * .08, y - s * .78], [x - s * .08, y - s * .95], [x + s * .08, y - s * .95], [x + s * .08, y - s * .78], [x + s * .22, y - s * .6], [x + s * .22, y]]); fillStroke(ctx, col, s * .05);
+  ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fillRect(x - s * .2, y - s * .45, s * .4, s * .18);
+}
+function sBox(ctx, x, y, w, h, col) { rrect(ctx, x - w / 2, y - h, w, h, w * .06); fillStroke(ctx, col, Math.max(3, w * .04)); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fillRect(x - w * .35, y - h * .7, w * .7, h * .2); }
+function sBag(ctx, x, y, s, col) {
+  path(ctx, [[x - s * .35, y], [x - s * .3, y - s * .85], [x + s * .3, y - s * .85], [x + s * .35, y]]); fillStroke(ctx, col, s * .05);
+  for (let i = 0; i < 5; i++) line(ctx, x - s * .3 + i * s * .15, y - s * .85, x - s * .3 + i * s * .15, y - s * .78, s * .03);
+  circle(ctx, x, y - s * .42, s * .14); ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fill();
+}
+function juiceBox(ctx, x, y, s) { rrect(ctx, x - s * .3, y - s, s * .6, s, s * .05); fillStroke(ctx, '#ff8a3d', s * .05); path(ctx, [[x - s * .3, y - s], [x, y - s * 1.15], [x + s * .3, y - s]]); fillStroke(ctx, '#ffd23a', s * .05); circle(ctx, x, y - s * .5, s * .16); fillStroke(ctx, '#ffb347', s * .03); line(ctx, x + s * .12, y - s * 1.08, x + s * .2, y - s * 1.35, s * .05, '#ff5fa8'); }
+function sweetsBag(ctx, x, y, s) { sBag(ctx, x, y, s, '#ff5fa8'); for (const [dx, dy, c] of [[-.08, -.45, '#ffd23a'], [.07, -.4, '#2fb3a1'], [0, -.5, '#e8352e']]) { circle(ctx, x + dx * s, y + dy * s, s * .06); fillStroke(ctx, c, s * .02); } }
+function sandwich(ctx, x, y, s, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  path(ctx, [[-s * .5, s * .25], [s * .5, s * .25], [0, -s * .45]]); fillStroke(ctx, '#f6d28b', s * .05);
+  path(ctx, [[-s * .42, s * .14], [s * .42, s * .14], [s * .3, s * .06], [-s * .3, s * .06]]); fillStroke(ctx, '#6cc35a', s * .03);
+  path(ctx, [[-s * .4, s * .25], [s * .4, s * .25], [s * .36, s * .17], [-s * .36, s * .17]]); fillStroke(ctx, '#e8352e', s * .03);
+  ctx.restore();
+}
+function trolley(ctx, x, y, s, flip = 1) {   // y = floor
+  ctx.save(); ctx.translate(x, y); ctx.scale(flip, 1);
+  path(ctx, [[-s * .5, -s * .85], [s * .45, -s * .85], [s * .35, -s * .35], [-s * .42, -s * .35]]); ctx.fillStyle = 'rgba(200,210,225,.35)'; ctx.fill();
+  ctx.strokeStyle = '#8a93a6'; ctx.lineWidth = s * .015;
+  for (let i = 1; i < 8; i++) { const k = i / 8; ctx.beginPath(); ctx.moveTo(lerp(-s * .5, s * .45, k), -s * .85); ctx.lineTo(lerp(-s * .42, s * .35, k), -s * .35); ctx.stroke(); }
+  for (let j = 1; j < 4; j++) { const k = j / 4; ctx.beginPath(); ctx.moveTo(lerp(-s * .5, -s * .42, k), lerp(-s * .85, -s * .35, k)); ctx.lineTo(lerp(s * .45, s * .35, k), lerp(-s * .85, -s * .35, k)); ctx.stroke(); }
+  path(ctx, [[-s * .5, -s * .85], [s * .45, -s * .85], [s * .35, -s * .35], [-s * .42, -s * .35]]); ctx.lineWidth = s * .03; ctx.strokeStyle = INK; ctx.stroke();
+  line(ctx, -s * .42, -s * .35, -s * .4, -s * .08, s * .03); line(ctx, s * .35, -s * .35, s * .3, -s * .08, s * .03); line(ctx, -s * .45, -s * .08, s * .35, -s * .08, s * .03);
+  line(ctx, -s * .5, -s * .85, -s * .62, -s * 1.0, s * .03); rrect(ctx, -s * .7, -s * 1.04, s * .16, s * .07, s * .03); fillStroke(ctx, '#e8352e', s * .02);
+  for (const wx of [-s * .36, s * .28]) { circle(ctx, wx, -s * .04, s * .045); fillStroke(ctx, '#3a3f4a', s * .02); }
+  ctx.restore();
+}
+function shelfUnit(ctx, x0, x1, fy, seed, kind = 'mix') {
+  const R = rng(seed);
+  rrect(ctx, x0, fy - 760, x1 - x0, 760, 10); fillStroke(ctx, '#dfe4ec', 7);
+  rrect(ctx, x0 - 10, fy - 800, x1 - x0 + 20, 50, 10); fillStroke(ctx, '#2f7fe0', 7);
+  for (const sy of [fy - 560, fy - 380, fy - 200, fy - 20]) {
+    let x = x0 + 30;
+    while (x < x1 - 60) {
+      const r = R(), col = PROD_COLS[Math.floor(R() * PROD_COLS.length)];
+      const k = kind === 'mix' ? (r < .3 ? 'can' : r < .55 ? 'bottle' : r < .8 ? 'box' : 'bag') : kind;
+      if (k === 'can') { sCan(ctx, x + 22, sy - 4, 84, col); x += 56; }
+      else if (k === 'bottle') { sBottle(ctx, x + 26, sy - 4, 150, col); x += 62; }
+      else if (k === 'box') { sBox(ctx, x + 40, sy - 4, 78, 120 + R() * 30, col); x += 86; }
+      else { sBag(ctx, x + 34, sy - 4, 110, col); x += 76; }
+    }
+    rrect(ctx, x0 - 8, sy - 4, x1 - x0 + 16, 30, 6); fillStroke(ctx, '#f2f4f8', 6);
+    for (let px = x0 + 50; px < x1 - 40; px += 170) { rrect(ctx, px, sy + 2, 56, 20, 4); ctx.fillStyle = '#ffd23a'; ctx.fill(); }
+  }
+}
+function drawSupermarket(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1000;
+  applyCam(ctx, cam, .4);
+  ctx.fillStyle = '#f4efe6'; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  ctx.fillStyle = '#e6dccd'; ctx.fillRect(-2000, fy - 1000, 5000, 18);
+  for (let i = -3; i < 7; i++) { rrect(ctx, i * 360 + 40, -180, 260, 34, 17); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.save(); ctx.globalAlpha = .25; rrect(ctx, i * 360 + 10, -196, 320, 66, 30); ctx.fillStyle = '#fffbe0'; ctx.fill(); ctx.restore(); }
+  if (o.sign !== false) { const sx = o.signX || 560; line(ctx, sx - 150, -160, sx - 150, 0, 5); line(ctx, sx + 150, -160, sx + 150, 0, 5); rrect(ctx, sx - 230, 0, 460, 110, 18); fillStroke(ctx, '#e8352e', 7); text(ctx, o.sign || 'DRINKS + SWEETS', sx, 58, 46, '#fff', INK, 7); }
+  applyCam(ctx, cam, .8);
+  shelfUnit(ctx, -900, 2000, fy - 10, o.seed || 11);
+  applyCam(ctx, cam, 1);
+  const g = ctx.createLinearGradient(0, fy, 0, fy + 1400); g.addColorStop(0, '#d9dde6'); g.addColorStop(1, '#eef0f5'); ctx.fillStyle = g; ctx.fillRect(-1600, fy, 4300, 2600);
+  ctx.strokeStyle = 'rgba(120,130,150,.25)'; ctx.lineWidth = 4; for (let i = -10; i < 22; i++) { ctx.beginPath(); ctx.moveTo(540 + (i * 200 - 540) * .35, fy); ctx.lineTo(540 + (i * 200 - 540) * 2.2, fy + 1600); ctx.stroke(); }
+  for (let j = 0; j < 6; j++) { const yy = fy + Math.pow(j / 6, 1.6) * 1500; line(ctx, -1600, yy, 2700, yy, 3, 'rgba(120,130,150,.25)'); }
+  ctx.save(); ctx.globalAlpha = .18; for (let i = -3; i < 7; i++) { rrect(ctx, i * 360 + 60, fy + 260, 200, 40, 20); ctx.fillStyle = '#ffffff'; ctx.fill(); } ctx.restore();
+  line(ctx, -1600, fy, 2700, fy, 6);
+}

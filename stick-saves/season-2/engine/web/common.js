@@ -48,6 +48,15 @@ function tracker(ctx, steps, active, lt, a = 1, style = 'tiles', y = 225) {
       if (done) badge(ctx, 86, yy, 26, 'check', a); if (on) { ctx.save(); ctx.textAlign = 'left'; ctx.font = '700 36px Poppins'; const w = ctx.measureText(sub).width + 40; rrect(ctx, 140, yy - 30, w * clamp(p), 60, 30); fillStroke(ctx, col, 4); ctx.globalAlpha = a * clamp(p); text(ctx, sub, 140 + w / 2, yy + 2, 36, '#fff'); ctx.restore(); } });
     ctx.restore(); return;
   }
+  if (style === 'tags') {   // price tags hanging from a string (supermarket)
+    ctx.beginPath(); ctx.moveTo(150, y - 70); ctx.quadraticCurveTo(540, y - 30, 930, y - 70); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+    steps.forEach(([n0, sub, col], i) => { const x = 540 + (i - (n - 1) / 2) * 200, on = i === active, done = i < active, sw = on ? Math.sin(lt * 5) * .12 * Math.exp(-lt * 1.5) : 0, k = on ? p : .8;
+      ctx.save(); ctx.globalAlpha = a * (on || done ? 1 : .6); ctx.translate(x, y - 52); ctx.rotate(sw); ctx.scale(k, k);
+      line(ctx, 0, -10, 0, 18, 4); path(ctx, [[-56, 18], [56, 18], [56, 118], [0, 146], [-56, 118]]); fillStroke(ctx, on ? col : done ? '#3fb35b' : '#ffffff', 6);
+      circle(ctx, 0, 36, 9); ctx.fillStyle = INK; ctx.fill(); text(ctx, done ? '' : n0, 0, 84, 56, on ? '#fff' : INK); ctx.restore();
+      if (done) badge(ctx, x, y + 30, 26, 'check', a); if (on) label(ctx, sub, x, y + 150, 34, col, a * clamp(p)); });
+    ctx.restore(); return;
+  }
   steps.forEach(([n0, sub, col], i) => {
     const x = 540 + (i - (n - 1) / 2) * (style === 'dots' ? 150 : 160), on = i === active, done = i < active;
     ctx.save(); ctx.globalAlpha = a * (on || done ? 1 : .55);

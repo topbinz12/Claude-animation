@@ -1,0 +1,16 @@
+{
+  "title": "S2E4 low blood sugar",
+  "vo_at": 3.7,
+  "gap": 0.24,
+  "tail": 0.5,
+  "endcard": 2.6,
+  "lines": [
+    "Sweaty, shaky, confused, and he has diabetes? His sugar is crashing.",
+    "Sit him down. Give him something sugary: juice, a fizzy drink, or sweets.",
+    {"text": "Most people get this wrong: diet drinks won't help. Zero sugar.", "pre": 0.3},
+    "Getting better? Give more sugary food, then a snack, like a sandwich.",
+    "Not improving? Call emergency services.",
+    "If he passes out, never put food or drink in his mouth.",
+    "Send this to the friend who always has sweets."
+  ]
+}
