@@ -1,0 +1,6 @@
+{
+  "name": "skill-ranker",
+  "version": "0.1.0",
+  "description": "Logs every skill you use and ranks all installed skills by real usage, GitHub stars and your own ratings, so you can see which ones earn their place and which just sit there.",
+  "author": { "name": "topbinz12" }
+}

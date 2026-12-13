@@ -1,0 +1,7 @@
+{
+  "_comment": "Source repos for skills installed by hand (no lock file records them). Keys are skill names or prefixes ending in '*'.",
+  "gsd-*": "gsd-build/get-shit-done",
+  "archify": "tt-a1i/archify",
+  "archify-pr": "tt-a1i/archify",
+  "fable-goal": "duncan-buildroom/freeskills"
+}

@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "Skill",
+        "hooks": [ { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/skill-ranker/scripts/log_hook.py\"", "timeout": 5 } ] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/skill-ranker/scripts/log_hook.py\"", "timeout": 5 } ] }
+    ],
+    "SessionStart": [
+      { "hooks": [ { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/skills/skill-ranker/scripts/sync_log.sh\" pull", "timeout": 60 } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/skills/skill-ranker/scripts/sync_log.sh\" push", "timeout": 60 } ] }
+    ]
+  }
+}
