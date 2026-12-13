@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(fonts/Poppins-Bold.ttf)}body{margin:0}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="lib.js"></script><script src="chars.js"></script><script src="env.js"></script><script src="env2.js"></script>
+<script>
+const load=s=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=s;});
+function shout(ctx,x,y,r,l1,l2,size){ ctx.save(); ctx.shadowColor='rgba(0,0,0,.35)'; ctx.shadowBlur=r*.08; ctx.shadowOffsetY=r*.03;
+  burst(ctx,x,y,r,14,'#ffffff',9,.8); ctx.restore(); burst(ctx,x,y,r,14,'#ffffff',9,.8);
+  for (const [s,dy] of [[l1,-.5],[l2,.62]]) { text(ctx,s,x,y+size*dy,size,'#e0392f',INK,size*.14); text(ctx,s,x,y+size*dy,size,'#e0392f',INK,0); } }
+function grade(ctx,w,h){ const g=ctx.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.75); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(10,5,20,.3)'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h); }
+// round inset: crop of the frame centred at (sx,sy) with radius sr, drawn at (cx,cy) radius r
+function inset(ctx,img,sx,sy,sr,cx,cy,r){ ctx.save(); circle(ctx,cx,cy,r); ctx.clip(); ctx.drawImage(img,sx-sr,sy-sr,sr*2,sr*2,cx-r,cy-r,r*2,r*2); ctx.restore();
+  circle(ctx,cx,cy,r); ctx.lineWidth=r*.07; ctx.strokeStyle='#fff'; ctx.stroke(); ctx.lineWidth=r*.025; ctx.strokeStyle=INK; ctx.stroke(); }
+function card(ctx,img,x,y,w){ const sx=220,sy=690,sw=860,sh=580,h=w*sh/sw;
+  ctx.save(); rrect(ctx,x,y,w,h,w*.06); ctx.clip(); ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h); ctx.restore();
+  rrect(ctx,x,y,w,h,w*.06); ctx.lineWidth=w*.03; ctx.strokeStyle='#fff'; ctx.stroke(); ctx.lineWidth=w*.01; ctx.strokeStyle=INK; ctx.stroke(); return h; }
+Promise.all([load('f4.3.png'),load('f18.6.png'),document.fonts.load('700 40px Poppins')]).then(([scream,aed])=>{
+  // 9:16 cover
+  let c=document.getElementById('tall').getContext('2d');
+  c.save(); c.filter='blur(10px)'; c.drawImage(aed,-300,0,1680,2987); c.restore();
+  { const t=document.createElement('canvas'); t.width=1080; t.height=1280; const tc=t.getContext('2d'); tc.drawImage(scream,0,0,1080,1280,0,0,1080,1280);
+    tc.globalCompositeOperation='destination-in'; const g=tc.createLinearGradient(0,0,0,200); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'#000'); tc.fillStyle=g; tc.fillRect(0,0,1080,1280); c.drawImage(t,0,300); }
+  const h=card(c,aed,160,1290,760);
+  label(c,'grab the AED',540,1290+h+10,46,'#2f9e5a');
+  grade(c,1080,1920);
+  shout(c,540,270,270,'TEAMMATE','DOWN!',78);
+  // 16:9 thumbnail
+  c=document.getElementById('wide').getContext('2d');
+  c.save(); c.filter='blur(8px)'; c.drawImage(aed,0,300,1080,608,0,0,1280,720); c.restore();
+  c.drawImage(scream,0,60,1080,1215,-20,0,640,720);
+  const h2=card(c,aed,720,320,520);
+  label(c,'grab the AED',980,320+h2+2,30,'#2f9e5a');
+  grade(c,1280,720);
+  shout(c,960,140,150,'TEAMMATE','DOWN!',40);
+  window.DONE=true;
+});
+</script></body></html>
