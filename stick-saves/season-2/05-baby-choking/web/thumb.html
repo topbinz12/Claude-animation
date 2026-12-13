@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../engine/web/lib.js"></script><script src="../../engine/web/chars.js"></script><script src="../../engine/web/env.js"></script><script src="../../engine/web/env2.js"></script><script src="../../engine/web/common.js"></script><script src="../../engine/web/sets.js"></script>
+<script>window.WORDS = []; window.LINES = []; window.END = 30; window.TOTAL = 32;</script><script src="shots.js"></script>
+<script>
+// S2E5 cover: pink bubble top-left, Mom shocked bottom right, ROUND inset of the silent baby top-right
+function roomBg(ctx, cx, cy, h, blur) {
+  const W0 = ctx.canvas.width, H0 = ctx.canvas.height, off = document.createElement('canvas'); off.width = W0; off.height = H0; const o = off.getContext('2d');
+  const base = ctx.getTransform(); o.setTransform(base);
+  const k = h / 1920; o.translate(cx, cy); o.scale(k, k); o.translate(-540, -960);
+  const T = o.getTransform(); const old = window.applyCam; window.applyCam = c => c.setTransform(T);
+  drawLivingRoom(o, { x: 540, y: 960, z: 1 }, 2, { floor: 1000, sofaX: 540 }); window.applyCam = old;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.filter = blur ? `blur(${blur}px)` : 'none'; ctx.drawImage(off, 0, 0); ctx.restore();
+}
+function grade(ctx, w, h) { const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .35, w / 2, h / 2, Math.max(w, h) * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,5,20,.35)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); }
+function momShock(ctx, x, y, s) {
+  drawStick(ctx, C(MOM, { x, y, s, shadow: false, arms: { L: [2.5, .5], R: [2.5, .5] }, legs: { L: [.15, -.05], R: [.15, -.05] }, headTilt: -.06, face: { eyes: 'wide', mouth: 'o', look: [.5, -.3], browUp: 1 } }));
+}
+function pinkBubble(ctx, x, y, r, l1, l2, size, rot) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = r * .08; ctx.shadowOffsetY = r * .03;
+  burst(ctx, 0, 0, r, 12, '#ff5fa8', 21, .8); ctx.restore(); ctx.save(); ctx.translate(x, y); ctx.rotate(rot); burst(ctx, 0, 0, r, 12, '#ff5fa8', 21, .8);
+  for (const [s, yy] of [[l1, -size * .5], [l2, size * .62]]) { text(ctx, s, 0, yy, size, '#ffffff', INK, size * .14); text(ctx, s, 0, yy, size, '#ffffff', INK, 0); }
+  ctx.restore();
+}
+function babyInset(ctx, cx, cy, r) {
+  ctx.save(); circle(ctx, cx, cy, r); ctx.fillStyle = '#9ee0c8'; ctx.fill(); ctx.clip();
+  roomBg(ctx, cx, cy + r * .2, r * 5, 5);
+  drawBaby(ctx, cx - r * .05, cy + r * .45, r * 1.05, { face: 'o', armA: 2.55, armsFront: true });
+  ctx.restore();
+  circle(ctx, cx, cy, r); ctx.lineWidth = r * .08; ctx.strokeStyle = '#fff'; ctx.stroke(); ctx.lineWidth = r * .03; ctx.strokeStyle = INK; ctx.stroke();
+  // muted bell badge
+  const bx = cx + r * .72, by = cy + r * .72, br = r * .3; circle(ctx, bx, by, br); fillStroke(ctx, '#ffffff', br * .1);
+  bellIcon(ctx, bx, by, br * .6, 0, 0); line(ctx, bx - br * .55, by - br * .55, bx + br * .55, by + br * .55, br * .16, '#e8352e');
+}
+function wide() {
+  const c = document.getElementById('wide').getContext('2d'), w = 1280, h = 720;
+  roomBg(c, 640, 500, 2300, 7);
+  momShock(c, 330, 1020, 820);
+  babyInset(c, 1010, 400, 200);
+  grade(c, w, h);
+  pinkBubble(c, 640, 150, 165, 'SILENT', 'BABY?', 56, -.06);
+}
+function tall() {
+  const c = document.getElementById('tall').getContext('2d');
+  roomBg(c, 540, 1000, 2100, 12);
+  momShock(c, 360, 2000, 1250);
+  babyInset(c, 760, 760, 250);
+  grade(c, 1080, 1920);
+  pinkBubble(c, 330, 330, 250, 'SILENT', 'BABY?', 76, -.08);
+}
+document.fonts.load('700 40px Poppins').then(() => { wide(); tall(); window.DONE = true; });
+</script></body></html>

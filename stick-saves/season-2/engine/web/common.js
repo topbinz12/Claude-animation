@@ -43,13 +43,13 @@ function tracker(ctx, steps, active, lt, a = 1, style = 'tiles', y = 225) {
     label(ctx, steps[active][1], 540, y + 62, 34, steps[active][2], clamp(p)); ctx.restore(); return;
   }
   steps.forEach(([n0, sub, col], i) => {
-    const x = 540 + (i - (n - 1) / 2) * (style === 'dots' ? 110 : 160), on = i === active, done = i < active;
+    const x = 540 + (i - (n - 1) / 2) * (style === 'dots' ? 150 : 160), on = i === active, done = i < active;
     ctx.save(); ctx.globalAlpha = a * (on || done ? 1 : .55);
-    if (style === 'dots') { const r = on ? 40 * p : 28; circle(ctx, x, y, r); fillStroke(ctx, on ? col : done ? '#3fb35b' : '#ffffff', 5); text(ctx, done ? '' : n0, x, y + 3, r * 1.1, on ? '#fff' : INK); if (done) badge(ctx, x, y, 22, 'check', a); }
+    if (style === 'dots') { const r = on ? 52 * p : 36; circle(ctx, x, y, r); fillStroke(ctx, on ? col : done ? '#3fb35b' : '#ffffff', 6); text(ctx, done ? '' : n0, x, y + 3, r * 1.1, on ? '#fff' : INK); if (done) badge(ctx, x, y, 28, 'check', a); }
     else { const s = on ? 62 * p : 44; rrect(ctx, x - s, y - s, s * 2, s * 2, s * .3); fillStroke(ctx, on ? col : '#ffffff', 6); text(ctx, n0, x, y + 4, s * 1.2, on ? '#fff' : INK); }
     ctx.restore();
     if (done && style !== 'dots') badge(ctx, x + 38, y - 38, 20, 'check', a);
-    if (on) label(ctx, sub, x, y + (style === 'dots' ? 72 : 92), 30, col, a * clamp(p));
+    if (on) label(ctx, sub, x, y + (style === 'dots' ? 92 : 92), style === 'dots' ? 38 : 30, col, a * clamp(p));
   });
   ctx.restore();
 }
