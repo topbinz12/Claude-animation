@@ -3,7 +3,7 @@ function hex2rgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255,
 function mix(a, b, t) { const A = hex2rgb(a), B = hex2rgb(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], t))).join(',')})`; }
 
 function applyCam(ctx, cam, depth = 1) {
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const b = ctx._base || 1; ctx.setTransform(b, 0, 0, b, 0, 0);
   const z = 1 + (cam.z - 1) * depth;
   ctx.translate(W / 2, H / 2); ctx.rotate((cam.r || 0) * depth); ctx.scale(z, z);
   ctx.translate(-(540 + (cam.x - 540) * depth), -(960 + (cam.y - 960) * depth));

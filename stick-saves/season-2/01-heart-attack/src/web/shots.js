@@ -101,6 +101,19 @@ function sonKneel(ctx, x, gy, s, o = {}) {
   drawStick(ctx, so); return so;
 }
 
+// fast soft blur: draw small, scale up (canvas filter blur is very slow in headless Chrome)
+const _soft = { a: document.createElement('canvas'), b: document.createElement('canvas') };
+function softDraw(ctx, fn, amt = 6, dark = 0, gray = 0) {
+  const k = 1 / Math.max(2, amt * 1.4), A = _soft.a, B = _soft.b;
+  A.width = Math.round(W * k * 2); A.height = Math.round(H * k * 2); B.width = Math.round(W * k); B.height = Math.round(H * k);
+  const a = A.getContext('2d'); a._base = k * 2; a.setTransform(k * 2, 0, 0, k * 2, 0, 0); fn(a);
+  const b = B.getContext('2d'); b.imageSmoothingQuality = 'high'; b.filter = 'blur(1.6px)'; b.drawImage(A, 0, 0, B.width, B.height); b.filter = 'none';
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(B, 0, 0, W, H);
+  if (dark > 0) { ctx.fillStyle = `rgba(0,0,0,${dark})`; ctx.fillRect(0, 0, W, H); }
+  ctx.restore(); if (gray > 0) desat(ctx, gray);
+}
+function desat(ctx, g) { if (g <= 0) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'saturation'; ctx.globalAlpha = clamp(g); ctx.fillStyle = '#808080'; ctx.fillRect(0, 0, W, H); ctx.restore(); }
+
 const SHOTS = [];
 // 1 — cold open: the door swings open, he walks in whistling with groceries
 SHOTS.push({ start: 0, end: TM.s2, tr: 'whip', draw(ctx, lt, t) {
@@ -139,9 +152,8 @@ function drawScream(ctx, lt, t, calm = 0, shakeOn = 1, gray = 0) {
   const zk = easeOut(clamp(lt / 1.8));
   const sh = shake(t, 22 * shakeOn * Math.exp(-lt * 1.4) * (lt > .12 ? 1 : 0), 2.2);
   const cam = { x: 540 + sh[0], y: 960 + sh[1], z: 1.05 + zk * .3 + calm * .06, r: Math.sin(lt * 3) * .01 * shakeOn };
-  const G = gray > 0 ? ` grayscale(${gray})` : '';
-  ctx.save(); ctx.filter = 'blur(6px)' + G; drawKitchen(ctx, cam, t, { floor: 900 }); ctx.restore();
-  ctx.save(); if (G) ctx.filter = G.trim();
+  softDraw(ctx, c => drawKitchen(c, cam, t, { floor: 900 }), 6);
+  ctx.save();
   applyCam(ctx, cam, 1);
   const drop = easeOut(clamp(lt / .3)), oy = lerp(1400, 1541, drop), HX = 540, HY = oy - .765 * 1100;
   const ba = (1 - calm) * kf(lt, [[.05, 0], [.25, 1, backOut]]);
@@ -155,7 +167,7 @@ function drawScream(ctx, lt, t, calm = 0, shakeOn = 1, gray = 0) {
   const face = calm > .4 ? { eyes: 'normal', mouth: 'flat', browAng: .25, look: [0, .1] } : { eyes: 'squint', mouth: 'scream', browAng: -.35 };
   drawStick(ctx, C(SON, { x: HX, y: oy, s: 1100, shadow: false, arms, armLen: 1.05,
     legs: { L: [.9, -1.8], R: [.9, -1.8] }, headTilt: (1 - calm) * (-.12 + Math.sin(lt * 18) * .02), face }));
-  ctx.restore();
+  ctx.restore(); desat(ctx, gray);
   if (calm === 0 && gray === 0) { const fa = kf(lt, [[.1, 0], [.18, 1], [.5, 0]]); flash(ctx, '#ff2020', .35 * fa); }
 }
 SHOTS.push({ start: TM.s3, end: TM.s4, tr: 'cut', draw(ctx, lt, t) { drawScream(ctx, lt, t); } });
@@ -195,8 +207,8 @@ SHOTS.push({ start: TM.s5, end: TM.s6, tr: 'whip', draw(ctx, lt, t) {
 // 6 — call emergency services now, even if he says it's nothing
 SHOTS.push({ start: TM.s6, end: TM.s7, tr: 'whip', draw(ctx, lt, t) {
   const cam = cam0(t, 2); cam.z = 1.15; cam.y += 20;
-  ctx.save(); ctx.filter = 'blur(9px) brightness(.85)'; drawKitchen(ctx, cam, t, { floor: 900 }); applyCam(ctx, cam, 1); drawStove(ctx, 170, 580, t, .4);
-  uncleStanding(ctx, UX + 120, UY - 40, US * .9, lt, { hold: 1, tilt: -.1, face: { eyes: 'squint', mouth: 'teeth', browAng: .35 } }); ctx.restore();
+  softDraw(ctx, c => { drawKitchen(c, cam, t, { floor: 900 }); applyCam(c, cam, 1); drawStove(c, 170, 580, t, .4);
+    uncleStanding(c, UX + 120, UY - 40, US * .9, lt, { hold: 1, tilt: -.1, face: { eyes: 'squint', mouth: 'teeth', browAng: .35 } }); }, 9, .15);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const rise = easeOut(inv(0, .45, lt));
   const digits = lt > .95 ? '911' : lt > .75 ? '91' : lt > .55 ? '9' : '';
@@ -237,7 +249,7 @@ SHOTS.push({ start: TM.s7, end: TM.s8, tr: 'whip', draw(ctx, lt, t) {
 // 8 — not allergic? one adult aspirin to chew slowly
 SHOTS.push({ start: TM.s8, end: TM.s9, tr: 'whip', draw(ctx, lt, t) {
   const cam = cam0(t, 2); cam.z = 1.25; cam.y += 80;
-  ctx.save(); ctx.filter = 'blur(9px) brightness(.85)'; drawKitchen(ctx, cam, t, { floor: 900 }); applyCam(ctx, cam, 1); uncleSitting(ctx, 300, 1000, 600); ctx.restore();
+  softDraw(ctx, c => { drawKitchen(c, cam, t, { floor: 900 }); applyCam(c, cam, 1); uncleSitting(c, 300, 1000, 600); }, 9, .15);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   const rise = easeOut(inv(0, .45, lt)), hy = lerp(2300, 930, rise);
   // aspirin pack rises up; one tablet pops out
