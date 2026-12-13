@@ -240,3 +240,69 @@ function drawSupermarket(ctx, cam, t, o = {}) {
   ctx.save(); ctx.globalAlpha = .18; for (let i = -3; i < 7; i++) { rrect(ctx, i * 360 + 60, fy + 260, 200, 40, 20); ctx.fillStyle = '#ffffff'; ctx.fill(); } ctx.restore();
   line(ctx, -1600, fy, 2700, fy, 6);
 }
+
+// bathroom: aqua tiled wall, mirror cabinet, door (left), bath + striped curtain (right), vanity sink with cupboard, checker floor.
+// fy = wall/floor line; o.gy = floor contact for the vanity + people; o.cup = cupboard open 0..1; o.door = door open 0..1; o.water = tap flow 0..1
+function sprayBottle(ctx, x, y, s, rot = 0, col = '#ffd23a', lab = 'CLEAN', flip = 1) {   // y = bottom; flip -1 = nozzle points left
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(flip, 1);
+  rrect(ctx, -s * .22, -s * .62, s * .44, s * .62, s * .08); fillStroke(ctx, col, s * .04);
+  path(ctx, [[-s * .12, -s * .62], [s * .12, -s * .62], [s * .1, -s * .78], [-s * .1, -s * .78]]); fillStroke(ctx, '#ffffff', s * .035);
+  path(ctx, [[-s * .1, -s * .78], [s * .3, -s * .8], [s * .32, -s * .9], [-s * .12, -s * .92]]); fillStroke(ctx, '#2f7fe0', s * .035);
+  path(ctx, [[s * .02, -s * .8], [s * .14, -s * .66], [s * .06, -s * .64]]); fillStroke(ctx, '#2f7fe0', s * .03);
+  rrect(ctx, -s * .17, -s * .5, s * .34, s * .3, s * .04); fillStroke(ctx, '#ffffff', s * .025);
+  ctx.save(); ctx.translate(0, -s * .38); ctx.rotate(Math.PI / 4); ctx.fillStyle = '#ff8a3d'; ctx.fillRect(-s * .06, -s * .06, s * .12, s * .12); ctx.lineWidth = s * .015; ctx.strokeStyle = INK; ctx.strokeRect(-s * .06, -s * .06, s * .12, s * .12); ctx.restore();
+  ctx.scale(flip, 1); text(ctx, '!', 0, -s * .37, s * .1, INK); text(ctx, lab, 0, -s * .25, s * .07, INK);
+  ctx.restore();
+}
+function jug(ctx, x, y, s, col = '#ffffff', capCol = '#e8352e', lab = 'BLEACH') {
+  rrect(ctx, x - s * .3, y - s * .8, s * .6, s * .8, s * .12); fillStroke(ctx, col, s * .04);
+  rrect(ctx, x - s * .1, y - s * .95, s * .2, s * .17, s * .04); fillStroke(ctx, capCol, s * .035);
+  rrect(ctx, x - s * .24, y - s * .55, s * .48, s * .34, s * .05); fillStroke(ctx, '#ffd23a', s * .025);
+  text(ctx, lab, x, y - s * .38, s * .1, INK);
+}
+function vanity(ctx, x, gy, s, o = {}) {   // s = width
+  const h = s * .95, top = gy - h, cup = o.cup || 0;
+  rrect(ctx, x - s / 2, top + s * .12, s, h - s * .12, s * .03); fillStroke(ctx, '#f6efe4', s * .02);
+  // inside of the cupboard (bottles), then doors
+  rrect(ctx, x - s * .44, top + s * .2, s * .88, h - s * .3, s * .02); ctx.fillStyle = '#5a4a5f'; ctx.fill();
+  if (cup > 0) { sprayBottle(ctx, x - s * .25, gy - s * .12, s * .3, 0, '#ffd23a'); jug(ctx, x + s * .05, gy - s * .12, s * .32); sprayBottle(ctx, x + s * .3, gy - s * .12, s * .28, 0, '#2fb3a1'); }
+  for (const sd of [-1, 1]) { const w = s * .44 * (1 - cup * .85), x0 = sd < 0 ? x - s * .44 : x + s * .44 - w; rrect(ctx, x0, top + s * .2, w, h - s * .3, s * .02); fillStroke(ctx, '#bfe3ea', s * .015); circle(ctx, sd < 0 ? x0 + w - s * .05 : x0 + s * .05, top + s * .5, s * .018); ctx.fillStyle = INK; ctx.fill(); }
+  // counter + basin + tap
+  rrect(ctx, x - s * .56, top + s * .06, s * 1.12, s * .1, s * .03); fillStroke(ctx, '#ffffff', s * .02);
+  ctx.beginPath(); ctx.ellipse(x, top + s * .08, s * .36, s * .05, 0, 0, TAU); ctx.fillStyle = '#d7e6ee'; ctx.fill(); ctx.lineWidth = s * .015; ctx.strokeStyle = INK; ctx.stroke();
+  rrect(ctx, x - s * .04, top - s * .2, s * .08, s * .22, s * .03); fillStroke(ctx, '#c9d1dc', s * .015);
+  rrect(ctx, x - s * .04, top - s * .2, s * .26, s * .07, s * .03); fillStroke(ctx, '#c9d1dc', s * .015);
+  rrect(ctx, x - s * .12, top - s * .26, s * .24, s * .05, s * .02); fillStroke(ctx, '#e8352e', s * .012);
+  const w = o.water || 0; if (w > 0) { const sx = x + s * .18, t = o.t || 0; ctx.save(); ctx.globalAlpha = .85 * w; ctx.fillStyle = '#8fd0ff';
+    ctx.beginPath(); ctx.moveTo(sx - s * .025, top - s * .13); ctx.lineTo(sx + s * .025, top - s * .13); ctx.lineTo(sx + s * .02 + Math.sin(t * 20) * 2, top + s * .07); ctx.lineTo(sx - s * .02, top + s * .07); ctx.fill();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = s * .006; for (let i = 0; i < 3; i++) { const yy = top - s * .1 + ((t * 2 + i / 3) % 1) * s * .17; line(ctx, sx - s * .008, yy, sx - s * .008, yy + s * .03, s * .006, '#ffffff'); } ctx.restore(); }
+  return { tapX: x + s * .18, tapY: top - s * .13, rimY: top + s * .06 };
+}
+function drawBathroom(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1000, gy = o.gy || 1200;
+  applyCam(ctx, cam, .5);
+  ctx.fillStyle = '#eaf8f7'; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  ctx.fillStyle = '#bfe9ee'; ctx.fillRect(-2000, fy - 760, 5000, 760);
+  ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 5; for (let x = -2000; x < 3000; x += 90) line(ctx, x, fy - 760, x, fy, 5, 'rgba(255,255,255,.9)'); for (let y = fy - 760; y < fy; y += 90) line(ctx, -2000, y, 3000, y, 5, 'rgba(255,255,255,.9)');
+  ctx.fillStyle = '#2fb3a1'; ctx.fillRect(-2000, fy - 780, 5000, 22);
+  // door (left)
+  const dx = o.doorX == null ? -40 : o.doorX, dw = 300, dop = o.door || 0;
+  rrect(ctx, dx - 20, fy - 900, dw + 40, 900, 8); fillStroke(ctx, '#ffffff', 7); ctx.fillStyle = '#3a2f45'; ctx.fillRect(dx, fy - 880, dw, 880);
+  if (o.doorFig) o.doorFig(ctx, dx + dw / 2, fy);
+  const vis = dw * (1 - dop * .8); rrect(ctx, dx, fy - 880, vis, 880, 6); fillStroke(ctx, '#f2b76f', 6); circle(ctx, dx + vis - 30, fy - 430, 14); ctx.fillStyle = INK; ctx.fill();
+  // mirror cabinet over the sink
+  const mx = o.sinkX || 600; rrect(ctx, mx - 170, fy - 1080, 340, 300, 20); fillStroke(ctx, '#ffffff', 7); rrect(ctx, mx - 145, fy - 1055, 290, 250, 12); ctx.fillStyle = '#d7f2fb'; ctx.fill();
+  ctx.save(); ctx.globalAlpha = .7; line(ctx, mx - 100, fy - 1020, mx - 40, fy - 960, 10, '#ffffff'); line(ctx, mx - 60, fy - 1030, mx - 20, fy - 990, 8, '#ffffff'); ctx.restore();
+  // towel rail
+  line(ctx, 1000, fy - 520, 1260, fy - 520, 10, '#9aa3b5'); rrect(ctx, 1030, fy - 525, 200, 260, 12); fillStroke(ctx, '#ff8fb8', 6); line(ctx, 1030, fy - 330, 1230, fy - 330, 8, '#ffffff');
+  applyCam(ctx, cam, .8);
+  // bath + curtain (right)
+  rrect(ctx, 1150, fy - 330, 900, 360, 60); fillStroke(ctx, '#ffffff', 8); line(ctx, 1100, fy - 1200, 2100, fy - 1200, 10, '#9aa3b5');
+  for (let i = 0; i < 6; i++) { const x0 = 1120 + i * 70 + Math.sin(t * 1.2 + i) * 4; rrect(ctx, x0, fy - 1190, 70, 820, 10); ctx.fillStyle = i % 2 ? '#ffffff' : '#5fd3ff'; ctx.fill(); }
+  ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.strokeRect(1120, fy - 1190, 420, 820);
+  applyCam(ctx, cam, 1);
+  tileFloor(ctx, fy, 540, 2600, 16, 9, '#ffffff', '#bfe3ea');
+  ctx.fillStyle = 'rgba(0,0,0,.08)'; ctx.fillRect(-1600, fy, 4300, 14);
+  return vanity(ctx, o.sinkX || 600, gy, o.sinkW || 420, { cup: o.cup || 0, water: o.water || 0, t });
+}
+function stool(ctx, x, gy, w, h) { rrect(ctx, x - w / 2, gy - h, w, h * .25, h * .08); fillStroke(ctx, '#5fd3ff', 6); for (const sd of [-1, 1]) line(ctx, x + sd * w * .35, gy - h * .75, x + sd * w * .4, gy, 10); }

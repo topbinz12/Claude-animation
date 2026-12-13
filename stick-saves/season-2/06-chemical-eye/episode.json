@@ -1,0 +1,16 @@
+{
+  "title": "S2E6 chemical in the eye",
+  "vo_at": 3.9,
+  "gap": 0.24,
+  "tail": 0.5,
+  "endcard": 2.6,
+  "lines": [
+    "Chemical in the eye? Water. Right now.",
+    "Clean water, not hot. Hold the eye open, and let it run gently over the eyeball.",
+    {"text": "Myth: a quick splash is enough. Truth: keep rinsing for at least twenty minutes.", "pre": 0.2},
+    "And don't let them rub it.",
+    "Strong stuff, like bleach or oven cleaner? Call emergency services, and keep rinsing.",
+    "Take the bottle with you. The label helps the doctors.",
+    "Follow, so you're ready next time."
+  ]
+}

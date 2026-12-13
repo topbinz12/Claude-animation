@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../engine/web/lib.js"></script><script src="../../engine/web/chars.js"></script><script src="../../engine/web/env.js"></script><script src="../../engine/web/env2.js"></script><script src="../../engine/web/common.js"></script><script src="../../engine/web/sets.js"></script>
+<script>window.WORDS = []; window.LINES = []; window.END = 30; window.TOTAL = 32;</script><script src="shots.js"></script>
+<script>
+// S2E6 cover: orange HAZARD-DIAMOND sign (3 words), Leo squeezing his eyes shut with spray mist, Mom shouting; WATER-DROP-shaped inset (rinsing under the tap)
+function bg(ctx, cx, cy, h, blur) {
+  const off = document.createElement('canvas'); off.width = ctx.canvas.width; off.height = ctx.canvas.height; const o = off.getContext('2d');
+  const k = h / 1920; o.translate(cx, cy); o.scale(k, k); o.translate(-540, -960);
+  const T = o.getTransform(); const old = window.applyCam; window.applyCam = c => c.setTransform(T);
+  drawBathroom(o, { x: 540, y: 960, z: 1 }, 1, { floor: FY, gy: GY, sinkX: SX, sinkW: SW, cup: 1 }); window.applyCam = old;
+  ctx.save(); ctx.filter = blur ? `blur(${blur}px)` : 'none'; ctx.drawImage(off, 0, 0); ctx.restore();
+}
+function grade(ctx, w, h) { const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .35, w / 2, h / 2, Math.max(w, h) * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,5,20,.35)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); }
+function leoOw(ctx, x, y, s) {
+  const hx = x, hy = y - .765 * s;
+  for (let i = 0; i < 8; i++) { const R = rng(i + 4); puff(ctx, hx + s * (.25 + R() * .35), hy - s * (.1 - R() * .25), s * (.06 + R() * .05), 1, '#e9f7ee', i, .85); }
+  drawStick(ctx, C(LEO, { x, y, s, shadow: false, arms: { L: { ik: [-.08, -.8] }, R: { ik: [.08, -.8] } }, legs: POSE.idle.legs, face: { eyes: 'squint', mouth: 'scream', browAng: .35 }, headTilt: -.08 }));
+  tear(ctx, hx - s * .16, hy + s * .1, s * .04, 1); tear(ctx, hx + s * .16, hy + s * .12, s * .035, 1);
+}
+function hazard(ctx, x, y, r, l1, l2, l3, size) {
+  ctx.save(); ctx.translate(x, y); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = r * .1; ctx.shadowOffsetY = r * .04;
+  ctx.rotate(Math.PI / 4); rrect(ctx, -r * .72, -r * .72, r * 1.44, r * 1.44, r * .12); ctx.fillStyle = '#ff8a3d'; ctx.fill(); ctx.shadowColor = 'transparent';
+  rrect(ctx, -r * .72, -r * .72, r * 1.44, r * 1.44, r * .12); fillStroke(ctx, '#ff8a3d', r * .04); rrect(ctx, -r * .62, -r * .62, r * 1.24, r * 1.24, r * .08); ctx.lineWidth = r * .025; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.rotate(-Math.PI / 4);
+  [[l1, -size * 1.0], [l2, 0], [l3, size * 1.0]].forEach(([s, yy]) => { text(ctx, s, 0, yy + size * .05, size, '#ffffff', INK, size * .15); text(ctx, s, 0, yy + size * .05, size, '#ffffff', INK, 0); });
+  ctx.restore();
+}
+function dropInset(ctx, cx, cy, r, rot) {
+  const shape = () => { ctx.beginPath(); ctx.moveTo(0, -r * 1.55); ctx.bezierCurveTo(r * .5, -r * .8, r, -r * .3, r, r * .2); ctx.arc(0, r * .2, r, 0, Math.PI); ctx.bezierCurveTo(-r, -r * .3, -r * .5, -r * .8, 0, -r * 1.55); ctx.closePath(); };
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = r * .15; ctx.shadowOffsetY = r * .05;
+  shape(); ctx.fillStyle = '#5fd3ff'; ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.save(); shape(); ctx.clip(); ctx.fillStyle = '#d7f2fb'; ctx.fillRect(-2 * r, -2 * r, 4 * r, 4 * r);
+  const k = r / 260; ctx.translate(-560 * k, -770 * k); ctx.scale(k, k);
+  vanity(ctx, SX, GY, SW, { cup: 0, water: 1, t: 1 }); const lr = leoRinse(ctx, { face: { eyes: 'squint', mouth: 'flat' } }); waterDrops(ctx, lr.hx + 40, lr.hy + 30, 1, 1);
+  ctx.restore(); shape(); ctx.lineWidth = r * .07; ctx.strokeStyle = '#ffffff'; ctx.stroke(); shape(); ctx.lineWidth = r * .025; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.restore();
+}
+function wide() {
+  const c = document.getElementById('wide').getContext('2d');
+  bg(c, 640, 330, 1900, 6);
+  drawStick(c, C(MOM, { x: 1180, y: 900, s: 560, shadow: false, arms: { L: [2.3, .3], R: [2.3, .3] }, face: { eyes: 'wide', mouth: 'scream', browAng: -.3, look: [-.8, 0] } }));
+  leoOw(c, 650, 900, 620);
+  grade(c, 1280, 720);
+  hazard(c, 250, 290, 250, 'BLEACH', 'IN THE', 'EYE?', 64);
+  dropInset(c, 1120, 220, 105, .12);
+}
+function tall() {
+  const c = document.getElementById('tall').getContext('2d');
+  bg(c, 540, 1000, 2400, 11);
+  drawStick(c, C(MOM, { x: 960, y: 1900, s: 780, shadow: false, arms: { L: [2.3, .3], R: [2.3, .3] }, face: { eyes: 'wide', mouth: 'scream', browAng: -.3, look: [-.8, 0] } }));
+  leoOw(c, 470, 1950, 1050);
+  grade(c, 1080, 1920);
+  hazard(c, 540, 440, 430, 'BLEACH', 'IN THE', 'EYE?', 106);
+  dropInset(c, 880, 1180, 140, .12);
+}
+document.fonts.load('700 40px Poppins').then(() => { wide(); tall(); window.DONE = true; });
+</script></body></html>
