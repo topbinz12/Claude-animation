@@ -306,3 +306,60 @@ function drawBathroom(ctx, cam, t, o = {}) {
   return vanity(ctx, o.sinkX || 600, gy, o.sinkW || 420, { cup: o.cup || 0, water: o.water || 0, t });
 }
 function stool(ctx, x, gy, w, h) { rrect(ctx, x - w / 2, gy - h, w, h * .25, h * .08); fillStroke(ctx, '#5fd3ff', 6); for (const sd of [-1, 1]) line(ctx, x + sd * w * .35, gy - h * .75, x + sd * w * .4, gy, 10); }
+
+// utility room: lavender wall, window, high cupboard (o.lock), counter over a washing machine + open dishwasher, laundry basket, vinyl floor
+function pod(ctx, x, y, s, rot = 0, bite = false) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  rrect(ctx, -s * .5, -s * .4, s, s * .8, s * .3); fillStroke(ctx, '#ffffff', s * .07);
+  ctx.save(); rrect(ctx, -s * .5, -s * .4, s, s * .8, s * .3); ctx.clip();
+  ctx.fillStyle = '#2f7fe0'; ctx.beginPath(); ctx.ellipse(-s * .2, 0, s * .32, s * .5, .3, 0, TAU); ctx.fill();
+  ctx.fillStyle = '#3fb35b'; ctx.beginPath(); ctx.ellipse(s * .25, s * .05, s * .25, s * .45, -.2, 0, TAU); ctx.fill();
+  if (bite) { ctx.globalCompositeOperation = 'destination-out'; for (const [bx, by] of [[s * .5, -s * .3], [s * .38, -s * .44], [s * .58, -s * .12]]) { circle(ctx, bx, by, s * .16); ctx.fill(); } }
+  ctx.restore();
+  rrect(ctx, -s * .5, -s * .4, s, s * .8, s * .3); ctx.lineWidth = s * .07; ctx.strokeStyle = INK; if (!bite) ctx.stroke();
+  ctx.restore();
+}
+function podTub(ctx, x, y, s, open = 0, lab = 'PODS') {   // y = bottom
+  rrect(ctx, x - s * .5, y - s * .8, s, s * .8, s * .1); fillStroke(ctx, '#ff8a3d', s * .04);
+  rrect(ctx, x - s * .36, y - s * .62, s * .72, s * .36, s * .05); fillStroke(ctx, '#ffffff', s * .025); text(ctx, lab, x, y - s * .44, s * .2, INK);
+  ctx.save(); ctx.translate(x - s * .52, y - s * .8); ctx.rotate(-open * 1.2); rrect(ctx, 0, -s * .12, s * 1.04, s * .14, s * .05); fillStroke(ctx, '#2f7fe0', s * .035); ctx.restore();
+}
+function drawUtility(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1000;
+  applyCam(ctx, cam, .5);
+  ctx.fillStyle = '#e6dcf7'; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(-2000, fy - 330, 5000, 330); for (let x = -2000; x < 3000; x += 70) line(ctx, x, fy - 330, x, fy, 4, 'rgba(120,100,160,.25)'); line(ctx, -2000, fy - 330, 3000, fy - 330, 6);
+  // window
+  rrect(ctx, 820, fy - 1020, 360, 380, 16); fillStroke(ctx, '#ffffff', 8); rrect(ctx, 845, fy - 995, 310, 330, 8); ctx.fillStyle = '#bfe9ff'; ctx.fill(); line(ctx, 1000, fy - 995, 1000, fy - 665, 8, '#ffffff'); line(ctx, 845, fy - 830, 1155, fy - 830, 8, '#ffffff');
+  drawCloud(ctx, 940 + (t * 8) % 40, fy - 900, 40, 3);
+  // high cupboard (pods go up here, with a lock)
+  rrect(ctx, 120, fy - 1160, 520, 300, 14); fillStroke(ctx, '#ffd27a', 8); line(ctx, 380, fy - 1160, 380, fy - 860, 6);
+  for (const kx of [350, 410]) { circle(ctx, kx, fy - 1010, 12); ctx.fillStyle = INK; ctx.fill(); }
+  if (o.lock) { const p = o.lock; ctx.save(); ctx.translate(380, fy - 990); ctx.scale(p, p); rrect(ctx, -34, -10, 68, 56, 10); fillStroke(ctx, '#ffd23a', 6); ctx.beginPath(); ctx.arc(0, -10, 22, Math.PI, 0); ctx.lineWidth = 9; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore(); }
+  if (o.tubUp) podTub(ctx, 250, fy - 1175, 150);
+  // drying rack + socks
+  line(ctx, 1250, fy - 700, 1600, fy - 700, 6, '#9aa3b5'); for (let i = 0; i < 4; i++) { const sx = 1280 + i * 80; rrect(ctx, sx, fy - 700, 40, 110, 14); fillStroke(ctx, ['#ff5fa8', '#5fd3ff', '#ffd23a', '#7dd321'][i], 5); }
+  applyCam(ctx, cam, .85);
+  // counter over washing machine + dishwasher
+  rrect(ctx, -300, fy - 470, 1300, 50, 10); fillStroke(ctx, '#c98a52', 7);
+  // washing machine
+  rrect(ctx, -260, fy - 420, 400, 420, 16); fillStroke(ctx, '#ffffff', 7); rrect(ctx, -240, fy - 405, 360, 60, 8); fillStroke(ctx, '#eef0f5', 5); circle(ctx, 80, fy - 375, 14); fillStroke(ctx, '#e8352e', 4);
+  circle(ctx, -60, fy - 180, 120); fillStroke(ctx, '#d7dbe3', 8); circle(ctx, -60, fy - 180, 92); ctx.fillStyle = '#9fc7e8'; ctx.fill();
+  ctx.save(); circle(ctx, -60, fy - 180, 92); ctx.clip(); for (let i = 0; i < 4; i++) { const a = t * 3 + i * 1.6; rrect(ctx, -60 + Math.cos(a) * 45 - 30, fy - 180 + Math.sin(a) * 45 - 18, 60, 36, 14); ctx.fillStyle = ['#ff5fa8', '#ffd23a', '#7dd321', '#ffffff'][i]; ctx.fill(); } ctx.restore();
+  circle(ctx, -60, fy - 180, 92); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke();
+  // dishwasher (o.dw open 0..1: door drops down toward the viewer)
+  const dx = 180, dwW = 420, dop = o.dw == null ? 1 : o.dw;
+  rrect(ctx, dx, fy - 420, dwW, 420, 10); ctx.fillStyle = '#3a3f4a'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke();
+  if (dop > .3) { for (const ry of [fy - 330, fy - 160]) { line(ctx, dx + 20, ry, dx + dwW - 20, ry, 6, '#c9d1dc'); for (let i = 0; i < 6; i++) { circle(ctx, dx + 60 + i * 60, ry - 50, 42); fillStroke(ctx, '#ffffff', 5); } } }
+  const dh = 400 * (1 - dop) + 90 * dop; rrect(ctx, dx - 10, fy - dh * (1 - dop) - (dop > .5 ? 0 : 0) - 10 * dop, dwW + 20, dh, 12);
+  if (dop > .5) { path(ctx, [[dx - 30, fy - 10], [dx + dwW + 30, fy - 10], [dx + dwW + 80, fy + 120], [dx - 80, fy + 120]]); fillStroke(ctx, '#d7dbe3', 7); rrect(ctx, dx + dwW / 2 - 70, fy + 70, 140, 24, 10); fillStroke(ctx, '#9aa3b5', 5); }
+  else { rrect(ctx, dx - 10, fy - 420, dwW + 20, 420, 12); fillStroke(ctx, '#d7dbe3', 7); rrect(ctx, dx + dwW / 2 - 70, fy - 395, 140, 24, 10); fillStroke(ctx, '#9aa3b5', 5); }
+  if (o.tubCounter) podTub(ctx, 700, fy - 470, 170, o.tubOpen || 0);
+  // laundry basket
+  path(ctx, [[1150, fy], [1450, fy], [1480, fy - 200], [1120, fy - 200]]); fillStroke(ctx, '#7dd3e8', 7); for (let i = 1; i < 5; i++) line(ctx, 1120 + i * 72, fy - 190, 1150 + i * 60, fy - 10, 4, 'rgba(0,0,0,.3)');
+  applyCam(ctx, cam, 1);
+  ctx.fillStyle = '#c9cfe0'; ctx.fillRect(-1600, fy, 4300, 2600); ctx.fillStyle = 'rgba(0,0,0,.08)'; ctx.fillRect(-1600, fy, 4300, 14);
+  for (let j = 0; j < 7; j++) { const yy = fy + Math.pow(j / 7, 1.6) * 1500; line(ctx, -1600, yy, 2700, yy, 3, 'rgba(90,90,130,.18)'); }
+  for (let i = -10; i < 22; i++) line(ctx, 540 + (i * 180 - 540) * .4, fy, 540 + (i * 180 - 540) * 2.4, fy + 1600, 3, 'rgba(90,90,130,.14)');
+  line(ctx, -1600, fy, 2700, fy, 6);
+}

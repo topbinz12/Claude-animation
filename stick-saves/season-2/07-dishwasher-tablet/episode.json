@@ -1,0 +1,16 @@
+{
+  "title": "S2E7 swallowed dishwasher tablet",
+  "vo_at": 2.9,
+  "gap": 0.24,
+  "tail": 0.5,
+  "endcard": 2.6,
+  "lines": [
+    "Wrong move. Rewind.",
+    {"text": "Quick quiz: make her sick to get it out? Yes, or no?", "pre": 0.2},
+    {"text": "No. It can hurt her throat on the way back up, or block her airway.", "pre": 0.5},
+    "And nothing to eat or drink.",
+    "Find the packet. What, when, how much? Call emergency services, even if she seems fine.",
+    "Keep checking on her, and take the packet with you.",
+    "Grandparents need this too. Send it to them."
+  ]
+}

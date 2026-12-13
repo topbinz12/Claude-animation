@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../engine/web/lib.js"></script><script src="../../engine/web/chars.js"></script><script src="../../engine/web/env.js"></script><script src="../../engine/web/env2.js"></script><script src="../../engine/web/common.js"></script><script src="../../engine/web/sets.js"></script>
+<script>window.WORDS = []; window.LINES = []; window.END = 30; window.TOTAL = 32;</script><script src="shots.js"></script>
+<script>
+// S2E7 cover: teal VHS-CASSETTE label (4 words), Mae with a pod at her mouth, Grandpa shocked; POD-shaped inset (YES / NO quiz buttons)
+function bg(ctx, cx, cy, h, blur) {
+  const off = document.createElement('canvas'); off.width = ctx.canvas.width; off.height = ctx.canvas.height; const o = off.getContext('2d');
+  const k = h / 1920; o.translate(cx, cy); o.scale(k, k); o.translate(-540, -960);
+  const T = o.getTransform(); const old = window.applyCam; window.applyCam = c => c.setTransform(T);
+  drawUtility(o, { x: 540, y: 960, z: 1 }, 1, { floor: FY, dw: 1 }); window.applyCam = old;
+  ctx.save(); ctx.filter = blur ? `blur(${blur}px)` : 'none'; ctx.drawImage(off, 0, 0); ctx.restore();
+}
+function grade(ctx, w, h) { const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .35, w / 2, h / 2, Math.max(w, h) * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(20,5,40,.35)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); }
+function mae(ctx, x, y, s) {
+  drawStick(ctx, C(MAE, { x, y: y + .21 * s, s, shadow: false, legs: { L: [1.45, -2.55], R: [1.45, -2.55] }, arms: { L: [.4, -.3], R: { ik: [.2, -.56], bend: -1 } }, prop: podHand(true), face: { eyes: 'happy', mouth: 'o', look: [.5, 0] } }));
+}
+function gramps(ctx, x, y, s) {
+  drawStick(ctx, C(GRAMPS, { x, y, s, shadow: false, legs: POSE.idle.legs, arms: { L: [2.4, .4], R: [2.4, .4] }, face: { eyes: 'wide', mouth: 'scream', browAng: .35, look: [-.8, .3] } }));
+}
+function cassette(ctx, x, y, w, rot, l1, l2, size) {
+  const h = w * .62;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = w * .05; ctx.shadowOffsetY = w * .02;
+  rrect(ctx, -w / 2, -h / 2, w, h, w * .05); ctx.fillStyle = '#2b2833'; ctx.fill(); ctx.shadowColor = 'transparent';
+  rrect(ctx, -w / 2, -h / 2, w, h, w * .05); ctx.lineWidth = w * .012; ctx.strokeStyle = INK; ctx.stroke();
+  for (const [sx, sy] of [[-.46, -.43], [.46, -.43], [-.46, .43], [.46, .43]]) { circle(ctx, sx * w, sy * h, w * .012); ctx.fillStyle = '#9aa3b5'; ctx.fill(); }
+  rrect(ctx, -w * .43, -h * .44, w * .86, h * .58, w * .03); fillStroke(ctx, '#2fb3a1', w * .008);
+  ctx.fillStyle = '#ffd23a'; ctx.fillRect(-w * .43, -h * .44 + h * .04, w * .86, h * .04);
+  const y1 = -h * .13 - size * .47, y2 = -h * .13 + size * .48;
+  text(ctx, l1, 0, y1, size, '#ffffff', INK, size * .14); text(ctx, l1, 0, y1, size, '#ffffff');
+  text(ctx, l2, 0, y2, size, '#ffffff', INK, size * .14); text(ctx, l2, 0, y2, size, '#ffffff');
+  rrect(ctx, -w * .27, h * .19, w * .54, h * .19, h * .06); ctx.fillStyle = '#16141b'; ctx.fill();
+  for (const rx of [-.15, .15]) { circle(ctx, rx * w, h * .285, h * .07); ctx.fillStyle = '#e9e6ef'; ctx.fill(); for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; line(ctx, rx * w, h * .285, rx * w + Math.cos(a) * h * .05, h * .285 + Math.sin(a) * h * .05, w * .008, '#2b2833'); } }
+  path(ctx, [[-w * .3, h / 2], [-w * .25, h * .41], [w * .25, h * .41], [w * .3, h / 2]]); ctx.fillStyle = '#3a3642'; ctx.fill();
+  ctx.restore();
+}
+function btn(ctx, x, y, r, col, s, on) {
+  ctx.save(); ctx.translate(x, y); ctx.globalAlpha = on ? 1 : .45;
+  ellipse(ctx, 0, r * .3, r, r * .34); ctx.fillStyle = '#3a3f4a'; ctx.fill(); ctx.lineWidth = r * .05; ctx.strokeStyle = INK; ctx.stroke();
+  const top = -r * .2; ellipse(ctx, 0, top + r * .25, r * .86, r * .28); ctx.fillStyle = col; ctx.fill(); ctx.fillRect(-r * .86, top, r * 1.72, r * .25); ellipse(ctx, 0, top, r * .86, r * .28); fillStroke(ctx, col, r * .05);
+  text(ctx, s, 0, top + r * .04, r * .42, '#fff', INK, r * .06); text(ctx, s, 0, top + r * .04, r * .42, '#fff'); ctx.restore();
+}
+function podInset(ctx, cx, cy, w, rot) {
+  const h = w * .8, rr = h * .38;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = w * .06; ctx.shadowOffsetY = w * .02;
+  rrect(ctx, -w / 2, -h / 2, w, h, rr); ctx.fillStyle = '#2f7fe0'; ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.save(); rrect(ctx, -w / 2, -h / 2, w, h, rr); ctx.clip(); ctx.fillStyle = '#3fb35b'; ctx.beginPath(); ctx.ellipse(w * .3, 0, w * .3, h * .7, -.2, 0, TAU); ctx.fill(); ctx.restore();
+  rrect(ctx, -w / 2 + w * .06, -h / 2 + w * .06, w * .88, h - w * .12, rr * .8); fillStroke(ctx, '#ffffff', w * .015);
+  text(ctx, 'make her sick?', 0, -h * .2, w * .1, '#7a4bc4');
+  btn(ctx, -w * .2, h * .12, w * .17, '#3fb35b', 'YES', false); btn(ctx, w * .2, h * .12, w * .17, '#e8352e', 'NO', true);
+  badge(ctx, w * .33, -h * .02, w * .06, 'check'); badge(ctx, -w * .07, -h * .02, w * .05, 'x');
+  rrect(ctx, -w / 2, -h / 2, w, h, rr); ctx.lineWidth = w * .022; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.restore();
+}
+function wide() {
+  const c = document.getElementById('wide').getContext('2d');
+  bg(c, 700, 250, 1800, 6);
+  gramps(c, 1060, 860, 600);
+  mae(c, 640, 640, 470);
+  grade(c, 1280, 720);
+  cassette(c, 270, 230, 470, -.07, 'SHE ATE', 'A POD!', 70);
+  podInset(c, 1130, 160, 240, .1);
+}
+function tall() {
+  const c = document.getElementById('tall').getContext('2d');
+  bg(c, 600, 920, 2500, 11);
+  gramps(c, 860, 1960, 1000);
+  mae(c, 420, 1640, 760);
+  grade(c, 1080, 1920);
+  cassette(c, 540, 430, 820, -.05, 'SHE ATE', 'A POD!', 122);
+  podInset(c, 260, 900, 330, -.12);
+}
+document.fonts.load('700 40px Poppins').then(() => { wide(); tall(); window.DONE = true; });
+</script></body></html>
