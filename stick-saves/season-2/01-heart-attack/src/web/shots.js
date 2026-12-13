@@ -268,7 +268,7 @@ SHOTS.push({ start: TM.s9, end: TM.s10, tr: 'cut', draw(ctx, lt, t) {
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   label(ctx, 'stay with him', 540, 230, 48, '#3fb35b', kf(lt, [[.05, 0], [.25, 1, backOut]]));
   // inset card: stops breathing? -> CPR
-  const ci = cue('if', TM.s9 + 1.1, 0) - TM.s9, cc = kf(lt, [[ci, 0], [ci + .3, 1, backOut]]);
+  const ci = cue('stops', TM.s9 + 1.4) - TM.s9 - .3, cc = kf(lt, [[ci, 0], [ci + .3, 1, backOut]]);
   if (cc > 0) {
     ctx.save(); ctx.globalAlpha = clamp(cc); ctx.translate(540, 470); ctx.scale(cc, cc);
     rrect(ctx, -330, -120, 660, 240, 36); fillStroke(ctx, '#ffffff', 8);
