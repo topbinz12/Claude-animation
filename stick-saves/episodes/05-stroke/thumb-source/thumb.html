@@ -46,6 +46,10 @@ function bigText(ctx,str,x,y,size,fill='#fff',align='center'){
   text(ctx,str,x,y,size,fill,'#111',size*.2,'Poppins',700,align); ctx.shadowColor='transparent';
   text(ctx,str,x,y,size,fill,'#111',0,'Poppins',700,align); ctx.restore();
 }
+function shout(ctx,x,y,r,l1,l2,size){ ctx.save(); ctx.shadowColor='rgba(0,0,0,.35)'; ctx.shadowBlur=r*.08; ctx.shadowOffsetY=r*.03;
+  burst(ctx,x,y,r,14,'#ffffff',9,.8); ctx.restore(); burst(ctx,x,y,r,14,'#ffffff',9,.8);
+  text(ctx,l1,x,y-size*.5,size,'#e0392f',INK,size*.14); text(ctx,l1,x,y-size*.5,size,'#e0392f',INK,0);
+  text(ctx,l2,x,y+size*.62,size,'#e0392f',INK,size*.14); text(ctx,l2,x,y+size*.62,size,'#e0392f',INK,0); }
 function grade(ctx,w,h){ const g=ctx.createRadialGradient(w/2,h/2,Math.min(w,h)*.35,w/2,h/2,Math.max(w,h)*.75); g.addColorStop(0,'rgba(0,0,0,0)'); g.addColorStop(1,'rgba(10,5,20,.35)'); ctx.fillStyle=g; ctx.fillRect(0,0,w,h); }
 function inset(ctx, cx, cy, r){ // round inset with grandpa's face close up
   ctx.save(); circle(ctx,cx,cy,r); ctx.fillStyle='#fff7e0'; ctx.fill(); ctx.clip();
@@ -66,23 +70,21 @@ function drawKitchenBg(ctx, cx, cy, h, filter){
 function wide(){
   const c=document.getElementById('wide').getContext('2d'); const w=1280,h=720;
   c.save(); c.translate(0,0); drawKitchenBg(c, 640, 560, 2300, 'blur(7px)'); c.restore();
-  drawScreamSon(c, 400, 1080, 900);
-  inset(c, 1020, 430, 215);
-  label(c,'face droop?',1020,690,34,'#e8352e');
+  drawScreamSon(c, 360, 1080, 900);
+  inset(c, 1070, 470, 170);
+  label(c,'face droop?',1070,670,30,'#e8352e');
   grade(c,w,h);
-  bigText(c,'ACT',60,105,104,'#fff','left');
-  fastPills(c,330,95,104,118);
+  shout(c,860,140,185,"GRANDPA'S",'FACE!',54);
 }
 // ---------- 9:16 cover ----------
 function tall(){
   const c=document.getElementById('tall').getContext('2d'); const w=1080,h=1920;
   drawKitchenBg(c,540,1000,2100,'blur(7px)');
-  drawScreamSon(c, 540, 1720, 1200);
-  inset(c, 790, 1250, 230);
-  label(c,'face droop?',790,1530,44,'#e8352e');
+  drawScreamSon(c, 540, 1840, 1200);
+  inset(c, 800, 1330, 220);
+  label(c,'face droop?',800,1600,44,'#e8352e');
   grade(c,w,h);
-  bigText(c,'ACT',540,250,140);
-  fastPills(c,540-1.5*165,400,130,165);
+  shout(c,540,290,290,"GRANDPA'S",'FACE!',80);
 }
 document.fonts.load('700 40px Poppins').then(()=>{ wide(); tall(); window.DONE=true; });
 </script></body></html>
