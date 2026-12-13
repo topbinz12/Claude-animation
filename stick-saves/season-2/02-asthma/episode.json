@@ -1,0 +1,19 @@
+{
+  "title": "S2E2 asthma attack",
+  "vo_at": 5.0,
+  "gap": 0.24,
+  "tail": 0.5,
+  "endcard": 2.6,
+  "lines": [
+    "Deep breath. Your calm is her calm.",
+    "Quick quiz. Lie her down, or sit her up?",
+    {
+      "text": "Sit her up straight. It helps her breathe.",
+      "pre": 0.5
+    },
+    "Blue reliever inhaler: one puff every thirty to sixty seconds. Up to ten puffs.",
+    "Getting worse? No better after ten puffs? No inhaler? Call emergency services.",
+    "Help not there in ten minutes? Repeat the puffs.",
+    "Know someone with asthma? Send them this."
+  ]
+}

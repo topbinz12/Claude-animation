@@ -8,7 +8,7 @@ const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(
 C=$(( (N + 2) / 3 ))
 for k in 0 1 2; do node "$ENG/render_frames.js" "$EP/web" "$F" $((k*C)) $(((k+1)*C)) > "$F.log$k" 2>&1 & done; wait
 RAW=$F.raw.mp4
-ffmpeg -v error -y -framerate 30 -i "$F/f%05d.jpg" -i "$EP/audio/mix.wav" -map 0:v -map 1:a -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest "$RAW"
+ffmpeg -v error -y -framerate 30 -i "$F/f%05d.jpg" -i "$EP/audio/mix.wav" -map 0:v -map 1:a -c:v libx264 -preset medium -crf 21 -tune animation -pix_fmt yuv420p -c:a aac -b:a 192k -shortest "$RAW"
 J=$(ffmpeg -hide_banner -i "$RAW" -af loudnorm=I=-14:TP=-1.0:LRA=11:print_format=json -f null - 2>&1 | sed -n '/{/,/}/p')
 MI=$(echo "$J" | python3 -c "import json,sys;d=json.load(sys.stdin);print(f\"measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}\")")
 ffmpeg -v error -y -i "$RAW" -c:v copy -af "loudnorm=I=-14:TP=-1.0:LRA=11:$MI:linear=true" -ar 48000 -c:a aac -b:a 192k -movflags +faststart "$OUT"

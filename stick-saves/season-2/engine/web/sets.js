@@ -87,3 +87,44 @@ function armOver(ctx, o, side, tx, ty, bend = 1, al = 1) {
   ctx.beginPath(); ctx.moveTo(...p[0]); ctx.lineTo(...p[1]); ctx.lineTo(...p[2]); ctx.lineWidth = .028; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();
   circle(ctx, p[2][0], p[2][1], .03); ctx.fillStyle = INK; ctx.fill(); ctx.restore();
 }
+
+// park / playground: sky, hills, trees, grass, path, slide, swings, bench. fy = grass line
+function drawTree(ctx, x, y, s, col = '#3fa35b') {
+  rrect(ctx, x - s * .08, y - s * .7, s * .16, s * .72, s * .05); fillStroke(ctx, '#8a5a3a', s * .025);
+  for (const [dx, dy, r] of [[-.25, -.85, .32], [.25, -.85, .32], [0, -1.1, .38], [0, -.75, .3]]) { circle(ctx, x + dx * s, y + dy * s, r * s); fillStroke(ctx, col, s * .025); }
+  ctx.save(); circle(ctx, x + .1 * s, y - 1.0 * s, .3 * s); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.fillRect(x - s, y - 2 * s, 2 * s, 2 * s); ctx.restore();
+}
+function drawSlide(ctx, x, y, s) {
+  // ladder left, slide going down to the right. y = ground
+  line(ctx, x - s * .45, y, x - s * .35, y - s * .9, s * .05, '#e8352e'); line(ctx, x - s * .2, y, x - s * .15, y - s * .9, s * .05, '#e8352e');
+  for (let i = 1; i < 6; i++) line(ctx, x - s * (.45 - i * .017), y - i * s * .15, x - s * (.2 - i * .008), y - i * s * .15, s * .03, '#ffd23a');
+  rrect(ctx, x - s * .4, y - s * .97, s * .3, s * .1, s * .03); fillStroke(ctx, '#2f7fe0', s * .02);
+  ctx.beginPath(); ctx.moveTo(x - s * .12, y - s * .95); ctx.quadraticCurveTo(x + s * .25, y - s * .8, x + s * .45, y - s * .2); ctx.quadraticCurveTo(x + s * .5, y - s * .05, x + s * .7, y - s * .04);
+  ctx.lineTo(x + s * .7, y + s * .04); ctx.quadraticCurveTo(x + s * .42, y + s * .02, x + s * .37, y - s * .17); ctx.quadraticCurveTo(x + s * .2, y - s * .7, x - s * .12, y - s * .84); ctx.closePath(); fillStroke(ctx, '#ffd23a', s * .025);
+}
+function drawSwing(ctx, x, y, s, t, swing = 1) {
+  line(ctx, x - s * .55, y, x - s * .4, y - s, s * .05, '#2f7fe0'); line(ctx, x + s * .55, y, x + s * .4, y - s, s * .05, '#2f7fe0'); line(ctx, x - s * .45, y - s, x + s * .45, y - s, s * .06, '#2f7fe0');
+  for (const [k, ph] of [[-.2, 0], [.2, 1.8]]) { const a = Math.sin(t * 2.4 + ph) * .25 * swing, sx = x + k * s + Math.sin(a) * s * .7, sy = y - s + Math.cos(a) * s * .7;
+    line(ctx, x + k * s - s * .06, y - s, sx - s * .07, sy, s * .012); line(ctx, x + k * s + s * .06, y - s, sx + s * .07, sy, s * .012); rrect(ctx, sx - s * .09, sy - s * .015, s * .18, s * .04, s * .015); fillStroke(ctx, '#e8352e', s * .015); }
+}
+function drawBench(ctx, x, y, s) {
+  for (const sd of [-1, 1]) line(ctx, x + sd * s * .4, y, x + sd * s * .4, y - s * .25, s * .04);
+  rrect(ctx, x - s * .5, y - s * .3, s, s * .07, s * .02); fillStroke(ctx, '#c98a52', s * .02);
+  for (let i = 0; i < 2; i++) { rrect(ctx, x - s * .5, y - s * (.48 + i * .1), s, s * .07, s * .02); fillStroke(ctx, '#c98a52', s * .02); }
+}
+function drawPark(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1000; applyCam(ctx, cam, .3);
+  const g = ctx.createLinearGradient(0, -600, 0, fy); g.addColorStop(0, '#3ea6ee'); g.addColorStop(1, '#c9ecfb'); ctx.fillStyle = g; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  drawSun(ctx, 860, 120, 70, t, .8); drawCloud(ctx, 200 + (t * 10) % 60, 220, 70, 3); drawCloud(ctx, 720 - (t * 6) % 40, 360, 50, 7);
+  applyCam(ctx, cam, .6);
+  ctx.beginPath(); ctx.moveTo(-1600, fy - 60); for (let x = -1600; x <= 2700; x += 100) ctx.lineTo(x, fy - 140 - Math.sin(x * .004) * 70 - Math.sin(x * .011) * 25); ctx.lineTo(2700, fy + 400); ctx.lineTo(-1600, fy + 400); ctx.closePath(); fillStroke(ctx, '#8fd16a', 6);
+  for (const tx of [-300, 60, 980, 1350]) drawTree(ctx, tx, fy - 90, 230, '#4fb86a');
+  applyCam(ctx, cam, 1);
+  ctx.fillStyle = '#6cc35a'; ctx.fillRect(-1600, fy - 20, 4300, 2600); line(ctx, -1600, fy - 20, 2700, fy - 20, 6);
+  const R = rng(4); ctx.strokeStyle = 'rgba(40,110,40,.35)'; ctx.lineWidth = 5; for (let i = 0; i < 90; i++) { const gx = -1200 + R() * 3400, gy = fy + R() * 1500; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx - 8, gy - 20); ctx.moveTo(gx, gy); ctx.lineTo(gx + 8, gy - 18); ctx.stroke(); }
+  // sandy path
+  ctx.beginPath(); ctx.moveTo(380, fy - 20); ctx.lineTo(700, fy - 20); ctx.lineTo(1500, 2800); ctx.lineTo(-400, 2800); ctx.closePath(); fillStroke(ctx, '#f2d59a', 6);
+  if (o.slide !== false) drawSlide(ctx, o.slideX || 120, fy + 60, 520);
+  if (o.swing !== false) drawSwing(ctx, o.swingX || 900, fy + 40, 480, t, o.swingOn == null ? 1 : o.swingOn);
+  if (o.bench) drawBench(ctx, o.bench[0], o.bench[1], o.bench[2] || 420);
+}

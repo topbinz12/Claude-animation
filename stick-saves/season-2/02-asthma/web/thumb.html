@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../engine/web/lib.js"></script><script src="../../engine/web/chars.js"></script><script src="../../engine/web/env.js"></script><script src="../../engine/web/env2.js"></script><script src="../../engine/web/common.js"></script><script src="../../engine/web/sets.js"></script>
+<script>window.WORDS = []; window.LINES = []; window.END = 30; window.TOTAL = 32;</script><script src="shots.js"></script>
+<script>
+// S2E2 cover: blue bubble top-right, Jay screaming left, PHONE-shaped inset (Lily wheezing) right
+function bg(ctx, cx, cy, h, blur) {
+  const off = document.createElement('canvas'); off.width = ctx.canvas.width; off.height = ctx.canvas.height; const o = off.getContext('2d');
+  const k = h / 1920; o.translate(cx, cy); o.scale(k, k); o.translate(-540, -960);
+  const T = o.getTransform(); const old = window.applyCam; window.applyCam = c => c.setTransform(T);
+  drawPark(o, { x: 540, y: 960, z: 1 }, 2, { floor: 1000, bench: [560, 1330, 520] }); window.applyCam = old;
+  ctx.save(); ctx.filter = blur ? `blur(${blur}px)` : 'none'; ctx.drawImage(off, 0, 0); ctx.restore();
+}
+function grade(ctx, w, h) { const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .35, w / 2, h / 2, Math.max(w, h) * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,5,20,.35)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); }
+function jayScream(ctx, x, y, s) {
+  ctx.save(); ctx.translate(x, y - .765 * s); burst(ctx, 0, 0, s * .5, 14, '#ff4a3d', 4, .62); burst(ctx, 0, 0, s * .32, 12, '#ffd23a', 6, .6); ctx.restore();
+  drawStick(ctx, C(JAY, { x, y, s, shadow: false, arms: { L: [2.6, .25], R: [2.6, .25] }, armLen: 1.05, legs: { L: [.9, -1.8], R: [.9, -1.8] }, headTilt: .1, face: { eyes: 'squint', mouth: 'scream', browAng: -.35 } }));
+}
+function blueBubble(ctx, x, y, r, l1, l2, size, rot) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = r * .08; ctx.shadowOffsetY = r * .03;
+  rrect(ctx, -r * 1.25, -r * .62, r * 2.5, r * 1.24, r * .3); ctx.fillStyle = '#2f7fe0'; ctx.fill(); ctx.shadowColor = 'transparent';
+  path(ctx, [[-r * .5, r * .55], [-r * .95, r * 1.05], [-r * .1, r * .6]]); fillStroke(ctx, '#2f7fe0', r * .05);
+  rrect(ctx, -r * 1.25, -r * .62, r * 2.5, r * 1.24, r * .3); fillStroke(ctx, '#2f7fe0', r * .05);
+  for (const [s, yy] of [[l1, -size * .5], [l2, size * .62]]) { text(ctx, s, 0, yy, size, '#ffffff', INK, size * .14); text(ctx, s, 0, yy, size, '#ffffff', INK, 0); }
+  ctx.restore();
+}
+function phoneInset(ctx, cx, cy, w, rot) {
+  const h = w * 1.9; ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
+  rrect(ctx, -w / 2 - 14, -h / 2 - 14, w + 28, h + 28, w * .16); fillStroke(ctx, '#23232b', 8);
+  ctx.save(); rrect(ctx, -w / 2, -h / 2, w, h, w * .1); ctx.clip(); ctx.fillStyle = '#c9ecfb'; ctx.fillRect(-w, -h, 2 * w, 2 * h);
+  ctx.translate(-540 * w / 600, -960 * w / 600 + h * .05); ctx.scale(w / 600, w / 600);
+  const T = ctx.getTransform(); const old = window.applyCam; window.applyCam = c => c.setTransform(T); drawPark(ctx, { x: 540, y: 960, z: 1 }, 2, { floor: 1000, slideX: 60 }); window.applyCam = old;
+  const l = C(LILY, { x: 560, y: 1150, s: 560, lean: .15, headTilt: .15, face: { eyes: 'squint', mouth: 'o', browAng: .35 }, legs: { L: [.9, -1.8], R: [.9, -1.8] }, arms: { L: { ik: [0, -.5] }, R: { ik: [.25, -.35] } } });
+  drawStick(ctx, l); wheeze(ctx, 620, 1150 - .7 * 560, 1, 1, 1);
+  ctx.restore();
+  rrect(ctx, -w * .16, -h / 2 + 8, w * .32, w * .06, w * .03); ctx.fillStyle = '#23232b'; ctx.fill();
+  ctx.restore();
+}
+function wide() {
+  const c = document.getElementById('wide').getContext('2d');
+  bg(c, 640, 380, 2300, 7);
+  jayScream(c, 360, 1080, 900);
+  phoneInset(c, 1010, 400, 280, .08);
+  grade(c, 1280, 720);
+  blueBubble(c, 690, 140, 170, "CAN'T", 'BREATHE!', 64, -.04);
+}
+function tall() {
+  const c = document.getElementById('tall').getContext('2d');
+  bg(c, 540, 1000, 2100, 12);
+  jayScream(c, 320, 2120, 1400);
+  phoneInset(c, 810, 1000, 360, .08);
+  grade(c, 1080, 1920);
+  blueBubble(c, 540, 330, 300, "CAN'T", 'BREATHE!', 118, -.05);
+}
+document.fonts.load('700 40px Poppins').then(() => { wide(); tall(); window.DONE = true; });
+</script></body></html>

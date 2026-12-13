@@ -89,11 +89,16 @@ function drawStick(ctx, o) {
     else if (hat === 'tuft') drawTuft(ctx, hx, hy, hr, o.hatCol || '#3a2a22', lw);
     else if (hat === 'bun') drawBun(ctx, hx, hy, hr, o.hatCol || '#6b4430', lw);
     else if (hat === 'bald') drawBald(ctx, hx, hy, hr, o.hatCol || '#5a3a26', lw);
+    else if (hat === 'cap') drawCap(ctx, hx, hy, hr, o.hatCol || '#2f7fe0', lw);
+    else if (hat === 'pigtails') drawPigtails(ctx, hx, hy, hr, o.hatCol || '#6b4430', lw, o.bowCol || '#ff5fa8');
+    else if (hat === 'grandpa') drawBald(ctx, hx, hy, hr, o.hatCol || '#e9e6ef', lw);
+    else if (hat === 'beanie') drawBeanie(ctx, hx, hy, hr, o.hatCol || '#e8352e', lw);
   }
   if (!sil) { circle(ctx, hx, hy, hr); fillStroke(ctx, null, lw); }
   // face
   drawFace(ctx, hx, hy, hr, o.face || {}, o, sil);
-  if (o.stache && !sil) drawStache(ctx, hx + ((o.face || {}).turn || 0) * .06, hy + .062, o.hatCol || '#5a3a26', lw);
+  if (o.stache && !sil) drawStache(ctx, hx + ((o.face || {}).turn || 0) * .06, hy + .062, o.stacheCol || o.hatCol || '#5a3a26', lw);
+  if (o.glasses && !sil) { const tx = ((o.face || {}).turn || 0) * .06; for (const sd of [-1, 1]) { circle(ctx, hx + sd * .072 + tx, hy - .005, .058); ctx.lineWidth = lw * .9; ctx.strokeStyle = INK; ctx.stroke(); } line(ctx, hx - .016 + tx, hy - .01, hx + .016 + tx, hy - .01, lw * .9); }
   ctx.restore();
   ctx.restore();
 }
@@ -279,4 +284,33 @@ function drawStache(ctx, x, y, col, lw) {
   ctx.bezierCurveTo(x - .03, y - .035, x - .075, y - .02, x - .088, y + .02); ctx.bezierCurveTo(x - .06, y + .012, x - .03, y + .02, x, y + .008);
   ctx.bezierCurveTo(x + .03, y + .02, x + .06, y + .012, x + .088, y + .02); ctx.bezierCurveTo(x + .075, y - .02, x + .03, y - .035, x, y - .012);
   fillStroke(ctx, col, lw * .8);
+}
+
+// sideways baseball cap (friend)
+function drawCap(ctx, hx, hy, hr, col, lw) {
+  ctx.beginPath(); ctx.moveTo(hx + hr * .55, hy - hr * .6); ctx.quadraticCurveTo(hx + hr * 1.35, hy - hr * .72, hx + hr * 1.45, hy - hr * .45); ctx.quadraticCurveTo(hx + hr * 1.1, hy - hr * .3, hx + hr * .6, hy - hr * .32); ctx.closePath(); fillStroke(ctx, col, lw);
+  const dome = () => { ctx.beginPath(); ctx.arc(hx, hy, hr + .01, Math.PI + .22, -.22); ctx.quadraticCurveTo(hx, hy - hr * .5, hx - (hr + .01) * Math.cos(.22), hy - (hr + .01) * Math.sin(.22)); ctx.closePath(); };
+  dome(); fillStroke(ctx, col, lw);
+  ctx.save(); dome(); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,.22)'; ellipse(ctx, hx - hr * .35, hy - hr * .82, hr * .3, hr * .1, -.3); ctx.fill(); ctx.restore();
+  circle(ctx, hx, hy - hr - .004, .022); fillStroke(ctx, col, lw * .8);
+}
+// two pigtails with bows (little sister)
+function drawPigtails(ctx, hx, hy, hr, col, lw, bow) {
+  for (const sd of [-1, 1]) {
+    const px = hx + sd * hr * 1.08, py = hy - hr * .35;
+    ctx.beginPath(); ctx.moveTo(px - sd * hr * .1, py - hr * .14); ctx.quadraticCurveTo(px + sd * hr * .55, py - hr * .05, px + sd * hr * .5, py + hr * .55); ctx.quadraticCurveTo(px + sd * hr * .15, py + hr * .25, px - sd * hr * .05, py + hr * .12); ctx.closePath(); fillStroke(ctx, col, lw);
+    for (const k of [-1, 1]) { ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + k * hr * .2, py - hr * .14); ctx.lineTo(px + k * hr * .2, py + hr * .14); ctx.closePath(); fillStroke(ctx, bow, lw * .8); }
+    circle(ctx, px, py, hr * .07); fillStroke(ctx, bow, lw * .8);
+  }
+  const cap = () => { ctx.beginPath(); ctx.arc(hx, hy, hr + .008, Math.PI * .95, Math.PI * .05, false); ctx.quadraticCurveTo(hx + hr * .5, hy - hr * .45, hx, hy - hr * .5); ctx.quadraticCurveTo(hx - hr * .5, hy - hr * .45, hx - hr * .99, hy + hr * .05); ctx.closePath(); };
+  cap(); fillStroke(ctx, col, lw);
+  ctx.save(); cap(); ctx.clip(); ctx.fillStyle = 'rgba(255,255,255,.16)'; ellipse(ctx, hx - hr * .4, hy - hr * .78, hr * .28, hr * .09, -.4); ctx.fill(); ctx.restore();
+}
+// knitted beanie with a pompom
+function drawBeanie(ctx, hx, hy, hr, col, lw) {
+  const dome = () => { ctx.beginPath(); ctx.arc(hx, hy, hr + .012, Math.PI + .25, -.25); ctx.lineTo(hx + (hr + .012) * Math.cos(.25), hy - (hr + .012) * Math.sin(.25) + .02); ctx.lineTo(hx - (hr + .012) * Math.cos(.25), hy - (hr + .012) * Math.sin(.25) + .02); ctx.closePath(); };
+  circle(ctx, hx, hy - hr * 1.12, hr * .2); fillStroke(ctx, '#ffffff', lw);
+  dome(); fillStroke(ctx, col, lw);
+  rrect(ctx, hx - hr * 1.02, hy - hr * .38, hr * 2.04, hr * .26, hr * .1); fillStroke(ctx, col, lw);
+  ctx.save(); dome(); ctx.clip(); ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = lw * .6; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(hx + i * hr * .28, hy - hr * .3); ctx.lineTo(hx + i * hr * .22, hy - hr * 1.1); ctx.stroke(); } ctx.restore();
 }

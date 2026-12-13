@@ -98,3 +98,41 @@ function phoneUp(ctx, lt, t, y = 860, o = {}) {
 }
 // fast soft background + dark, for close-ups
 const bgSoft = (ctx, fn, amt = 9) => softDraw(ctx, fn, amt, .12);
+// A/B quiz card: two options, a 3-2-1 ring, then the answer lights up (ans = 0 or 1)
+function quizCard(ctx, y, a, b, ans, lt, tReveal, icons = []) {
+  const p = kf(lt, [[0, 0], [.3, 1, backOut]]); if (p <= 0) return;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = clamp(p);
+  const rv = clamp((lt - tReveal) / .25);
+  [a, b].forEach((str, i) => {
+    const x = i ? 790 : 290, right = i === ans, sc = p * (rv > 0 ? (right ? 1 + .08 * backOut(rv) : 1 - .1 * rv) : 1);
+    ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.globalAlpha = clamp(p) * (rv > 0 && !right ? 1 - .5 * rv : 1);
+    rrect(ctx, -220, -200, 440, 400, 40); fillStroke(ctx, rv > 0 && right ? '#e9fbe9' : '#ffffff', 9);
+    circle(ctx, -170, -150, 44); fillStroke(ctx, i ? '#2f7fe0' : '#ff8a3d', 7); text(ctx, i ? 'B' : 'A', -170, -146, 54, '#fff');
+    if (icons[i]) { ctx.save(); ctx.translate(0, -20); icons[i](ctx); ctx.restore(); }
+    text(ctx, str, 0, 145, 50, INK);
+    if (rv > 0) badge(ctx, 170, -150, 46 * (right ? backOut(rv) : rv), right ? 'check' : 'x', 1);
+    ctx.restore();
+  });
+  if (rv <= 0) { const k = clamp(lt / tReveal); ctx.save(); circle(ctx, 540, y, 70); fillStroke(ctx, '#ffd23a', 8); text(ctx, String(Math.max(1, 3 - Math.floor(k * 3))), 540, y + 6, 70, INK); ctx.restore(); }
+  ctx.restore();
+}
+// generic NOOO scream: who = character base; bg(c, cam) draws the set; drop(c, lt) draws falling props
+function screamShot(ctx, lt, t, o) {
+  const calm = o.calm || 0, shakeOn = o.shakeOn == null ? 1 : o.shakeOn, gray = o.gray || 0;
+  const zk = easeOut(clamp(lt / 1.8));
+  const sh = shake(t, 22 * shakeOn * Math.exp(-lt * 1.4) * (lt > .12 ? 1 : 0), 2.2);
+  const cam = { x: 540 + sh[0], y: 960 + sh[1], z: 1.05 + zk * .3 + calm * .06, r: Math.sin(lt * 3) * .01 * shakeOn };
+  softDraw(ctx, c => o.bg(c, cam), 6);
+  ctx.save(); applyCam(ctx, cam, 1);
+  const drop = easeOut(clamp(lt / .3)), oy = lerp(1400, 1541, drop), HX = 540, HY = oy - .765 * 1100;
+  const ba = (1 - calm) * kf(lt, [[.05, 0], [.25, 1, backOut]]);
+  if (ba > 0) { ctx.save(); ctx.globalAlpha = .9 * ba; ctx.translate(HX, HY); ctx.rotate(lt * .4); burst(ctx, 0, 0, 560 * (.92 + .06 * Math.sin(lt * 20)), 14, o.burstA || '#ff4a3d', 4, .62); burst(ctx, 0, 0, 360, 12, o.burstB || '#ffd23a', 6, .6); ctx.restore(); }
+  if (calm > 0) for (let i = 0; i < 3; i++) { const k = ((lt * .6 + i / 3) % 1); ctx.save(); ctx.globalAlpha = calm * (1 - k) * .6; circle(ctx, HX, HY, 240 + k * 420); ctx.lineWidth = 22; ctx.strokeStyle = '#8fd0ff'; ctx.stroke(); ctx.restore(); }
+  if (o.drop) o.drop(ctx, lt);
+  const A = (a0, a1) => lerp(a0, a1, calm > 0 ? 1 - calm : drop);
+  const arms = { L: [A(.3, 2.6), A(-.1, .25)], R: [A(.3, 2.6), A(-.1, .25)] };
+  const face = calm > .4 ? { eyes: 'normal', mouth: 'flat', browAng: .25, look: [0, .1] } : { eyes: 'squint', mouth: 'scream', browAng: -.35 };
+  drawStick(ctx, C(o.who, { x: HX, y: oy, s: 1100, shadow: false, arms, armLen: 1.05, legs: { L: [.9, -1.8], R: [.9, -1.8] }, headTilt: (1 - calm) * (-.12 + Math.sin(lt * 18) * .02), face }));
+  ctx.restore(); desat(ctx, gray);
+  if (calm === 0 && gray === 0) { const fa = kf(lt, [[.1, 0], [.18, 1], [.5, 0]]); flash(ctx, '#ff2020', .35 * fa); }
+}
