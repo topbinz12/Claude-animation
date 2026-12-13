@@ -49,7 +49,7 @@ fi
 
   if [ "$MODE" = "push" ]; then
     cd "$CLONE" || exit 0
-    git add usage.jsonl ratings.jsonl 2>/dev/null
+    for f in usage.jsonl ratings.jsonl; do [ -f "$f" ] && git add "$f"; done
     if ! git diff --cached --quiet 2>/dev/null; then
       git -c user.name="skill-ranker" -c user.email="noreply@anthropic.com" commit -qm "Update skill usage log"
       git push -q origin "HEAD:$BRANCH" 2>/dev/null || true
