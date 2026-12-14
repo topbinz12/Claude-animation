@@ -205,3 +205,5 @@ SHOTS.push({ start: L(6), end: window.END, tr: 'whip', draw(ctx, lt, t) {
     ctx.beginPath(); ctx.moveTo(-30, 25); ctx.quadraticCurveTo(-25, -20, 20, -20); ctx.lineWidth = 14; ctx.strokeStyle = '#fff'; ctx.lineCap = 'round'; ctx.stroke(); path(ctx, [[15, -45], [45, -20], [15, 5]]); ctx.fillStyle = '#fff'; ctx.fill(); ctx.restore(); }
 } });
 SHOTS.push(endCardShot(window.END, window.TOTAL));
+// first-second hook banner (growth plan, added Dec 2026)
+window.HOOK = { l1: "SHE CAN'T BREATHE.", l2: 'LIE HER DOWN?', col: '#2f7fe0', c2: '#ffd23a' };

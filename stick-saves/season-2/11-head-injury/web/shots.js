@@ -218,3 +218,5 @@ SHOTS.push({ start: L(7), end: window.END, tr: 'whip', draw(ctx, lt, t) {
   const sp = pop(t, c_(7, 'send', 31.41) - .1); if (sp > 0) { ctx.save(); ctx.translate(540, 1620); ctx.scale(sp, sp); rrect(ctx, -320, -64, 640, 128, 64); fillStroke(ctx, '#ff5fa8', 8); path(ctx, [[-250, -24], [-180, 0], [-250, 24], [-236, 0]]); fillStroke(ctx, '#ffffff', 4); text(ctx, 'send this to a skater', 40, 4, 46, '#fff'); ctx.restore(); }
 } });
 SHOTS.push(endCardShot(window.END, window.TOTAL));
+// first-second hook banner (growth plan, added Dec 2026)
+window.HOOK = { l1: 'HE HIT HIS HEAD.', l2: 'FILM IT OR HELP?', col: '#ff2d95', c2: '#ffd23a' };

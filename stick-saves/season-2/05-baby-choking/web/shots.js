@@ -263,3 +263,5 @@ SHOTS.push({ start: L(6), end: window.END, tr: 'cut', draw(ctx, lt, t) {
   if (pp > 0) { const px = lerp(300, 1180, easeIn(pp)), py = lerp(1620, 1100, pp) - Math.sin(Math.PI * pp) * 150; paperPlane(ctx, px, py, 90, -.35); label(ctx, 'new parent? send it', 540, 1640, 40, '#2f7fe0', clamp(pp * 4)); }
 } });
 SHOTS.push(endCardShot(window.END, window.TOTAL));
+// first-second hook banner (growth plan, added Dec 2026)
+window.HOOK = { l1: 'THE BABY WENT QUIET.', l2: 'IS THAT CHOKING?', col: '#d0508f', c2: '#ffd23a' };

@@ -177,3 +177,5 @@ SHOTS.push({ start: L(6), end: window.END, tr: 'whip', draw(ctx, lt, t) {
   if (fp > 0) { ctx.save(); ctx.translate(540, 1620); ctx.scale(fp, fp); rrect(ctx, -200, -64, 400, 128, 64); fillStroke(ctx, '#e8352e', 8); text(ctx, '+ follow', 0, 4, 58, '#fff'); ctx.restore(); }
 } });
 SHOTS.push(endCardShot(window.END, window.TOTAL));
+// first-second hook banner (growth plan, added Dec 2026)
+window.HOOK = { l1: 'SPRAY IN HIS EYE!', l2: 'WHAT FIRST?', col: '#f28c28', c2: '#ffffff' };

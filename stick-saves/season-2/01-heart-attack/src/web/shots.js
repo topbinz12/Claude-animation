@@ -321,3 +321,5 @@ SHOTS.push({ start: TM.s11, end: TM.end, tr: 'cut', draw(ctx, lt, t) {
   label(ctx, 'Emergency', 540, 1090, 48, '#ffd23a', clamp(a(.6)), INK);
   ctx.save(); ctx.globalAlpha = clamp(a(.8)); text(ctx, '911 US · 999 UK · 112 EU', 540, 1200, 54, '#fff', INK, 8); ctx.restore();
 } });
+// first-second hook banner (growth plan, added Dec 2026)
+window.HOOK = { l1: "HE SAYS IT'S HEARTBURN.", l2: 'OR IS IT HIS HEART?', col: '#2a3f8f', c2: '#ffd23a', end: 3.0 };

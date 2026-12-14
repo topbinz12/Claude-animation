@@ -48,6 +48,24 @@ function blit(src, dx, blur) {
   for (let k = 0; k < n; k++) { const off = n > 1 ? (k / (n - 1) - .5) * blur : 0; out.globalAlpha = 1 / (k + 1); const x = dx + off; out.drawImage(src, x, 0); if (x > 0) out.drawImage(src, x - W, 0); if (x < 0) out.drawImage(src, x + W, 0); }
   out.restore();
 }
+// first-second hook (growth plan): a big question banner from frame 1 until the voice starts. Set window.HOOK in shots.js:
+// { l1, l2, col (banner), c2 (line 2 colour), y, rot, end (default: first voice line) }
+function drawHook(ctx, t) {
+  const HK = window.HOOK; if (!HK) return;
+  const end = HK.end != null ? HK.end : (window.LINES && LINES[0] ? LINES[0][0] - .05 : 1.5);
+  if (t >= end) return;
+  const a = clamp((end - t) / .25), sc = 1.12 - .12 * easeOut(clamp(t / .2));
+  const fit = (str, size) => { ctx.font = `700 ${size}px Poppins`; const w = ctx.measureText(str).width; return w > 820 ? size * 820 / w : size; };
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.translate(540, HK.y || 350); ctx.rotate(HK.rot != null ? HK.rot : -.03); ctx.scale(sc, sc);
+  const s1 = fit(HK.l1, 80), s2 = fit(HK.l2, 72);
+  ctx.font = `700 ${s1}px Poppins`; let w = ctx.measureText(HK.l1).width; ctx.font = `700 ${s2}px Poppins`; w = Math.max(w, ctx.measureText(HK.l2).width);
+  const bw = Math.min(940, w + 110);
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8; rrect(ctx, -bw / 2, -122, bw, 244, 40); ctx.fillStyle = HK.col || '#e8352e'; ctx.fill(); ctx.restore();
+  rrect(ctx, -bw / 2, -122, bw, 244, 40); fillStroke(ctx, null, 9);
+  text(ctx, HK.l1, 0, -46, s1, '#ffffff', INK, s1 * .1); text(ctx, HK.l1, 0, -46, s1, '#ffffff');
+  text(ctx, HK.l2, 0, 52, s2, HK.c2 || '#ffd23a', INK, s2 * .1); text(ctx, HK.l2, 0, 52, s2, HK.c2 || '#ffd23a');
+  ctx.restore();
+}
 function renderFrame(f) {
   const tNew = f / FPS; const t = Math.min(toOld(tNew), SHOTS[SHOTS.length - 1].end - 1e-3);
   let i = SHOTS.findIndex(s => t >= s.start && t < s.end); if (i < 0) i = SHOTS.length - 1;
@@ -66,6 +84,7 @@ function renderFrame(f) {
   const g = out.createRadialGradient(540, 900, 500, 540, 960, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,5,20,.32)'); out.fillStyle = g; out.fillRect(0, 0, W, H);
   out.globalCompositeOperation = 'overlay'; out.globalAlpha = .07; const gr = grains[f % 4]; const pat = out.createPattern(gr, 'repeat'); out.fillStyle = pat; out.translate((f * 37) % 256, (f * 91) % 256); out.fillRect(-256, -256, W + 512, H + 512);
   out.restore();
+  drawHook(out, tNew);
   drawCaption(out, tNew);
 }
 window.renderFrame = renderFrame; window.TOTAL_FRAMES = TOTAL_FRAMES; window.DUR = DUR;

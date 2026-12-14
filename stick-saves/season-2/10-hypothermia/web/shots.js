@@ -221,3 +221,5 @@ SHOTS.push({ start: L(7), end: window.END, tr: 'whip', draw(ctx, lt, t) {
   const sp = pop(t, c_(7, 'winter', 31.6) - .2); if (sp > 0) { ctx.save(); ctx.translate(540, 1620); ctx.scale(sp, sp); rrect(ctx, -300, -64, 600, 128, 64); fillStroke(ctx, '#2f7fe0', 8); text(ctx, '❄', -220, 4, 64, '#ffffff'); text(ctx, 'check on them', 40, 4, 50, '#fff'); ctx.restore(); }
 } });
 SHOTS.push(endCardShot(window.END, window.TOTAL));
+// first-second hook banner (growth plan, added Dec 2026)
+window.HOOK = { l1: "GRAN'S SHAKING.", l2: 'IS SHE JUST COLD?', col: '#3d8fd1', c2: '#ffffff' };

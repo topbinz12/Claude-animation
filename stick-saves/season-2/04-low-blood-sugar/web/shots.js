@@ -183,3 +183,5 @@ SHOTS.push({ start: L(6), end: window.END, tr: 'whip', draw(ctx, lt, t) {
   if (sp > 0) { ctx.save(); ctx.translate(540, 1620); ctx.scale(sp, sp); rrect(ctx, -170, -60, 340, 120, 60); fillStroke(ctx, '#2f7fe0', 7); path(ctx, [[-120, -12], [-60, -12], [-60, -38], [-10, 0], [-60, 38], [-60, 12], [-120, 12]]); ctx.fillStyle = '#fff'; ctx.fill(); text(ctx, 'send', 70, 4, 52, '#fff'); ctx.restore(); }
 } });
 SHOTS.push(endCardShot(window.END, window.TOTAL));
+// first-second hook banner (growth plan, added Dec 2026)
+window.HOOK = { l1: "DAD'S ACTING WEIRD.", l2: "WHAT'S WRONG?", col: '#3fa35b', c2: '#ffd23a' };

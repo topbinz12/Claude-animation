@@ -247,3 +247,5 @@ SHOTS.push({ start: L(7), end: window.END, tr: 'whip', draw(ctx, lt, t) {
   if (sp > 0) { ctx.save(); ctx.translate(540, 1620); ctx.scale(sp, sp); rrect(ctx, -300, -64, 600, 128, 64); fillStroke(ctx, KIT, 8); text(ctx, '@', -220, 4, 72, '#ffd23a'); text(ctx, 'tag a teammate', 40, 4, 50, '#fff'); ctx.restore(); }
 } });
 SHOTS.push(endCardShot(window.END, window.TOTAL));
+// first-second hook banner (growth plan, added Dec 2026)
+window.HOOK = { l1: "HIS SLEEVE'S ON FIRE!", l2: 'SHOULD HE RUN?', col: '#e8352e', c2: '#ffd23a' };

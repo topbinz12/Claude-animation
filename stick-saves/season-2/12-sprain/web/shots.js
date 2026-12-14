@@ -171,3 +171,5 @@ SHOTS.push({ start: L(8), end: window.END, tr: 'whip', draw(ctx, lt, t) {
   const sp = pop(t, c_(8, 'tag', 28.18) - .05); if (sp > 0) { ctx.save(); ctx.translate(540, 1620); ctx.scale(sp, sp); rrect(ctx, -380, -64, 760, 128, 64); fillStroke(ctx, '#e8352e', 8); text(ctx, "@ tag your team's ankle-roller", 0, 4, 44, '#fff'); ctx.restore(); }
 } });
 SHOTS.push(endCardShot(window.END, window.TOTAL));
+// first-second hook banner (growth plan, added Dec 2026)
+window.HOOK = { l1: 'HE ROLLED HIS ANKLE.', l2: 'HEAT OR ICE?', col: '#2a2f3a', c2: '#ffb21a', y: 690, end: 1.6 };

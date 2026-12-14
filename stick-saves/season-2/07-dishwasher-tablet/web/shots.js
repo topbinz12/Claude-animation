@@ -175,3 +175,5 @@ SHOTS.push({ start: T_LOCK, end: window.END, tr: 'cut', draw(ctx, lt, t) {
   if (sp > 0) { ctx.save(); ctx.translate(540, 1620); ctx.scale(sp, sp); rrect(ctx, -290, -64, 580, 128, 64); fillStroke(ctx, '#7a4bc4', 8); path(ctx, [[-250, -12], [-195, -12], [-195, -38], [-145, 0], [-195, 38], [-195, 12], [-250, 12]]); ctx.fillStyle = '#fff'; ctx.fill(); text(ctx, 'to grandparents', 60, 4, 48, '#fff'); ctx.restore(); }
 } });
 SHOTS.push(endCardShot(window.END, window.TOTAL));
+// first-second hook banner (growth plan, added Dec 2026)
+window.HOOK = { l1: 'SHE BIT A POD!', l2: 'MAKE HER SICK?', col: '#1f9e9a', c2: '#ffd23a' };

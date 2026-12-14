@@ -170,3 +170,5 @@ SHOTS.push({ start: L(6), end: window.END, tr: 'whip', draw(ctx, lt, t) {
   const cs = cueIn(6, 'save', L(6)), b = pop(t, cs); if (b > 0) { bookmark(ctx, 540, 1610, 110 * b, clamp(b)); }
 } });
 SHOTS.push(endCardShot(window.END, window.TOTAL));
+// first-second hook banner (growth plan, added Dec 2026)
+window.HOOK = { l1: "SHE'S GOING DOWN!", l2: 'WOULD YOU KNOW?', col: '#ff5fa8', c2: '#ffffff' };

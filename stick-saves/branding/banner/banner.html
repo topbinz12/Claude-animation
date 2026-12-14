@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Poppins;font-weight:700;src:url(../../season-2/engine/web/fonts/Poppins-Bold.ttf)}body{margin:0}</style></head><body>
+<canvas id="c" width="2560" height="1440"></canvas>
+<script src="../../season-2/engine/web/lib.js"></script><script src="../../season-2/engine/web/chars.js"></script><script src="../../season-2/engine/web/env.js"></script><script src="../../season-2/engine/web/env2.js"></script><script src="../../season-2/engine/web/common.js"></script><script src="../../season-2/engine/web/sets.js"></script>
+<script>
+const KAI = { cols: ['#8cc63f', '#8cc63f'], hat: 'beanie', hatCol: '#e8352e', belt: false };
+const ZOE = { cols: ['#8a4fd6', '#8a4fd6'], hat: 'pigtails', hatCol: '#5a3a26', belt: false };
+const GRAN = { cols: ['#2fb3a6', '#2fb3a6'], hat: 'bun', hatCol: '#cfcfd6', belt: false };
+const SAMI = { cols: ['#f28c28', '#f28c28'], hat: 'cap', hatCol: '#2f7fe0', belt: false };
+function draw() {
+  const ctx = document.getElementById('c').getContext('2d'); const W = 2560, H = 1440;
+  // background: bright red with soft stripes + dots
+  ctx.fillStyle = '#e8352e'; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalAlpha = .1; for (let x = -H; x < W; x += 120) { ctx.beginPath(); ctx.moveTo(x, H); ctx.lineTo(x + H, 0); ctx.lineTo(x + H + 60, 0); ctx.lineTo(x + 60, H); ctx.fillStyle = '#fff'; ctx.fill(); } ctx.restore();
+  // safe area (all devices): x 507-2053, y 508-931. Desktop shows the full width, y 508-931.
+  const cx = 1280;
+  const crew = [[GRAN, 330, 'smile', 1], [SON, 610, 'grin', 0], [MOM, 790, 'smile', 1], [UNC, 1770, 'smile', 0], [SAMI, 1950, 'grin', 1], [KAI, 2230, 'grin', 0]];
+  crew.forEach(([p, x, m, wave]) => drawStick(ctx, C(p, { x, y: 915, s: 300, shadow: false, face: { eyes: 'normal', mouth: m },
+    arms: wave ? { L: [.3, -.1], R: [2.0, 1.0] } : { L: [2.0, 1.0], R: [.3, -.1] }, legs: POSE.idle.legs, flip: x > cx ? -1 : 1 })));
+  burst(ctx, cx, 585, 150, 12, '#ffd23a', 4, .62);
+  circle(ctx, cx, 585, 66); fillStroke(ctx, '#ffffff', 10); ctx.fillStyle = '#e8352e'; ctx.fillRect(cx - 38, 585 - 13, 76, 26); ctx.fillRect(cx - 13, 585 - 38, 26, 76);
+  text(ctx, 'STICK SAVES', cx, 760, 104, '#ffffff', INK, 14); text(ctx, 'STICK SAVES', cx, 760, 104, '#ffffff');
+  rrect(ctx, cx - 430, 805, 860, 76, 38); ctx.fillStyle = INK; ctx.fill();
+  text(ctx, '30-second first aid that could save a life', cx, 856, 37, '#ffd23a');
+  text(ctx, 'NEW SHORT EVERY DAY', cx, 1080, 54, '#ffffff', INK, 9); text(ctx, 'NEW SHORT EVERY DAY', cx, 1080, 54, '#ffffff');
+  window.DONE = true;
+}
+document.fonts.load('700 40px Poppins').then(draw);
+</script></body></html>
