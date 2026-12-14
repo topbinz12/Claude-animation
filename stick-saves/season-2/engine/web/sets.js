@@ -497,3 +497,49 @@ function drawCottage(ctx, cam, t, o = {}) {
   line(ctx, tx, fy - 230, tx, fy - 380, 8); path(ctx, [[tx - 70, fy - 380], [tx + 70, fy - 380], [tx + 50, fy - 470], [tx - 50, fy - 470]]); fillStroke(ctx, '#ffd27a', 6);
   if (o.chair !== false) armchair(ctx, o.chairX || 420, fy + 60);
 }
+// ---------- S2E11 skate park ----------
+// skateboard, side view: (x, y) = middle of the deck underside, s = deck length
+function skateboard(ctx, x, y, s, rot = 0, col = '#ff5fa8') {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  for (const sx of [-.3, .3]) { rrect(ctx, sx * s - s * .07, s * .02, s * .14, s * .05, s * .02); ctx.fillStyle = '#9aa3ad'; ctx.fill(); circle(ctx, sx * s - s * .045, s * .09, s * .05); fillStroke(ctx, '#ffd23a', s * .015); circle(ctx, sx * s + s * .045, s * .09, s * .05); fillStroke(ctx, '#ffd23a', s * .015); }
+  ctx.beginPath(); ctx.moveTo(-s * .5, -s * .07); ctx.quadraticCurveTo(-s * .44, s * .02, -s * .36, s * .02); ctx.lineTo(s * .36, s * .02); ctx.quadraticCurveTo(s * .44, s * .02, s * .5, -s * .07); ctx.lineTo(s * .5, -s * .1); ctx.quadraticCurveTo(s * .44, -s * .02, s * .36, -s * .02); ctx.lineTo(-s * .36, -s * .02); ctx.quadraticCurveTo(-s * .44, -s * .02, -s * .5, -s * .1); ctx.closePath(); fillStroke(ctx, col, s * .02);
+  ctx.restore();
+}
+// kicker ramp (wedge): x0 = low end, rises to the right
+function kicker(ctx, x0, gy, w, h) { path(ctx, [[x0, gy], [x0 + w, gy - h], [x0 + w, gy]]); fillStroke(ctx, '#c48a52', 7); line(ctx, x0 + w, gy - h, x0 + w, gy, 7); for (let i = 1; i < 4; i++) line(ctx, x0 + w * i / 4, gy - h * i / 4, x0 + w * i / 4, gy, 4, 'rgba(0,0,0,.2)'); line(ctx, x0 + 10, gy - 4, x0 + w, gy - h - 2, 9, '#7d8a96'); }
+function peasBag(ctx, x, y, s, rot = 0, towel = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  rrect(ctx, -s * .5, -s * .36, s, s * .72, s * .16); fillStroke(ctx, '#3fb35b', s * .04);
+  for (let i = 0; i < 9; i++) { const R = rng(i + 50); circle(ctx, (R() - .5) * s * .75, (R() - .3) * s * .45, s * .07); fillStroke(ctx, '#8be06a', s * .02); }
+  rrect(ctx, -s * .32, -s * .3, s * .64, s * .2, s * .06); fillStroke(ctx, '#ffffff', s * .025); text(ctx, 'PEAS', 0, -s * .19, s * .15, '#2c8a3e');
+  if (towel > 0) { ctx.save(); ctx.beginPath(); ctx.rect(-s * .7, -s * .6, s * 1.4 * towel, s * 1.2); ctx.clip(); rrect(ctx, -s * .62, -s * .48, s * 1.24, s * .96, s * .2); fillStroke(ctx, '#f6f2ea', s * .04);
+    for (let i = 0; i < 3; i++) line(ctx, -s * .62, -s * .2 + i * s * .2, s * .62, -s * .2 + i * s * .2, s * .05, i === 1 ? '#e8352e' : '#2f7fe0'); ctx.restore(); }
+  ctx.restore();
+}
+function iceCube(ctx, x, y, s, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); rrect(ctx, -s / 2, -s / 2, s, s, s * .18); fillStroke(ctx, '#d6f1ff', s * .06); path(ctx, [[-s * .3, -s * .3], [-s * .05, -s * .3], [-s * .3, -s * .05]]); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore(); }
+function drawSkatePark(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1000;
+  applyCam(ctx, cam, .25);
+  const g = ctx.createLinearGradient(0, -800, 0, fy); g.addColorStop(0, '#46b6f5'); g.addColorStop(1, '#fff0c2'); ctx.fillStyle = g; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  drawSun(ctx, 820, 60, 80, t, .9); drawCloud(ctx, 160 + (t * 9) % 60, 180, 65, 2); drawCloud(ctx, 640 - (t * 5) % 40, 320, 45, 8);
+  applyCam(ctx, cam, .5);
+  const sk = ['#9db4e8', '#b7a6e6', '#8fc3e0', '#a9b8d8'];
+  for (let i = 0; i < 14; i++) { const x = -1000 + i * 240, h = 420 + ((i * 7) % 5) * 90; rrect(ctx, x, fy - h - 120, 220, h + 200, 4); ctx.fillStyle = sk[i % 4]; ctx.fill(); for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) { rrect(ctx, x + 26 + c * 64, fy - h - 80 + r * 90, 36, 50, 4); ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fill(); } }
+  for (const tx of [-500, 300, 1100, 1700]) drawTree(ctx, tx, fy - 60, 200, '#4fb86a');
+  applyCam(ctx, cam, .8);
+  // graffiti wall
+  const wx0 = -900, wx1 = 2400, wy = fy - 420;
+  ctx.fillStyle = '#c9cdd3'; ctx.fillRect(wx0, wy, wx1 - wx0, 460); line(ctx, wx0, wy, wx1, wy, 7); for (let x = wx0; x < wx1; x += 260) line(ctx, x, wy, x, fy + 40, 4, 'rgba(0,0,0,.15)');
+  const tags = [['SK8', '#ff5fa8', '#ffd23a'], ['RAD', '#2fb3a1', '#ffffff'], ['GO!', '#7a4bc4', '#ff8a3d'], ['WOW', '#ff8a3d', '#2f7fe0'], ['YO', '#e8352e', '#ffd23a'], ['FLY', '#2f7fe0', '#8be06a']];
+  tags.forEach(([w, c1, c2], i) => { const x = -600 + i * 470, y = wy + 300 + (i % 2) * 30; ctx.save(); ctx.globalAlpha = .5; ctx.translate(x, y); ctx.rotate((i % 2 ? .08 : -.1)); ellipse(ctx, 0, 0, 120, 60); ctx.fillStyle = c2; ctx.fill(); text(ctx, w, 0, 8, 80, c1, INK, 8); text(ctx, w, 0, 8, 80, c1); ctx.restore(); });
+  // chain-link fence on top of the wall
+  ctx.save(); ctx.globalAlpha = .55; for (let x = wx0; x < wx1; x += 36) { line(ctx, x, wy - 260, x + 130, wy, 2.5, '#5d6670'); line(ctx, x + 130, wy - 260, x, wy, 2.5, '#5d6670'); } ctx.restore();
+  line(ctx, wx0, wy - 262, wx1, wy - 262, 6, '#5d6670'); for (let x = wx0; x < wx1; x += 400) line(ctx, x, wy - 270, x, wy, 9, '#5d6670');
+  applyCam(ctx, cam, 1);
+  ctx.fillStyle = '#d9dde3'; ctx.fillRect(-1600, fy, 4300, 2600); ctx.fillStyle = 'rgba(80,90,110,.18)'; ctx.fillRect(-1600, fy, 4300, 16);
+  for (let i = 0; i < 12; i++) { const bx = -1600 + i * 400; line(ctx, 540 + (bx - 540) * .3, fy, bx, 2900, 4, 'rgba(80,90,110,.25)'); }
+  for (let j = 0; j < 4; j++) line(ctx, -1600, fy + 140 + j * j * 90, 2700, fy + 140 + j * j * 90, 4, 'rgba(80,90,110,.2)');
+  if (o.kicker !== false) kicker(ctx, o.kickX == null ? 300 : o.kickX, o.kickY || fy + 90, 230, 130);
+  if (o.rail !== false) { const rx = o.railX == null ? 1150 : o.railX; line(ctx, rx - 200, fy + 20, rx + 200, fy + 20, 12, '#ff5f5f'); for (const px of [rx - 150, rx + 150]) line(ctx, px, fy + 20, px, fy + 90, 10, '#7d8a96'); }
+  if (o.bench) drawBench(ctx, o.bench, fy + 60, 420);
+}

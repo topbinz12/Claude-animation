@@ -1,0 +1,67 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../engine/web/lib.js"></script><script src="../../engine/web/chars.js"></script><script src="../../engine/web/env.js"></script><script src="../../engine/web/env2.js"></script><script src="../../engine/web/common.js"></script><script src="../../engine/web/sets.js"></script>
+<script>window.WORDS = []; window.LINES = []; window.END = 30; window.TOTAL = 32;</script><script src="shots.js"></script>
+<script>
+// S2E11 cover: SPRAY-PAINT GRAFFITI words, neon pink with lime glow and drips, tilted, 3 words "HEAD vs CONCRETE";
+// Leo flat on his back with daze stars, phones pushed in from the edges filming him; SKATEBOARD-DECK inset "24H"
+function bg(ctx, cx, cy, h, blur) {
+  const off = document.createElement('canvas'); off.width = ctx.canvas.width; off.height = ctx.canvas.height; const o = off.getContext('2d');
+  const k = h / 1920; o.translate(cx, cy); o.scale(k, k); o.translate(-540, -960);
+  const T = o.getTransform(); const old = window.applyCam; window.applyCam = c => c.setTransform(T);
+  drawSkatePark(o, { x: 540, y: 960, z: 1 }, 1, { floor: FY, rail: false, kicker: false }); window.applyCam = old;
+  ctx.save(); ctx.filter = blur ? `blur(${blur}px)` : 'none'; ctx.drawImage(off, 0, 0); ctx.restore();
+}
+function grade(ctx, w, h) { const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .35, w / 2, h / 2, Math.max(w, h) * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(20,10,40,.42)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); }
+function leo(ctx, x, y, s) {   // x, y = hip, lying on his back, head to the left
+  drawStick(ctx, C(LEO, { x: x + .3 * s, y, s, lean: -Math.PI / 2, shadow: false, legs: { L: [.5, -.4], R: [.3, -.9] }, arms: { L: [2.4, .3], R: [.6, -.4] }, face: { eyes: 'squint', mouth: 'o' } }));
+  for (let i = 0; i < 5; i++) { const an = i / 5 * TAU + .4; star5(ctx, x - .765 * s + Math.cos(an) * .3 * s, y - .32 * s + Math.sin(an) * .1 * s, s * .05, an, '#ffd23a'); }
+}
+function phoneHand(ctx, x, y, s, rot, flash) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  line(ctx, 0, s * 1.6, 0, s * .3, s * .12);
+  rrect(ctx, -s * .34, -s * .6, s * .68, s * 1.0, s * .1); fillStroke(ctx, '#2a2f3a', s * .05); rrect(ctx, -s * .27, -s * .52, s * .54, s * .82, s * .06); ctx.fillStyle = '#7fd0ff'; ctx.fill();
+  circle(ctx, 0, -s * .12, s * .14); ctx.lineWidth = s * .04; ctx.strokeStyle = '#ffffff'; ctx.stroke(); text(ctx, '● REC', 0, -s * .4, s * .12, '#e8352e'); ellipse(ctx, 0, s * .36, s * .3, s * .2); ctx.fillStyle = INK; ctx.fill(); ellipse(ctx, -s * .3, s * .12, s * .09, s * .16); ctx.fill();
+  if (flash) { ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(0, -s * .55, 0, 0, -s * .55, s * .7); g.addColorStop(0, 'rgba(255,255,255,.95)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(-s, -s * 1.3, s * 2, s * 1.5); ctx.restore(); }
+  ctx.restore();
+}
+function spray(ctx, x, y, lines, size, rot) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  lines.forEach(([str, sz], i) => { const yy = i * size * 1.02, fs = size * sz;
+    ctx.save(); ctx.font = `700 ${fs}px Poppins`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.shadowColor = '#b6ff3a'; ctx.shadowBlur = fs * .28; ctx.lineJoin = 'round'; ctx.lineWidth = fs * .2; ctx.strokeStyle = INK; ctx.strokeText(str, 0, yy); ctx.shadowBlur = 0;
+    ctx.fillStyle = '#ff4fa3'; ctx.fillText(str, 0, yy);
+    const w = ctx.measureText(str).width; for (let d = 0; d < 6; d++) { const R = rng(d + i * 9 + 3), dx = (R() - .5) * w * .9, len = fs * (.15 + R() * .35); rrect(ctx, dx - fs * .03, yy + fs * .32, fs * .06, len, fs * .03); ctx.fillStyle = '#ff4fa3'; ctx.fill(); circle(ctx, dx, yy + fs * .32 + len, fs * .045); ctx.fill(); }
+    ctx.restore(); });
+  ctx.restore();
+}
+function deckInset(ctx, x, y, w, rot) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = w * .1; ctx.shadowOffsetY = w * .03;
+  rrect(ctx, -w * .2, -w * .5, w * .4, w, w * .2); ctx.fillStyle = '#ffd23a'; ctx.fill(); ctx.shadowColor = 'transparent'; rrect(ctx, -w * .2, -w * .5, w * .4, w, w * .2); ctx.lineWidth = w * .03; ctx.strokeStyle = INK; ctx.stroke();
+  for (const sy of [-.33, .33]) for (const sx of [-.06, .06]) { circle(ctx, sx * w, sy * w, w * .018); ctx.fillStyle = INK; ctx.fill(); }
+  ctx.rotate(-Math.PI / 2); text(ctx, '24H', 0, w * .02, w * .2, '#ffffff', INK, w * .035); text(ctx, '24H', 0, w * .02, w * .2, '#ffffff'); ctx.restore();
+}
+function wide() {
+  const c = document.getElementById('wide').getContext('2d');
+  bg(c, 640, 240, 1600, 5);
+  c.save(); ellipse(c, 420, 650, 320, 30); c.fillStyle = 'rgba(40,40,60,.2)'; c.fill(); c.restore();
+  leo(c, 520, 610, 520);
+  skateboard(c, 820, 670, 220, -.25);
+  phoneHand(c, 700, 470, 150, -.4, true); phoneHand(c, 70, 420, 140, .45, false);
+  grade(c, 1280, 720);
+  spray(c, 960, 150, [['HEAD', 1], ['vs', .55], ['CONCRETE', .66]], 128, -.08);
+  deckInset(c, 1170, 590, 230, .5);
+}
+function tall() {
+  const c = document.getElementById('tall').getContext('2d');
+  bg(c, 540, 820, 2400, 8);
+  c.save(); ellipse(c, 480, 1330, 460, 40); c.fillStyle = 'rgba(40,40,60,.2)'; c.fill(); c.restore();
+  leo(c, 600, 1290, 880);
+  phoneHand(c, 880, 1020, 230, -.35, true); phoneHand(c, 140, 950, 210, .4, false); phoneHand(c, 560, 1640, 200, -.1, true);
+  grade(c, 1080, 1920);
+  spray(c, 540, 300, [['HEAD', 1], ['vs', .55], ['CONCRETE', .62]], 230, -.07);
+  deckInset(c, 900, 1640, 330, .5);
+}
+document.fonts.load('700 40px Poppins').then(() => { wide(); tall(); window.DONE = true; });
+</script></body></html>

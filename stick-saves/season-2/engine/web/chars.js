@@ -93,6 +93,7 @@ function drawStick(ctx, o) {
     else if (hat === 'pigtails') drawPigtails(ctx, hx, hy, hr, o.hatCol || '#6b4430', lw, o.bowCol || '#ff5fa8');
     else if (hat === 'grandpa') drawBald(ctx, hx, hy, hr, o.hatCol || '#e9e6ef', lw);
     else if (hat === 'beanie') drawBeanie(ctx, hx, hy, hr, o.hatCol || '#e8352e', lw);
+    else if (hat === 'helmet') drawHelmet(ctx, hx, hy, hr, o.hatCol || '#2f7fe0', lw);
   }
   if (!sil) { circle(ctx, hx, hy, hr); fillStroke(ctx, null, lw); }
   // face
@@ -313,4 +314,12 @@ function drawBeanie(ctx, hx, hy, hr, col, lw) {
   dome(); fillStroke(ctx, col, lw);
   rrect(ctx, hx - hr * 1.02, hy - hr * .38, hr * 2.04, hr * .26, hr * .1); fillStroke(ctx, col, lw);
   ctx.save(); dome(); ctx.clip(); ctx.strokeStyle = 'rgba(0,0,0,.18)'; ctx.lineWidth = lw * .6; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(hx + i * hr * .28, hy - hr * .3); ctx.lineTo(hx + i * hr * .22, hy - hr * 1.1); ctx.stroke(); } ctx.restore();
+}
+
+// skate helmet: round shell over the top of the head, vents, chin strap
+function drawHelmet(ctx, hx, hy, hr, col, lw) {
+  const R = hr * 1.12, shell = () => { ctx.beginPath(); ctx.arc(hx, hy - hr * .05, R, Math.PI + .12, -.12); ctx.quadraticCurveTo(hx + R * .95, hy - hr * .18, hx + R * .9, hy - hr * .14); ctx.lineTo(hx - R * .9, hy - hr * .14); ctx.quadraticCurveTo(hx - R * .95, hy - hr * .18, hx - R * Math.cos(.12), hy - hr * .05 - R * Math.sin(.12)); ctx.closePath(); };
+  shell(); fillStroke(ctx, col, lw);
+  ctx.save(); shell(); ctx.clip(); for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.ellipse(hx + i * hr * .42, hy - hr * .82, hr * .1, hr * .2, 0, 0, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fill(); } ctx.beginPath(); ctx.arc(hx - hr * .3, hy - hr * .7, hr * .45, Math.PI * 1.1, Math.PI * 1.5); ctx.lineWidth = lw * .8; ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.stroke(); ctx.restore();
+  ctx.beginPath(); ctx.moveTo(hx - R * .82, hy - hr * .12); ctx.quadraticCurveTo(hx - hr * .7, hy + hr * .9, hx, hy + hr * 1.02); ctx.quadraticCurveTo(hx + hr * .7, hy + hr * .9, hx + R * .82, hy - hr * .12); ctx.lineWidth = lw * .55; ctx.strokeStyle = INK; ctx.stroke();
 }

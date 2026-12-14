@@ -1,0 +1,17 @@
+{
+  "title": "S2E11 head injury",
+  "vo_at": 3.1,
+  "gap": 0.24,
+  "tail": 0.5,
+  "endcard": 2.6,
+  "lines": [
+    "He hit his head. Sit him down. No more skating today.",
+    {"text": "Hold frozen peas on it, wrapped in a towel.", "pre": 0.2},
+    "Never put ice straight on skin.",
+    {"text": "Then watch him. Very sleepy, being sick, or confused? Call emergency services.", "pre": 0.2},
+    "Clear fluid from his nose or ears? That's an emergency too.",
+    {"text": "Myth: keep them awake. Truth: they can sleep.", "pre": 0.2},
+    "Just make sure an adult stays with them for the first twenty-four hours.",
+    {"text": "Helmet on. Send this to a skater.", "pre": 0.2}
+  ]
+}

@@ -48,6 +48,18 @@ function tracker(ctx, steps, active, lt, a = 1, style = 'tiles', y = 225) {
       if (done) badge(ctx, 86, yy, 26, 'check', a); if (on) { ctx.save(); ctx.textAlign = 'left'; ctx.font = '700 36px Poppins'; const w = ctx.measureText(sub).width + 40; rrect(ctx, 140, yy - 30, w * clamp(p), 60, 30); fillStroke(ctx, col, 4); ctx.globalAlpha = a * clamp(p); text(ctx, sub, 140 + w / 2, yy + 2, 36, '#fff'); ctx.restore(); } });
     ctx.restore(); return;
   }
+  if (style === 'stickers') {   // die-cut skate stickers slapped down a column on the right
+    steps.forEach(([n0, sub, col], i) => { if (i > active) return; const x = 960, yy = y + i * 118, on = i === active, rot = [-.12, .1, -.06, .14, -.1][i % 5];
+      const k = on ? (lt < .22 ? lerp(1.8, 1, easeOut(lt / .22)) : 1) : .82, al = on ? clamp(lt / .12) : .9;
+      ctx.save(); ctx.globalAlpha = a * al; ctx.translate(x, yy); ctx.rotate(rot); ctx.scale(k, k);
+      const sc = (r, ri) => { const P = []; for (let j = 0; j < 24; j++) { const an = j / 24 * TAU, rr = j % 2 ? ri : r; P.push([Math.cos(an) * rr, Math.sin(an) * rr]); } path(ctx, P); };
+      ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 4; sc(64, 56); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.shadowColor = 'transparent';
+      sc(52, 46); fillStroke(ctx, done(i) ? '#3fb35b' : col, 5); text(ctx, n0, 0, 4, 48, '#fff', INK, 8); text(ctx, n0, 0, 4, 48, '#fff'); ctx.restore();
+      if (i < active) badge(ctx, x + 40, yy - 36, 20, 'check', a);
+      if (on && lt < 1.3) { ctx.save(); ctx.globalAlpha = a * clamp(p) * (1 - clamp((lt - 1.0) / .3)); ctx.font = '700 36px Poppins'; const w = ctx.measureText(sub).width + 44; ctx.translate(x - 74 - w / 2, yy); ctx.rotate(rot * .5); rrect(ctx, -w / 2, -32, w, 64, 14); fillStroke(ctx, '#ffffff', 5); text(ctx, sub, 0, 3, 36, col); ctx.restore(); } });
+    function done(i) { return i < active; }
+    ctx.restore(); return;
+  }
   if (style === 'tags') {   // price tags hanging from a string (supermarket)
     ctx.beginPath(); ctx.moveTo(150, y - 70); ctx.quadraticCurveTo(540, y - 30, 930, y - 70); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
     steps.forEach(([n0, sub, col], i) => { const x = 540 + (i - (n - 1) / 2) * 200, on = i === active, done = i < active, sw = on ? Math.sin(lt * 5) * .12 * Math.exp(-lt * 1.5) : 0, k = on ? p : .8;
