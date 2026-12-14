@@ -600,3 +600,82 @@ function drawPitch(ctx, cam, t, o = {}) {
   if (o.bench != null) { const bx = o.bench; rrect(ctx, bx - 300, fy - 340, 600, 330, 30); ctx.fillStyle = 'rgba(200,230,255,.35)'; ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); rrect(ctx, bx - 260, fy - 120, 520, 40, 10); fillStroke(ctx, '#2f7fe0', 6); for (const s of [-1, 1]) line(ctx, bx + s * 220, fy - 80, bx + s * 220, fy - 20, 8); }
   if (o.drizzle) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = .22; for (let i = 0; i < 70; i++) { const R = rng(i + 300), x = (R() * 1300 + t * 260) % 1300 - 100, y = (R() * 2100 + t * 1500) % 2100 - 100; line(ctx, x, y, x - 10, y + 40, 3, '#ffffff'); } ctx.restore(); }
 }
+
+// ---------- S2E8: gamer's bedroom (periwinkle wall, steady cyan LED strip, desk + monitor, night window, bed) ----------
+// no flicker anywhere in this set: the seizure episode must not flash
+function gamingChair(ctx, x, gy, rot = 0, s = 1) {
+  ctx.save(); ctx.translate(x, gy); ctx.rotate(rot); ctx.scale(s, s);
+  for (const dx of [-90, 0, 90]) { line(ctx, 0, -40, dx, -8, 12); circle(ctx, dx, -4, 14); fillStroke(ctx, '#2a2f3a', 5); }
+  rrect(ctx, -12, -190, 24, 150, 8); fillStroke(ctx, '#9aa3b5', 5);
+  rrect(ctx, -130, -250, 260, 70, 26); fillStroke(ctx, '#e8352e', 7);
+  ctx.save(); ctx.translate(-70, -240); ctx.rotate(-.12); rrect(ctx, -70, -390, 140, 400, 50); fillStroke(ctx, '#e8352e', 7);
+  rrect(ctx, -22, -380, 44, 380, 18); ctx.fillStyle = '#2a2f3a'; ctx.fill(); rrect(ctx, -46, -330, 92, 60, 24); fillStroke(ctx, '#ffffff', 5); ctx.restore();
+  rrect(ctx, 100, -320, 26, 90, 10); fillStroke(ctx, '#2a2f3a', 5);
+  ctx.restore();
+}
+function headset(ctx, x, y, s, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.beginPath(); ctx.arc(0, 0, s * .5, Math.PI * 1.05, Math.PI * 1.95); ctx.lineWidth = s * .1; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = s * .05; ctx.strokeStyle = '#5fffe0'; ctx.stroke();
+  for (const sd of [-1, 1]) { rrect(ctx, sd * s * .5 - s * .16, -s * .08, s * .32, s * .42, s * .14); fillStroke(ctx, '#2a2f3a', s * .05); circle(ctx, sd * s * .5, s * .13, s * .08); ctx.fillStyle = '#5fffe0'; ctx.fill(); }
+  ctx.restore();
+}
+function controller(ctx, x, y, s, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.beginPath(); ctx.moveTo(-s * .5, -s * .15); ctx.quadraticCurveTo(0, -s * .3, s * .5, -s * .15); ctx.quadraticCurveTo(s * .7, s * .3, s * .45, s * .32); ctx.quadraticCurveTo(s * .25, s * .3, s * .15, s * .08); ctx.lineTo(-s * .15, s * .08); ctx.quadraticCurveTo(-s * .25, s * .3, -s * .45, s * .32); ctx.quadraticCurveTo(-s * .7, s * .3, -s * .5, -s * .15); ctx.closePath(); fillStroke(ctx, '#ffffff', s * .06);
+  circle(ctx, -s * .28, 0, s * .07); ctx.fillStyle = INK; ctx.fill(); [['#e8352e', .28, -.07], ['#3fb35b', .38, .02], ['#2f7fe0', .18, .02], ['#ffd23a', .28, .1]].forEach(([c, bx, by]) => { circle(ctx, bx * s, by * s, s * .045); ctx.fillStyle = c; ctx.fill(); });
+  ctx.restore();
+}
+function pillowProp(ctx, x, y, w, h, col = '#ffffff', rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.quadraticCurveTo(0, -h * .75, w / 2, -h / 2); ctx.quadraticCurveTo(w * .62, 0, w / 2, h / 2); ctx.quadraticCurveTo(0, h * .75, -w / 2, h / 2); ctx.quadraticCurveTo(-w * .62, 0, -w / 2, -h / 2); ctx.closePath(); fillStroke(ctx, col, Math.max(4, h * .07)); ctx.restore(); }
+function spoon(ctx, x, y, s, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); rrect(ctx, -s * .05, 0, s * .1, s * .75, s * .05); fillStroke(ctx, '#d6dbe6', s * .04); ellipse(ctx, 0, -s * .08, s * .16, s * .22); fillStroke(ctx, '#e9edf5', s * .045); ctx.restore(); }
+function stopwatch(ctx, x, y, r, secs, a = 1) {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha = clamp(a); ctx.translate(x, y);
+  rrect(ctx, -r * .14, -r * 1.22, r * .28, r * .22, r * .06); fillStroke(ctx, '#9aa3b5', r * .05); rrect(ctx, -r * .26, -r * 1.34, r * .52, r * .14, r * .06); fillStroke(ctx, '#e8352e', r * .05);
+  circle(ctx, 0, 0, r); fillStroke(ctx, '#ffffff', r * .07);
+  ctx.beginPath(); ctx.arc(0, 0, r * .82, -Math.PI / 2, -Math.PI / 2 + TAU * ((secs % 60) / 60)); ctx.lineWidth = r * .14; ctx.strokeStyle = '#2f7fe0'; ctx.lineCap = 'round'; ctx.stroke();
+  const m = Math.floor(secs / 60), sc = Math.floor(secs % 60); text(ctx, `${m}:${String(sc).padStart(2, '0')}`, 0, r * .04, r * .5, INK);
+  ctx.restore();
+}
+function drawBedroom(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1000;
+  applyCam(ctx, cam, .6);
+  ctx.fillStyle = '#8fa2f0'; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  ctx.fillStyle = 'rgba(255,255,255,.22)'; for (let y = -700; y < fy; y += 120) for (let x = -2000 + ((y / 120) % 2) * 60; x < 3000; x += 120) star5(ctx, x, y, 9, .3, 'rgba(255,255,255,.22)');
+  ctx.save(); ctx.shadowColor = '#5fffe0'; ctx.shadowBlur = 30; rrect(ctx, -2000, fy - 990, 5000, 18, 9); ctx.fillStyle = '#7ffff0'; ctx.fill(); ctx.restore();
+  // night window with moon, yellow curtains
+  rrect(ctx, 760, fy - 800, 290, 300, 10); fillStroke(ctx, '#ffffff', 6);
+  const g = ctx.createLinearGradient(0, fy - 780, 0, fy - 520); g.addColorStop(0, '#2a2f6e'); g.addColorStop(1, '#6a63c0'); rrect(ctx, 776, fy - 784, 258, 268, 4); ctx.fillStyle = g; ctx.fill();
+  circle(ctx, 960, fy - 710, 36); ctx.fillStyle = '#fff6c9'; ctx.fill(); circle(ctx, 975, fy - 722, 30); ctx.fillStyle = '#2f3478'; ctx.fill();
+  [[810, -750], [870, -690], [840, -600], [1000, -610], [930, -560]].forEach(([sx, sy]) => star5(ctx, sx, fy + sy, 8, 0, '#fff6c9'));
+  line(ctx, 905, fy - 784, 905, fy - 516, 8, '#fff'); line(ctx, 776, fy - 650, 1034, fy - 650, 8, '#fff'); rrect(ctx, 776, fy - 784, 258, 268, 4); fillStroke(ctx, null, 6);
+  for (const s of [-1, 1]) { const cx = s < 0 ? 740 : 1070; ctx.beginPath(); ctx.moveTo(cx, fy - 820); ctx.lineTo(cx - s * 70, fy - 820); ctx.quadraticCurveTo(cx - s * 25, fy - 660, cx - s * 50, fy - 480); ctx.lineTo(cx + s * 10, fy - 480); ctx.closePath(); fillStroke(ctx, '#ffcf5a', 5); }
+  // posters
+  ctx.save(); ctx.translate(560, fy - 760); ctx.rotate(.04); rrect(ctx, -90, -120, 180, 240, 8); fillStroke(ctx, '#ff8a3d', 6); circle(ctx, 0, -20, 50); fillStroke(ctx, '#ffd23a', 5); text(ctx, 'LVL 99', 0, 80, 34, '#fff', INK, 6); text(ctx, 'LVL 99', 0, 80, 34, '#fff'); ctx.restore();
+  // door (left)
+  if (o.door != null) { const dx = o.doorX == null ? -140 : o.doorX, dw = 300; rrect(ctx, dx - 20, fy - 900, dw + 40, 900, 8); fillStroke(ctx, '#ffffff', 7); ctx.fillStyle = '#ffe9b8'; ctx.fillRect(dx, fy - 880, dw, 880); if (o.doorFig) o.doorFig(ctx, dx + dw / 2, fy); const vis = dw * (1 - o.door * .85); rrect(ctx, dx, fy - 880, vis, 880, 6); fillStroke(ctx, '#5a6fd0', 6); circle(ctx, dx + vis - 30, fy - 430, 14); ctx.fillStyle = INK; ctx.fill(); }
+  applyCam(ctx, cam, .85);
+  // desk + monitor + keyboard + mug
+  const dX = o.deskX == null ? 320 : o.deskX;
+  rrect(ctx, dX - 240, fy - 330, 480, 34, 10); fillStroke(ctx, '#f4f4fb', 6); for (const sd of [-1, 1]) { rrect(ctx, dX + sd * 210 - 14, fy - 300, 28, 300, 8); fillStroke(ctx, '#d0d4e6', 5); }
+  rrect(ctx, dX - 20, fy - 420, 40, 95, 6); fillStroke(ctx, '#2a2f3a', 5); rrect(ctx, dX - 80, fy - 340, 160, 16, 6); fillStroke(ctx, '#2a2f3a', 5);
+  rrect(ctx, dX - 190, fy - 640, 380, 240, 18); fillStroke(ctx, '#2a2f3a', 7);
+  ctx.save(); rrect(ctx, dX - 172, fy - 622, 344, 204, 8); ctx.clip();
+  const sg = ctx.createLinearGradient(0, fy - 622, 0, fy - 418); sg.addColorStop(0, '#5fc8ff'); sg.addColorStop(1, '#c9f0ff'); ctx.fillStyle = sg; ctx.fillRect(dX - 172, fy - 622, 344, 204);
+  ellipse(ctx, dX - 80, fy - 420, 160, 60); ctx.fillStyle = '#5cc063'; ctx.fill(); ellipse(ctx, dX + 100, fy - 410, 180, 70); ctx.fillStyle = '#4aa852'; ctx.fill();
+  rrect(ctx, dX - 10, fy - 500, 34, 44, 6); ctx.fillStyle = '#e8352e'; ctx.fill(); circle(ctx, dX + 7, fy - 512, 14); ctx.fillStyle = '#ffd9b0'; ctx.fill();
+  if (o.screen === 'paused' || o.screen === 'quest') { ctx.fillStyle = 'rgba(20,20,50,.55)'; ctx.fillRect(dX - 172, fy - 622, 344, 204); text(ctx, o.screen === 'paused' ? 'PAUSED' : 'QUEST', dX, fy - (o.screen === 'quest' ? 550 : 520), 50, '#ffffff'); if (o.screen === 'quest') text(ctx, 'COMPLETE', dX, fy - 490, 50, '#ffd23a'); }
+  ctx.restore();
+  rrect(ctx, dX - 130, fy - 360, 200, 26, 6); fillStroke(ctx, '#ffffff', 5); if (o.mug !== false) { rrect(ctx, dX + 120, fy - 400, 56, 70, 10); fillStroke(ctx, '#ffd23a', 5); ctx.beginPath(); ctx.arc(dX + 180, fy - 365, 18, -1.3, 1.3); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); }
+  // bed (right)
+  const bX = o.bedX == null ? 1060 : o.bedX;
+  rrect(ctx, bX + 230, fy - 420, 60, 440, 14); fillStroke(ctx, '#b77c45', 6);
+  rrect(ctx, bX - 300, fy - 210, 560, 200, 18); fillStroke(ctx, '#c98a52', 6);
+  rrect(ctx, bX - 290, fy - 260, 540, 90, 30); fillStroke(ctx, '#ffffff', 6);
+  if (o.blanket !== false) { rrect(ctx, bX - 300, fy - 250, 430, 150, 30); fillStroke(ctx, '#ff8a3d', 6); for (let i = 0; i < 3; i++) line(ctx, bX - 260 + i * 130, fy - 240, bX - 260 + i * 130, fy - 110, 6, 'rgba(255,255,255,.5)'); }
+  pillowProp(ctx, bX + 170, fy - 280, 140, 70, '#ffffff');
+  applyCam(ctx, cam, 1);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(-2000, fy - 24, 5000, 24); line(ctx, -2000, fy - 24, 3000, fy - 24, 4);
+  ctx.fillStyle = '#d79b62'; ctx.fillRect(-2000, fy, 5000, 2200);
+  for (let i = 0; i < 40; i++) { const bx = -2000 + i * 130; line(ctx, 540 + (bx - 540) * .2, fy, bx, 3000, 4, '#bb7f48'); }
+  ctx.fillStyle = 'rgba(60,30,10,.18)'; ctx.fillRect(-2000, fy, 5000, 12);
+  if (o.rug !== false) { ellipse(ctx, 560, fy + 230, 600, 150); fillStroke(ctx, '#a77be0', 6); ellipse(ctx, 560, fy + 230, 480, 110); ctx.lineWidth = 8; ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.stroke(); }
+}

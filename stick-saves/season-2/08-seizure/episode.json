@@ -1,0 +1,18 @@
+{
+  "title": "S2E8 seizure",
+  "vo_at": 1.25,
+  "gap": 0.22,
+  "tail": 0.5,
+  "endcard": 2.6,
+  "lines": [
+    "It's a seizure. Don't hold him down.",
+    "Move hard things away. Cushion his head.",
+    {"text": "Now, spot the three mistakes.", "pre": 0.2},
+    {"text": "Holding him down. A spoon in his mouth. A drink. All wrong.", "pre": 1.3},
+    "Nothing goes in his mouth. Not even fingers.",
+    {"text": "Time it. Over five minutes, or his first one ever? Call emergency services.", "pre": 0.2},
+    "Or if he's hurt, or doesn't wake up properly.",
+    {"text": "Shaking stops? Roll him onto his side. Stay with him.", "pre": 0.2},
+    {"text": "How many did you spot? Comment below.", "pre": 0.2}
+  ]
+}

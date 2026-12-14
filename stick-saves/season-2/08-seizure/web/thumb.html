@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../engine/web/lib.js"></script><script src="../../engine/web/chars.js"></script><script src="../../engine/web/env.js"></script><script src="../../engine/web/env2.js"></script><script src="../../engine/web/common.js"></script><script src="../../engine/web/sets.js"></script>
+<script>window.WORDS = []; window.LINES = []; window.END = 30; window.TOTAL = 32;</script><script src="shots.js"></script>
+<script>
+// S2E8 cover (growth-plan cover rule: huge scared face + 1 word + burst): Zoe screaming "BRO?!" in a white shout
+// bubble, cyan/purple burst behind her, gamer-bedroom background; inset = a monitor frame showing Kai on the floor
+function bg(ctx, cx, cy, h, blur) {
+  const off = document.createElement('canvas'); off.width = ctx.canvas.width; off.height = ctx.canvas.height; const o = off.getContext('2d');
+  const k = h / 1920; o.translate(cx, cy); o.scale(k, k); o.translate(-540, -960);
+  const T = o.getTransform(); const old = window.applyCam; window.applyCam = c => c.setTransform(T);
+  drawBedroom(o, { x: 540, y: 960, z: 1 }, 1, { floor: FY, screen: 'game' }); window.applyCam = old;
+  ctx.save(); ctx.filter = blur ? `blur(${blur}px)` : 'none'; ctx.drawImage(off, 0, 0); ctx.restore();
+}
+function grade(ctx, w, h) { const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .35, w / 2, h / 2, Math.max(w, h) * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(30,10,60,.45)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); }
+function zoe(ctx, x, y, s) { drawStick(ctx, C(ZOE, { x, y, s, shadow: false, arms: { L: [2.35, 1.0], R: [2.35, 1.0] }, legs: POSE.idle.legs, face: { eyes: 'wide', mouth: 'scream', browAng: .4 } })); }
+function shout(ctx, x, y, w, h, str, size, rot) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const P = [];
+  for (let i = 0; i < 26; i++) { const a = i / 26 * TAU, r = i % 2 ? .82 : 1.08; P.push([Math.cos(a) * w / 2 * r, Math.sin(a) * h / 2 * r]); }
+  path(ctx, P); fillStroke(ctx, '#ffffff', size * .07);
+  text(ctx, str, 0, size * .05, size, '#e8352e', INK, size * .09); text(ctx, str, 0, size * .05, size, '#e8352e');
+  ctx.restore();
+}
+function inset(ctx, x, y, w, rot) {   // monitor-shaped inset with Kai on the floor
+  const h = w * .62; ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = w * .08; rrect(ctx, -w / 2, -h / 2, w, h, w * .06); ctx.fillStyle = '#2a2f3a'; ctx.fill(); ctx.restore();
+  rrect(ctx, -w / 2, -h / 2, w, h, w * .06); ctx.lineWidth = w * .02; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.save(); rrect(ctx, -w / 2 + w * .04, -h / 2 + w * .04, w * .92, h - w * .08, w * .03); ctx.clip();
+  ctx.fillStyle = '#d79b62'; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.fillStyle = '#8fa2f0'; ctx.fillRect(-w / 2, -h / 2, w, h * .3);
+  const k = w / 1000; ctx.scale(k, k); ctx.translate(-560, -1080); ellipse(ctx, 560, 1210, 520, 110); fillStroke(ctx, '#a77be0', 6);
+  kaiLying(ctx, 640, 1.3, { shake: 1 }); ctx.restore();
+  rrect(ctx, -w * .44, h / 2 - w * .17, w * .36, w * .11, w * .055); fillStroke(ctx, '#e8352e', w * .012); text(ctx, '● 0:47', -w * .26, h / 2 - w * .113, w * .06, '#ffffff');
+  ctx.restore();
+}
+function wide() {
+  const c = document.getElementById('wide').getContext('2d');
+  bg(c, 640, 360, 1500, 6); grade(c, 1280, 720);
+  burst(c, 390, 400, 400, 13, '#36e0ff', 4, .55); burst(c, 390, 400, 300, 11, '#ffd23a', 9, .6);
+  zoe(c, 390, 900, 640);
+  shout(c, 900, 200, 600, 300, 'BRO?!', 150, -.06);
+  inset(c, 990, 530, 440, .05);
+}
+function tall() {
+  const c = document.getElementById('tall').getContext('2d');
+  bg(c, 540, 960, 2200, 8); grade(c, 1080, 1920);
+  burst(c, 540, 1000, 700, 13, '#36e0ff', 4, .55); burst(c, 540, 1000, 540, 11, '#ffd23a', 9, .6);
+  zoe(c, 540, 1760, 1260);
+  shout(c, 540, 330, 880, 420, 'BRO?!', 220, -.05);
+  inset(c, 700, 1600, 560, .06);
+}
+document.fonts.load('700 40px Poppins').then(() => { wide(); tall(); window.DONE = true; });
+</script></body></html>
