@@ -18,6 +18,9 @@ Use YouTube's **Schedule** option, so Christmas Eve and Christmas Day still go o
 | 10 | Thu 24 Dec | S2E11 head injury | `season-2/11-head-injury/s2e11-head-injury.mp4` | Myth: never let them sleep after a head injury | Real talk: do you actually wear a helmet when you skate? 🛹👇 |
 | 11 | Fri 25 Dec | S2E12 sprain | `season-2/12-sprain/s2e12-sprain.mp4` | Heat or ice on a rolled ankle? 🧊🔥 #firstaid #sprain | Be honest: before the reveal, did you pick heat or ice? 🔥🧊👇 |
 | 12 | Sat 26 Dec | S2E8 seizure | `season-2/08-seizure/s2e8-seizure.mp4` | Do NOT put anything in their mouth during a seizure 🚫 | How many mistakes did you spot before the reveal? 👀👇 **+ cheat-sheet line** |
+| 14 | Mon 28 Dec | **Long video #1** (16:9, not a Short) | `long/01-twelve-emergencies/twelve-emergencies.mp4` + `thumbnail-16x9.jpg` | 12 Emergencies Everyone Should Know How to Handle (30 Seconds Each) | Which one would you have got wrong? Be honest 👇 (+ free cheat-sheet link: it's clickable in long videos) |
+
+Day 13 is a rest day for replies. On Day 14 the long video goes up: chapters, description and upload settings are in `long/01-twelve-emergencies/PACKAGING.md`. The daily Shorts need a new batch from 29 Dec: Season 3 and quick quiz Shorts are next.
 
 This order keeps the variety rule: no hook, hero, setting, music or cover style repeats within 3 posts. Description, backup titles and sources are in each episode's `PACKAGING.md`.
 

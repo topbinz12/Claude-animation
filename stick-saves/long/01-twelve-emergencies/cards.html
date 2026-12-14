@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><style>@font-face{font-family:Poppins;font-weight:700;src:url(../../season-2/engine/web/fonts/Poppins-Bold.ttf)}body{margin:0}</style></head><body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script src="../../season-2/engine/web/lib.js"></script><script src="../../season-2/engine/web/chars.js"></script><script src="../../season-2/engine/web/env.js"></script><script src="../../season-2/engine/web/env2.js"></script><script src="../../season-2/engine/web/common.js"></script><script src="../../season-2/engine/web/sets.js"></script>
+<script>
+const ZOE = { cols: ['#8a4fd6', '#8a4fd6'], hat: 'pigtails', hatCol: '#5a3a26', belt: false };
+const KAI = { cols: ['#8cc63f', '#8cc63f'], hat: 'beanie', hatCol: '#e8352e', belt: false };
+const WW = 1920, HH = 1080, ctx = document.getElementById('c').getContext('2d');
+let CH, COV = [], SHEET;
+const ODD = { '01-heart-attack': 's2e1', '02-asthma': 's2e2', '05-baby-choking': 's2e5' };
+const coverPath = ep => '../../season-2/' + ep + '/' + (ODD[ep] ? ODD[ep] + '-cover-9x16.jpg' : 'cover-9x16.jpg');
+const load = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
+function bg(col, stripes = .1) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = col; ctx.fillRect(0, 0, WW, HH);
+  ctx.save(); ctx.globalAlpha = stripes; for (let x = -HH; x < WW; x += 110) { ctx.beginPath(); ctx.moveTo(x, HH); ctx.lineTo(x + HH, 0); ctx.lineTo(x + HH + 55, 0); ctx.lineTo(x + 55, HH); ctx.fillStyle = '#fff'; ctx.fill(); } ctx.restore(); }
+function logo(x, y, s = 1) { circle(ctx, x, y, 24 * s); fillStroke(ctx, '#fff', 5 * s); ctx.fillStyle = '#e8352e'; ctx.fillRect(x - 14 * s, y - 5 * s, 28 * s, 10 * s); ctx.fillRect(x - 5 * s, y - 14 * s, 10 * s, 28 * s);
+  text(ctx, 'STICK SAVES', x + 40 * s, y + 11 * s, 30 * s, '#fff', INK, 6 * s, 'Poppins', 700, 'left'); text(ctx, 'STICK SAVES', x + 40 * s, y + 11 * s, 30 * s, '#fff', INK, 0, 'Poppins', 700, 'left'); }
+function fitText(str, size, maxW) { ctx.font = `700 ${size}px Poppins`; const w = ctx.measureText(str).width; return w > maxW ? size * maxW / w : size; }
+function big(str, x, y, size, fill = '#fff', align = 'center', maxW = 1600) { const s = fitText(str, size, maxW); text(ctx, str, x, y, s, fill, INK, s * .12, 'Poppins', 700, align); text(ctx, str, x, y, s, fill, INK, 0, 'Poppins', 700, align); }
+function photo(img, x, y, w, rot, border = 8) { if (!img) return; const h = w * img.height / img.width; ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 14; ctx.fillStyle = INK; ctx.fillRect(-w / 2 - border, -h / 2 - border, w + border * 2, h + border * 2); ctx.restore();
+  ctx.drawImage(img, -w / 2, -h / 2, w, h); ctx.restore(); }
+function banner(l1, l2, x, y, col, maxW = 900) { const s1 = fitText(l1, 74, maxW - 100), s2 = fitText(l2, 66, maxW - 100); ctx.font = `700 ${s1}px Poppins`; let w = ctx.measureText(l1).width; ctx.font = `700 ${s2}px Poppins`; w = Math.max(w, ctx.measureText(l2).width);
+  const bw = w + 100; ctx.save(); ctx.translate(x, y); ctx.rotate(-.03); rrect(ctx, -bw / 2, -110, bw, 220, 36); fillStroke(ctx, col, 8); text(ctx, l1, 0, -40, s1, '#fff', INK, s1 * .1); text(ctx, l1, 0, -40, s1, '#fff');
+  text(ctx, l2, 0, 50, s2, '#ffd23a', INK, s2 * .1); text(ctx, l2, 0, 50, s2, '#ffd23a'); ctx.restore(); }
+function dots(i, x, y, gap = 34, r = 10) { for (let k = 0; k < 12; k++) { circle(ctx, x + k * gap, y, k === i ? r * 1.4 : r); fillStroke(ctx, k < i ? '#ffd23a' : k === i ? '#fff' : 'rgba(255,255,255,.35)', 4); } }
+const darker = (h, k = .72) => '#' + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+
+const DRAW = {
+  intro() { bg('#221c22', .06);
+    COV.forEach((im, k) => photo(im, 230 + (k % 6) * 292, 560 + Math.floor(k / 6) * 330 - 30, 150, ((k * 37) % 9 - 4) * .015, 5));
+    ctx.fillStyle = 'rgba(34,28,34,.55)'; ctx.fillRect(0, 0, WW, 330);
+    big('12 EMERGENCIES', WW / 2, 165, 150, '#ffffff'); big('COULD YOU HANDLE THEM?', WW / 2, 270, 78, '#ffd23a'); logo(60, 1030, 1); },
+  title(i) { const c = CH.chapters[i]; bg(c.col);
+    logo(60, 60, 1); big('#' + (i + 1), 120, 420, 260, '#fff', 'left'); big(c.title.toUpperCase(), 120, 560, 110, '#fff', 'left', 1080);
+    banner(c.q[0], c.q[1], 640, 790, darker(c.col, .55), 1000); dots(i, 140, 1010);
+    photo(COV[i], 1520, 540, 470, .05, 9); },
+  panel(i) { const c = CH.chapters[i]; bg(darker(c.col, .8), .08);
+    // centre slot for the Short (608x1080 at x=656)
+    ctx.fillStyle = '#000'; ctx.fillRect(650, 0, 620, HH); ctx.fillStyle = INK; ctx.fillRect(644, 0, 8, HH); ctx.fillRect(1268, 0, 8, HH);
+    logo(48, 60, .9);
+    big('#' + (i + 1), 60, 330, 170, '#fff', 'left'); big(c.title.toUpperCase(), 60, 440, 64, '#fff', 'left', 560);
+    text(ctx, (i + 1) + ' of 12', 62, 500, 30, 'rgba(255,255,255,.85)', INK, 0, 'Poppins', 700, 'left'); dots(i, 70, 550, 44, 11);
+    rrect(ctx, 50, 650, 560, 170, 28); fillStroke(ctx, INK, 0); ctx.fillStyle = 'rgba(34,28,34,.82)'; ctx.fill();
+    text(ctx, c.q[0], 330, 722, fitText(c.q[0], 40, 500), '#fff'); text(ctx, c.q[1], 330, 782, fitText(c.q[1], 38, 500), '#ffd23a');
+    text(ctx, '⚠ Not medical training. Take a first-aid course.', 330, 1030, 22, 'rgba(255,255,255,.9)');
+    // steps on the right
+    text(ctx, 'WHAT TO DO', 1600, 118, 54, '#fff', INK, 8); text(ctx, 'WHAT TO DO', 1600, 118, 54, '#fff');
+    c.steps.forEach((s, k) => { const y = 180 + k * 158; rrect(ctx, 1320, y, 560, 136, 24); fillStroke(ctx, '#fff', 6);
+      circle(ctx, 1370, y + 68, 30); fillStroke(ctx, c.col, 5); text(ctx, String(k + 1), 1370, y + 81, 34, '#fff');
+      wrap(s, 1420, y + 68, 440, 31, /Call/.test(s) ? '#c4282a' : INK); });
+    text(ctx, 'Free printable cheat sheet: link in the description', 1600, 1030, 22, 'rgba(255,255,255,.9)'); },
+  recap_intro() { bg('#ffd23a', .2); big('RAPID-FIRE RECAP', WW / 2, 470, 150, '#e8352e'); big('CAN YOU REMEMBER ALL 12?', WW / 2, 600, 70, '#fff');
+    drawStick(ctx, C(ZOE, { x: 260, y: 1000, s: 420, shadow: false, face: { eyes: 'normal', mouth: 'grin' }, arms: { L: [.3, -.1], R: [2.0, 1.0] }, legs: POSE.idle.legs }));
+    drawStick(ctx, C(KAI, { x: 1660, y: 1000, s: 420, shadow: false, flip: -1, face: { eyes: 'happy', mouth: 'grin' }, arms: { L: [2.0, 1.0], R: [.3, -.1] }, legs: POSE.idle.legs })); },
+  recap(i) { const c = CH.chapters[i]; bg(c.col); photo(COV[i], 330, 540, 380, -.04, 8);
+    big('#' + (i + 1) + '  ' + c.title.toUpperCase(), 660, 330, 90, '#fff', 'left', 1180);
+    const [head, ...rest] = c.recap.split(':'); rrect(ctx, 640, 420, 1200, 330, 40); fillStroke(ctx, '#fff', 8);
+    const r0 = rest.join(':').trim(); wrap(r0.charAt(0).toUpperCase() + r0.slice(1), 690, 585, 1100, 64, INK, 'left'); dots(i, 870, 1000); },
+  thumb() { bg('#e8352e', .12);
+    ctx.save(); ctx.globalAlpha = .9; burst(ctx, 1380, 560, 640, 18, '#ffd23a', 7, .62); ctx.restore();
+    [[6, 1080, 600, -.13], [2, 1680, 600, .13], [0, 1380, 560, 0]].forEach(([k, x, y, r]) => photo(COV[k], x, y, k === 0 ? 470 : 400, r, 10));
+    big('12', 330, 560, 520, '#ffd23a', 'center', 600);
+    big('EMERGENCIES', 360, 730, 150, '#fff', 'center', 680);
+    ctx.save(); ctx.translate(360, 900); ctx.rotate(-.04); rrect(ctx, -330, -80, 660, 160, 34); fillStroke(ctx, INK, 0); ctx.fillStyle = INK; ctx.fill();
+    text(ctx, 'COULD YOU', 0, -12, 62, '#fff'); text(ctx, 'SAVE THEM?', 0, 58, 66, '#ffd23a'); ctx.restore(); },
+  outro() { bg('#e8352e'); big('SAVE THIS. SHARE IT.', 690, 230, 110, '#fff', 'center', 1120);
+    photo(SHEET, 1570, 520, 500, .05, 8);
+    rrect(ctx, 110, 330, 1180, 150, 36); ctx.fillStyle = INK; ctx.fill(); text(ctx, 'Free printable cheat sheet', 700, 400, 56, '#ffd23a'); text(ctx, 'link in the description', 700, 458, 40, '#fff');
+    rrect(ctx, 110, 560, 1180, 250, 36); fillStroke(ctx, '#fff', 8);
+    text(ctx, 'Not medical training. Take a certified first-aid course.', 700, 640, 40, INK);
+    text(ctx, 'Emergency:  911 US  ·  999 UK  ·  112 EU', 700, 730, 54, '#e8352e');
+    drawStick(ctx, C(ZOE, { x: 1300, y: 1060, s: 300, shadow: false, face: { eyes: 'normal', mouth: 'grin' }, arms: { L: [.3, -.1], R: [2.0, 1.0] }, legs: POSE.idle.legs }));
+    drawStick(ctx, C(KAI, { x: 1700, y: 1060, s: 300, shadow: false, flip: -1, face: { eyes: 'happy', mouth: 'grin' }, arms: { L: [2.0, 1.0], R: [.3, -.1] }, legs: POSE.idle.legs }));
+    logo(60, 1030, 1); text(ctx, 'New Short every day: youtube.com/@StickSaves', 700, 920, 40, '#fff', INK, 0); },
+};
+function wrap(str, x, cy, maxW, size, col, align = 'left') { ctx.font = `700 ${size}px Poppins`; const words = str.split(' '); const lines = []; let cur = '';
+  for (const w of words) { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; } lines.push(cur);
+  const lh = size * 1.22, y0 = cy - (lines.length - 1) * lh / 2 + size * .35; lines.forEach((l, k) => text(ctx, l, x, y0 + k * lh, size, col, INK, 0, 'Poppins', 700, align)); }
+window.drawCard = (name, i) => { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, WW, HH); DRAW[name](i); return document.getElementById('c').toDataURL('image/png'); };
+(async () => { CH = await (await fetch('chapters.json')).json().catch(() => null); await document.fonts.load('700 40px Poppins');
+  COV = await Promise.all(CH.chapters.map(c => load(coverPath(c.ep)))); SHEET = await load('../../products/cheat-sheet/out/thumbnail-1000x1000.jpg'); window.READY = true; })();
+</script></body></html>
