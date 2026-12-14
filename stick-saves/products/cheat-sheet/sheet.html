@@ -1,0 +1,123 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Stick Saves Family Emergency Cheat Sheet</title>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(../../season-2/engine/web/fonts/Poppins-Bold.ttf)}
+:root{--ink:#221c22;--red:#e8352e;--cream:#fff8ec;--pw:8.5in;--ph:11in}
+html.a4{--pw:210mm;--ph:297mm}
+@page{margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#888;font-family:Inter,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:var(--pw);height:var(--ph);background:var(--cream);position:relative;overflow:hidden;padding:.36in .36in .5in;display:flex;flex-direction:column;gap:9px;page-break-after:always;margin:0 auto 20px}
+@media print{body{background:none}.page{margin:0}}
+.top{display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:7px;font:700 15px Poppins;letter-spacing:.5px}
+.cross{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--ink);position:relative;flex:none}
+.cross:before,.cross:after{content:'';position:absolute;background:var(--red);left:50%;top:50%;transform:translate(-50%,-50%)}
+.cross:before{width:13px;height:5px}.cross:after{width:5px;height:13px}
+.top .sec{margin-left:auto;font:700 12px Poppins;background:var(--ink);color:#fff;border-radius:99px;padding:4px 12px}
+.hero{background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;box-shadow:4px 4px 0 var(--ink)}
+.hero h1{font:700 29px/1.05 Poppins;margin:0}
+.hero p{margin:5px 0 0;font:600 12.5px/1.35 Inter}
+.hero canvas{width:150px;height:112px;flex:none;margin:-8px -6px -12px 0}
+.callbar{display:flex;gap:8px;align-items:stretch}
+.num{flex:1;background:#fff;border:3px solid var(--ink);border-radius:14px;text-align:center;padding:5px 4px 4px;box-shadow:3px 3px 0 var(--ink)}
+.num b{display:block;font:700 26px/1 Poppins;color:var(--red)}
+.num span{font:700 10px Poppins;text-transform:uppercase;letter-spacing:.6px}
+.rules{flex:2.2;background:#ffd23a;border:3px solid var(--ink);border-radius:14px;padding:6px 10px;font:600 10.5px/1.35 Inter;box-shadow:3px 3px 0 var(--ink);display:flex;flex-direction:column;justify-content:center}
+.rules b{font:700 12px Poppins}
+.grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:0}
+.grid.r2{grid-template-rows:1fr 1fr}.grid.r3{grid-template-rows:1fr 1fr 1fr}
+.card{background:#fff;border:3px solid var(--ink);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:3px 3px 0 var(--ink);min-height:0}
+.card .hd{background:var(--c);color:#fff;display:flex;align-items:center;gap:7px;padding:6px 10px;border-bottom:3px solid var(--ink)}
+.card .hd .n{width:22px;height:22px;border-radius:50%;background:#fff;color:var(--ink);font:700 12px/22px Poppins;text-align:center;flex:none;border:2px solid var(--ink)}
+.card .hd h2{font:700 14.5px/1.1 Poppins;margin:0;text-shadow:0 1px 0 rgba(0,0,0,.15)}
+.card .bd{position:relative;padding:7px 10px 4px;flex:1;min-height:0}
+.card canvas{float:right;width:124px;height:93px;margin:-2px -4px 2px 6px;background:var(--t);border-radius:12px;border:2px solid var(--ink)}
+.card ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.card li{font:400 10.9px/1.38 Inter;margin:0 0 4.5px;padding-left:19px;position:relative}
+.card li.s:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:14px;height:14px;border-radius:50%;background:var(--c);color:#fff;font:700 9px/14px Poppins;text-align:center}
+.card li b{font-weight:700}
+.card li.call,.card li.dont{display:flow-root}
+.card li.call{background:#ffe3e1;border:2px solid var(--red);border-radius:9px;padding:3px 6px 3px 26px;font-weight:600}
+.card li.call:before{content:'☎';position:absolute;left:6px;top:2px;color:var(--red);font:700 12px Inter}
+.card li.dont{background:#f1eef2;border:2px solid var(--ink);border-radius:9px;padding:3px 6px 3px 46px;font-weight:600}
+.card li.dont:before{content:"DON'T";position:absolute;left:5px;top:4px;background:var(--ink);color:#fff;font:700 7.5px/1 Poppins;padding:3px 3px;border-radius:4px}
+.card li.note{color:#6a6070;font-size:9.4px;padding-left:0}
+.big .card li{font-size:11.8px;margin-bottom:5.5px}.big .card canvas{width:138px;height:104px}.mid .card li{font-size:10.9px}.big .card .hd h2{font-size:16px}
+.card .src{font:600 8px/1.2 Inter;color:#7a7080;padding:0 10px 6px}
+.foot{position:absolute;left:.36in;right:.36in;bottom:.16in;display:flex;justify-content:space-between;align-items:center;font:600 8.6px/1.3 Inter;color:#5c5260}
+.foot b{color:var(--red)}
+.ph{font:700 18px Poppins;margin:0;display:flex;align-items:center;gap:8px}
+.info{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:10px 14px;box-shadow:3px 3px 0 var(--ink)}
+.info h3{font:700 16px Poppins;margin:0 0 2px}
+.info .sub{font:500 10px Inter;color:#6a6070;margin:0 0 6px}
+.field{display:flex;align-items:flex-end;gap:8px;font:600 11px Inter;margin:9px 0 0}
+.field span{white-space:nowrap}.field i{flex:1;border-bottom:2px dotted #9a90a0;height:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.srcbox{font:500 8.6px/1.4 Inter;color:#4a4250;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:8px 12px}
+.srcbox p{margin:0 0 3px}
+.disc{font:600 9.6px/1.4 Inter;background:#ffe3e1;border:2px solid var(--red);border-radius:12px;padding:8px 12px}
+.howto{display:flex;gap:8px}.howto div{flex:1;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:7px 9px;font:600 10px/1.3 Inter;text-align:center}.howto b{display:block;font:700 20px Poppins;color:var(--red)}
+.cta{background:var(--ink);color:#fff;border-radius:16px;padding:10px 16px;display:flex;align-items:center;gap:14px}
+.cta h3{font:700 17px Poppins;margin:0;color:#ffd23a}.cta p{margin:3px 0 0;font:500 10.5px/1.35 Inter}
+.cta .btn{margin-left:auto;background:#ffd23a;color:var(--ink);font:700 12px Poppins;border-radius:99px;padding:8px 14px;white-space:nowrap;border:2px solid #fff}
+</style></head><body>
+<script src="../../season-2/engine/web/lib.js"></script><script src="../../season-2/engine/web/chars.js"></script><script src="../../season-2/engine/web/env.js"></script><script src="../../season-2/engine/web/env2.js"></script><script src="../../season-2/engine/web/common.js"></script><script src="../../season-2/engine/web/sets.js"></script>
+<script src="icons.js"></script><script src="content.js"></script>
+<script>
+const Q = new URLSearchParams(location.search), SIZE = Q.get('size') || 'letter', VER = Q.get('ver') || 'full';
+const STORE = Q.get('store') || 'the link in the @StickSaves channel bio';
+if (SIZE === 'a4') document.documentElement.classList.add('a4');
+const byId = Object.fromEntries(CARDS.map((c, i) => [c.id, Object.assign({ n: i + 1 }, c)]));
+const tintOf = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return `rgba(${r},${g},${b},.14)`; };
+function card(id) {
+  const c = byId[id];
+  const li = c.items.map(it => typeof it === 'string' ? `<li class="s">${it}</li>` : it.call ? `<li class="call">${it.call}</li>` : it.dont ? `<li class="dont">${it.dont}</li>` : `<li class="note">${it.note}</li>`).join('');
+  return `<div class="card" style="--c:${c.col};--t:${tintOf(c.col)}"><div class="hd"><div class="n">${c.n}</div><h2>${c.title}</h2></div>
+    <div class="bd"><canvas data-icon="${id}" width="448" height="336"></canvas><ol>${li}</ol></div><div class="src">Source: ${c.src}</div></div>`;
+}
+const footBar = (p, n) => `<div class="foot"><span>⚠ Not medical training. Take a certified first-aid course. · Emergency: <b>911</b> US · <b>999</b> UK · <b>112</b> EU</span><span>Stick Saves · youtube.com/@StickSaves · ${p}/${n}</span></div>`;
+const topBar = sec => `<div class="top"><div class="logo"><div class="cross"></div>STICK SAVES</div><div class="sec">${sec}</div></div>`;
+const hero = `<div class="hero"><canvas id="mascot" width="600" height="448"></canvas><div><h1>Family Emergency<br>Cheat Sheet</h1><p>What to do in the first minutes of 17 emergencies, in plain words. Print it, fill in page 4, and stick it on the fridge.</p></div></div>`;
+const heroFree = `<div class="hero"><canvas id="mascot" width="600" height="448"></canvas><div><h1>The 4 Life-Savers</h1><p>What to do in the first minutes when someone stops breathing, chokes, or has a stroke. Print it and stick it on the fridge.</p></div></div>`;
+const callbar = `<div class="callbar"><div class="num"><b>911</b><span>US</span></div><div class="num"><b>999</b><span>UK</span></div><div class="num"><b>112</b><span>EU</span></div>
+  <div class="rules"><b>1. Stay safe. 2. Call. 3. Do the steps.</b>Put the phone on speaker and follow the call handler. They can talk you through it.</div></div>`;
+function build() {
+  let h = '';
+  if (VER === 'free') {
+    h += `<div class="page">${topBar('FREE · PAGE 1 OF THE FULL SHEET')}${heroFree}${callbar}<div class="grid r2 mid">${['cpr', 'choke', 'baby', 'stroke'].map(card).join('')}</div>
+      <div class="cta"><div><h3>Get all 17 emergencies</h3><p>Seizure, heart attack, severe allergy, bleeding, burns, asthma, poisoning and more, plus a fill-in fridge page for your family's info.</p></div><div class="btn">${STORE}</div></div>${footBar(1, 1)}</div>`;
+  } else {
+    const N = 4;
+    h += `<div class="page">${topBar('LIFE-SAVERS')}${hero}${callbar}<div class="grid r2 big">${['cpr', 'choke', 'baby', 'stroke'].map(card).join('')}</div>${footBar(1, N)}</div>`;
+    h += `<div class="page">${topBar('ACT FAST')}<div class="grid r3">${['heartattack', 'allergy', 'bleed', 'seizure', 'burn', 'asthma'].map(card).join('')}</div>${footBar(2, N)}</div>`;
+    h += `<div class="page">${topBar('STAY CALM, THEN ACT')}<div class="grid r3">${['faint', 'head', 'hypo', 'poison', 'eye', 'cold'].map(card).join('')}</div>${footBar(3, N)}</div>`;
+    const F = (a, cls = '') => `<div class="field ${cls}"><span>${a}</span><i></i></div>`;
+    h += `<div class="page">${topBar('FRIDGE PAGE')}
+      <div class="info"><h3>Our emergency info</h3><div class="sub">Fill this in now, while it's calm. In an emergency you won't remember it.</div>
+        ${F('Our address')}${F('Nearest hospital / A&amp;E / ER')}
+        <div class="two">${F('Our doctor / GP')}${F('Phone')}${F('Poison help line')}${F('Non-emergency medical help (UK: 111)')}</div>
+        ${F('Allergies (who / what)')}${F('Medicines (who / what)')}${F('Medical conditions')}
+        <div class="two">${F('Contact 1')}${F('Phone')}${F('Contact 2')}${F('Phone')}${F('First-aid kit is kept')}${F('Nearest AED (defibrillator)')}</div></div>
+      <div class="grid" style="flex:none;grid-template-columns:1fr 1fr;height:2.9in">${card('sprain')}
+        <div style="display:flex;flex-direction:column;gap:8px"><div class="howto"><div><b>1</b>Print it</div><div><b>2</b>Fill in this page</div><div><b>3</b>Stick it on the fridge</div></div>
+        <div class="disc">This sheet is a reminder, not training or medical advice. In an emergency, call your local emergency number and follow the call handler. Take a certified first-aid course to learn it properly.</div>
+        <div class="srcbox" style="flex:1;display:flex;gap:8px;align-items:center"><canvas id="mascot2" width="360" height="300" style="width:96px;height:80px;flex:none"></canvas><div><p><b>Watch every emergency in 30 seconds:</b> youtube.com/@StickSaves</p><p>Version 1, checked December 2026. Guidance can change, so check your local health service's website.</p></div></div></div></div>
+      <div class="srcbox"><p><b>Sources</b> (each card names its own):</p>${SOURCES.map(s => `<p>${s}</p>`).join('')}</div>
+      ${footBar(4, N)}</div>`;
+  }
+  document.body.insertAdjacentHTML('beforeend', h);
+  document.querySelectorAll('canvas[data-icon]').forEach(c => drawIcon(c, c.dataset.icon));
+  const m = document.getElementById('mascot'); if (m) drawMascot(m); const m2 = document.getElementById('mascot2'); if (m2) drawMascot(m2, 1);
+  const over = [...document.querySelectorAll('.card .bd, .page')].filter(e => e.scrollHeight > e.clientHeight + 1).map(e => (e.closest('.card') ? e.closest('.card').querySelector('h2').textContent : 'PAGE') + ' +' + (e.scrollHeight - e.clientHeight));
+  console.log('OVERFLOW ' + JSON.stringify(over));
+  window.DONE = true;
+}
+function drawMascot(cv, alt) {
+  const ctx = cv.getContext('2d'), k = cv.width / IW; ctx.setTransform(k, 0, 0, k, 0, 0);
+  burst(ctx, 240, 170, 170, 12, '#ffd23a', 4, .6);
+  if (alt) { const o2 = C(KAI, { x: 240, y: IGY + 20, s: 290, shadow: false, face: { eyes: 'happy', mouth: 'grin' }, arms: { L: [2.6, .4], R: [2.6, .4] }, legs: POSE.idle.legs }); drawStick(ctx, o2); return; }
+  const o = C(ZOE, { x: 240, y: IGY + 20, s: 290, shadow: false, face: { eyes: 'normal', mouth: 'grin', browAng: -.1 }, arms: { L: [.9, -2.2], R: [2.6, .4] }, legs: POSE.idle.legs });
+  drawStick(ctx, o);
+}
+Promise.all([document.fonts.load('700 20px Poppins'), document.fonts.load('400 12px Inter'), document.fonts.load('700 12px Inter'), document.fonts.load('600 12px Inter')]).then(build);
+</script></body></html>

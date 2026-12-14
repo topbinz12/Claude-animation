@@ -20,6 +20,8 @@ Your phone rings. It's your little sister. She can't talk, you can only hear her
 
 If she uses an AIR or MART inhaler, or her asthma action plan says something different, follow that plan.
 
+🖨️ Free printable first-aid cheat sheet for your fridge: link in my channel bio.
+
 ⚠️ This is not medical training. Take a certified first-aid course to learn it properly.
 Emergency: 911 (US) · 999 (UK) · 112 (EU)
 

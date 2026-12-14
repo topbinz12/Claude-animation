@@ -19,6 +19,8 @@ Aisle 4. One minute he's choosing biscuits, the next he's on the floor.
 5. Not improving? Call emergency services.
 6. If they become unresponsive, don't give any food or drink (they can't swallow safely). Put them in the recovery position and call emergency services.
 
+🖨️ Free printable first-aid cheat sheet for your fridge: link in my channel bio.
+
 ⚠️ This is not medical training. Take a certified first-aid course to learn it properly.
 Emergency: 911 (US) · 999 (UK) · 112 (EU)
 

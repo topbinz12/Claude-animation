@@ -20,6 +20,8 @@ The bass drops. So does she. You're the closest person. Now what?
 6. Call emergency services if they're not breathing, can't be woken within 1 minute, don't fully recover, have chest pain or a racing/irregular heartbeat, are seriously hurt, have a seizure, or fainted while exercising or lying down.
 7. Anyone who faints should see a GP afterwards.
 
+🖨️ Free printable first-aid cheat sheet for your fridge: link in my channel bio.
+
 ⚠️ This is not medical training. Take a certified first-aid course to learn it properly.
 Emergency: 911 (US) · 999 (UK) · 112 (EU)
 

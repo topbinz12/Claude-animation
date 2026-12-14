@@ -20,6 +20,8 @@ No crying. No coughing. Just silence. That silence is the warning sign.
 
 Send this to a new parent. They'll thank you.
 
+🖨️ Free printable first-aid cheat sheet for your fridge: link in my channel bio.
+
 ⚠️ This is not medical training. Take a certified first-aid course to learn it properly.
 Emergency: 911 (US) · 999 (UK) · 112 (EU)
 

@@ -22,6 +22,8 @@ One second he's through on goal, the next he's on the grass holding his ankle.
 
 Every team has one. ⚽
 
+🖨️ Free printable first-aid cheat sheet for your fridge: link in my channel bio.
+
 ⚠️ This is not medical training. Take a certified first-aid course to learn it properly.
 Emergency: 911 (US) · 999 (UK) · 112 (EU)
 

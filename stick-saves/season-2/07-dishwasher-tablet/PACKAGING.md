@@ -20,6 +20,8 @@ Grandpa's first move was a glass of water. Wrong move. Here's the rewind.
 6. Take the packet or container with you. It helps the doctors.
 7. Store pods, tablets and cleaning products up high, ideally in a locked cupboard.
 
+🖨️ Free printable first-aid cheat sheet for your fridge: link in my channel bio.
+
 ⚠️ This is not medical training. Take a certified first-aid course to learn it properly.
 Emergency: 911 (US) · 999 (UK) · 112 (EU)
 

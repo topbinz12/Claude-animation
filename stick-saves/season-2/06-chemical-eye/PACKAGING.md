@@ -20,6 +20,8 @@ Backups:
 6. Take the bottle or container with you: the label helps the doctors.
 7. Get help too if there's severe pain, any change in sight, or they can't open the eye.
 
+🖨️ Free printable first-aid cheat sheet for your fridge: link in my channel bio.
+
 ⚠️ This is not medical training. Take a certified first-aid course to learn it properly.
 Emergency: 911 (US) · 999 (UK) · 112 (EU)
 

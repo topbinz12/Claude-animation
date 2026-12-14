@@ -21,6 +21,8 @@ He says it's just indigestion. It might be his heart. Here's what to do.
 
 Save this. You might need it one day.
 
+🖨️ Free printable first-aid cheat sheet for your fridge: link in my channel bio.
+
 ⚠️ This is not medical training. Take a certified first-aid course to learn it properly.
 Emergency: 911 (US) · 999 (UK) · 112 (EU)
 

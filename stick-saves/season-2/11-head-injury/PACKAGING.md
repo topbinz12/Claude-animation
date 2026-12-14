@@ -21,6 +21,8 @@ He landed on his head, and the first thing everyone did was film it.
 
 Wear the helmet. 🛹
 
+🖨️ Free printable first-aid cheat sheet for your fridge: link in my channel bio.
+
 ⚠️ This is not medical training. Take a certified first-aid course to learn it properly.
 Emergency: 911 (US) · 999 (UK) · 112 (EU)
 

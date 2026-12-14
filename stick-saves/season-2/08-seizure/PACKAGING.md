@@ -21,6 +21,8 @@ Kai's mid-game when he slides off his chair and starts shaking. His big sister k
 
 How many of the 3 mistakes did you spot? 👀
 
+🖨️ Free printable first-aid cheat sheet for your fridge: link in my channel bio.
+
 ⚠️ This is not medical training. Take a certified first-aid course to learn it properly.
 Emergency: 911 (US) · 999 (UK) · 112 (EU)
 

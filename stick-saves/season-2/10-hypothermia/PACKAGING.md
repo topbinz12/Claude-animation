@@ -22,6 +22,8 @@ It's not just "a bit chilly". Shaking, pale and muddled can mean hypothermia.
 
 Older people who live alone are more at risk. Check on your neighbours when it's freezing.
 
+🖨️ Free printable first-aid cheat sheet for your fridge: link in my channel bio.
+
 ⚠️ This is not medical training. Take a certified first-aid course to learn it properly.
 Emergency: 911 (US) · 999 (UK) · 112 (EU)
 

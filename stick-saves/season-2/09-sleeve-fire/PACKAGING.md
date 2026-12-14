@@ -20,6 +20,8 @@ One second he's toasting marshmallows. The next, his sleeve is on fire.
 6. Lay cling film over the burn (don't wrap it round). No butter, oils or creams.
 7. Big or deep burn, a burn on the face, or a child burned: get medical help. Call emergency services and keep cooling while you wait.
 
+🖨️ Free printable first-aid cheat sheet for your fridge: link in my channel bio.
+
 ⚠️ This is not medical training. Take a certified first-aid course to learn it properly.
 Emergency: 911 (US) · 999 (UK) · 112 (EU)
 
