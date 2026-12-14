@@ -1,0 +1,17 @@
+{
+  "title": "S2E9 sleeve on fire",
+  "vo_at": 2.95,
+  "gap": 0.24,
+  "tail": 0.5,
+  "endcard": 2.6,
+  "lines": [
+    "Don't run! Stop, drop, and roll.",
+    {"text": "Flames out. Now cool the burn under cool running water, for twenty minutes.", "pre": 0.2},
+    "No tap? Keep pouring cool bottled water.",
+    {"text": "Real stat: cooling still helps up to three hours later.", "pre": 0.2},
+    "Take off anything near the burn, but not if it's stuck.",
+    "Then lay cling film over it. No butter, no cream.",
+    "Big burn, or on the face? Call emergency services, and keep cooling.",
+    "Tag a teammate. You've got their back."
+  ]
+}

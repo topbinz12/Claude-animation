@@ -363,3 +363,56 @@ function drawUtility(ctx, cam, t, o = {}) {
   for (let i = -10; i < 22; i++) line(ctx, 540 + (i * 180 - 540) * .4, fy, 540 + (i * 180 - 540) * 2.4, fy + 1600, 3, 'rgba(90,90,130,.14)');
   line(ctx, -1600, fy, 2700, fy, 6);
 }
+
+// ---------- campsite at night (S2E9) ----------
+function flame(ctx, x, y, s, t, seed = 1, a = 1) {   // y = base; flickering cartoon flame, s = height
+  if (a <= 0 || s <= 0) return; ctx.save(); ctx.globalAlpha *= a;
+  const f = (k, w, h, col) => { const wob = Math.sin(t * 13 + seed * 2.1 + k) * .1, hh = h * (1 + .12 * Math.sin(t * 17 + seed * 3 + k * 2));
+    ctx.beginPath(); ctx.moveTo(x - w * s, y); ctx.bezierCurveTo(x - w * s * 1.2, y - hh * s * .45, x + (wob - w * .4) * s, y - hh * s * .7, x + wob * s, y - hh * s);
+    ctx.bezierCurveTo(x + (wob + w * .4) * s, y - hh * s * .7, x + w * s * 1.2, y - hh * s * .45, x + w * s, y); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); };
+  f(0, .42, 1, '#ff5a1f'); f(1, .3, .72, '#ffb21f'); f(2, .16, .42, '#fff3a8');
+  ctx.restore();
+}
+function campfire(ctx, x, y, s, t, fire = 1) {   // y = ground, s = ring width
+  const g = ctx.createRadialGradient(x, y - s * .3, 0, x, y - s * .3, s * 2.4); g.addColorStop(0, `rgba(255,160,60,${.5 * fire})`); g.addColorStop(1, 'rgba(255,160,60,0)');
+  ctx.fillStyle = g; ctx.fillRect(x - s * 2.4, y - s * 2.7, s * 4.8, s * 4.8);
+  for (const [r, c] of [[.35, '#7a4a2a'], [-.35, '#8a5a3a']]) { ctx.save(); ctx.translate(x, y - s * .1); ctx.rotate(r); rrect(ctx, -s * .42, -s * .07, s * .84, s * .14, s * .06); fillStroke(ctx, c, s * .025); ctx.restore(); }
+  if (fire > 0) { flame(ctx, x - s * .14, y - s * .14, s * .62 * fire, t, 1); flame(ctx, x + s * .16, y - s * .14, s * .55 * fire, t, 4); flame(ctx, x, y - s * .14, s * .9 * fire, t, 7);
+    for (let i = 0; i < 6; i++) { const k = (t * .7 + i / 6) % 1, R = rng(i + 11); circle(ctx, x + (R() - .5) * s * .6 + Math.sin(t * 3 + i) * s * .08, y - s * (.4 + k * 1.6), s * .018 * (1 - k)); ctx.fillStyle = `rgba(255,220,120,${(1 - k) * fire})`; ctx.fill(); } }
+  for (let i = -3; i <= 3; i++) { ellipse(ctx, x + i * s * .16, y + s * .02 + Math.abs(i) * -s * .01, s * .1, s * .07); fillStroke(ctx, i % 2 ? '#8b8f9c' : '#a3a8b5', s * .02); }
+}
+function logSeat(ctx, x, y, w, s) { rrect(ctx, x - w / 2, y - s * .3, w, s * .3, s * .14); fillStroke(ctx, '#8a5a3a', s * .04); ellipse(ctx, x + w / 2 - s * .06, y - s * .15, s * .1, s * .14); fillStroke(ctx, '#e0b07a', s * .03); circle(ctx, x + w / 2 - s * .06, y - s * .15, s * .05); ctx.lineWidth = s * .015; ctx.strokeStyle = '#8a5a3a'; ctx.stroke(); }
+function waterBottle(ctx, x, y, s, rot = 0) {   // y = bottom; big 5 l camping bottle
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  rrect(ctx, -s * .3, -s, s * .6, s, s * .1); fillStroke(ctx, 'rgba(190,235,255,.9)', s * .035);
+  ctx.save(); rrect(ctx, -s * .3, -s, s * .6, s, s * .1); ctx.clip(); ctx.fillStyle = 'rgba(95,200,255,.75)'; ctx.fillRect(-s * .3, -s * .62, s * .6, s); ctx.restore();
+  rrect(ctx, -s * .3, -s * .55, s * .6, s * .2, s * .03); fillStroke(ctx, '#2f7fe0', s * .02); text(ctx, 'WATER', 0, -s * .44, s * .12, '#fff');
+  rrect(ctx, -s * .1, -s * 1.12, s * .2, s * .14, s * .03); fillStroke(ctx, '#2f7fe0', s * .025);
+  ctx.restore();
+}
+function nightGrade(ctx, fx, fy, r, k = 1) {   // screen space: darken toward the edges, warm near the fire
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'multiply';
+  const g = ctx.createRadialGradient(fx, fy, r * .2, fx, fy, r * 1.6); g.addColorStop(0, '#ffffff'); g.addColorStop(1, k > 0 ? '#5b64a8' : '#ffffff'); ctx.globalAlpha = k; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'screen'; const w = ctx.createRadialGradient(fx, fy, 0, fx, fy, r); w.addColorStop(0, 'rgba(255,140,40,.28)'); w.addColorStop(1, 'rgba(255,140,40,0)'); ctx.fillStyle = w; ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+function drawCampsite(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1000;
+  applyCam(ctx, cam, .2);
+  const g = ctx.createLinearGradient(0, -800, 0, fy); g.addColorStop(0, '#0f1638'); g.addColorStop(.7, '#2b2f6e'); g.addColorStop(1, '#4b3f7e'); ctx.fillStyle = g; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  for (let i = 0; i < 60; i++) { const R = rng(i + 21), tw = .5 + .5 * Math.sin(t * (1 + R() * 2) + i); circle(ctx, -600 + R() * 2400, -900 + R() * 1500, 2 + R() * 3.5); ctx.fillStyle = `rgba(255,255,230,${.35 + .6 * tw})`; ctx.fill(); }
+  circle(ctx, 820, fy - 900, 90); ctx.fillStyle = '#fff6d8'; ctx.fill(); circle(ctx, 860, fy - 930, 80); ctx.fillStyle = '#1b2150'; ctx.fill();
+  applyCam(ctx, cam, .45);
+  ctx.fillStyle = '#1d2a4a'; ctx.beginPath(); ctx.moveTo(-1500, fy); for (let x = -1500; x <= 2600; x += 200) ctx.lineTo(x, fy - 260 - 90 * Math.sin(x * .004)); ctx.lineTo(2600, fy); ctx.closePath(); ctx.fill();
+  for (let i = 0; i < 26; i++) { const R = rng(i + 40), x = -1300 + i * 150 + R() * 60, h = 330 + R() * 260; path(ctx, [[x - h * .26, fy - 60], [x, fy - 60 - h], [x + h * .26, fy - 60]]); ctx.fillStyle = i % 2 ? '#142038' : '#18263f'; ctx.fill(); }
+  applyCam(ctx, cam, .75);
+  // tents + string lights
+  for (const [tx, col, w] of [[-120, '#ff8a3d', 420], [1180, '#2fb3a1', 380]]) { path(ctx, [[tx - w / 2, fy - 10], [tx, fy - w * .78], [tx + w / 2, fy - 10]]); fillStroke(ctx, col, 8); path(ctx, [[tx - w * .12, fy - 10], [tx, fy - w * .5], [tx + w * .12, fy - 10]]); ctx.fillStyle = 'rgba(20,15,30,.6)'; ctx.fill(); }
+  ctx.beginPath(); ctx.moveTo(-200, fy - 470); ctx.quadraticCurveTo(540, fy - 330, 1300, fy - 470); ctx.lineWidth = 4; ctx.strokeStyle = '#2a2440'; ctx.stroke();
+  for (let i = 0; i <= 14; i++) { const u = i / 14, x = -200 + u * 1500, y = (1 - u) * (1 - u) * (fy - 470) + 2 * u * (1 - u) * (fy - 330) + u * u * (fy - 470) + 14; circle(ctx, x, y, 11); ctx.fillStyle = ['#ffd23a', '#ff8fb8', '#7dd3e8'][i % 3]; ctx.fill(); }
+  applyCam(ctx, cam, 1);
+  ctx.fillStyle = '#2c4a3e'; ctx.fillRect(-1600, fy, 4300, 2600);
+  for (let j = 0; j < 40; j++) { const R = rng(j + 70), x = -900 + R() * 2600, y = fy + 30 + R() * 700; for (const d of [-14, 0, 14]) line(ctx, x, y, x + d, y - 26, 5, '#3f6b55'); }
+  line(ctx, -1600, fy, 2700, fy, 6);
+  if (o.fireX != null) campfire(ctx, o.fireX, o.fireY || fy + 160, o.fireS || 300, t, o.fire == null ? 1 : o.fire);
+}
