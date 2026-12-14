@@ -1,0 +1,17 @@
+{
+  "title": "S2E10 hypothermia",
+  "vo_at": 3.0,
+  "gap": 0.24,
+  "tail": 0.5,
+  "endcard": 2.6,
+  "lines": [
+    "Shivering, pale, and confused? That's hypothermia.",
+    {"text": "Get her inside, or somewhere sheltered. Fast.", "pre": 0.2},
+    "Off with the wet clothes. Wrap her in a blanket, and cover her head.",
+    "Then call emergency services.",
+    {"text": "Most people get this wrong: no hot bath, and don't rub her hands.", "pre": 0.2},
+    "Fully awake? Give a warm drink and some chocolate. No alcohol.",
+    "Keep her talking, and stay with her until help arrives.",
+    {"text": "Got an older neighbour? Knock on their door this winter.", "pre": 0.2}
+  ]
+}

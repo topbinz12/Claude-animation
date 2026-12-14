@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../engine/web/lib.js"></script><script src="../../engine/web/chars.js"></script><script src="../../engine/web/env.js"></script><script src="../../engine/web/env2.js"></script><script src="../../engine/web/common.js"></script><script src="../../engine/web/sets.js"></script>
+<script>window.WORDS = []; window.LINES = []; window.END = 30; window.TOTAL = 32;</script><script src="shots.js"></script>
+<script>
+// S2E10 cover: ICY FROST BANNER with icicles hanging off it, full width across the top, 2 words "GRAN'S FREEZING", Gran shivering + wet,
+// Ben shocked, oranges in the snow; THERMOMETER-shaped inset ("35°C")
+function bg(ctx, cx, cy, h, blur) {
+  const off = document.createElement('canvas'); off.width = ctx.canvas.width; off.height = ctx.canvas.height; const o = off.getContext('2d');
+  const k = h / 1920; o.translate(cx, cy); o.scale(k, k); o.translate(-540, -960);
+  const T = o.getTransform(); const old = window.applyCam; window.applyCam = c => c.setTransform(T);
+  drawSnowStreet(o, { x: 540, y: 960, z: 1 }, 1, { floor: FY, lamp: false }); window.applyCam = old;
+  ctx.save(); ctx.filter = blur ? `blur(${blur}px)` : 'none'; ctx.drawImage(off, 0, 0); ctx.restore();
+}
+function grade(ctx, w, h) { const g = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .35, w / 2, h / 2, Math.max(w, h) * .75); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(10,20,60,.42)'); ctx.fillStyle = g; ctx.fillRect(0, 0, w, h); }
+function gran(ctx, x, y, s) {
+  drawStick(ctx, C(GRAN, { x, y, s, shadow: false, cols: WET, legs: POSE.idle.legs, arms: { L: [.35, -.2], R: [.35, -.2] }, face: { eyes: 'squint', mouth: 'teeth', browAng: .3 } }));
+  drips(ctx, x, y - .4 * s, s * .22, .35); breath(ctx, x + s * .1, y - .72 * s, .2, 1);
+  for (let i = 0; i < 4; i++) { const sg = i % 2 ? 1 : -1; line(ctx, x + sg * s * (.3 + i * .02), y - s * (.85 - i * .08), x + sg * s * (.36 + i * .02), y - s * (.82 - i * .08), s * .012, '#ffffff'); }
+}
+function ben(ctx, x, y, s) { drawStick(ctx, C(BEN, { x, y, s, shadow: false, legs: POSE.idle.legs, arms: { L: [.9, -2.3], R: [.9, -2.3] }, face: { eyes: 'wide', mouth: 'o', browAng: .35, look: [-.8, .2] } })); }
+function banner(ctx, x, y, w, h, str, size, ice = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = h * .2; ctx.shadowOffsetY = h * .06;
+  const icy = () => { ctx.beginPath(); ctx.moveTo(-w / 2, -h / 2); ctx.lineTo(w / 2, -h / 2); ctx.lineTo(w / 2, h / 2);
+    const n = 14; for (let i = 0; i <= n; i++) { const px = w / 2 - i * w / n, R = rng(i + 3), len = (i % 2 ? .35 : .9 + R() * .5) * h * ice; ctx.lineTo(px, h / 2); if (i < n) ctx.lineTo(px - w / n / 2, h / 2 + len); } ctx.closePath(); };
+  icy(); const g = ctx.createLinearGradient(0, -h / 2, 0, h * 1.4); g.addColorStop(0, '#e9f8ff'); g.addColorStop(.5, '#9fdcff'); g.addColorStop(1, '#4fb2f0'); ctx.fillStyle = g; ctx.fill();
+  ctx.shadowColor = 'transparent'; icy(); ctx.lineWidth = h * .06; ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.stroke();
+  for (let i = 0; i < 9; i++) { const R = rng(i + 40); const sx = (R() - .5) * w * .95, sy = (R() - .5) * h * .8; ctx.save(); ctx.globalAlpha = .7; text(ctx, '❄', sx, sy, h * .22, '#ffffff'); ctx.restore(); }
+  [].concat(str).forEach((st, i, A) => { const yy = size * .08 + (i - (A.length - 1) / 2) * size * 1.05; text(ctx, st, 0, yy, size, '#1d4fa8', '#ffffff', size * .16); text(ctx, st, 0, yy, size, '#1d4fa8'); }); ctx.restore();
+}
+function thermo(ctx, x, y, h, rot) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = h * .06; ctx.shadowOffsetY = h * .02;
+  const w = h * .3, br = h * .2, shape = () => { ctx.beginPath(); ctx.moveTo(-w / 2, h * .25); ctx.lineTo(-w / 2, -h / 2 + w / 2); ctx.arc(0, -h / 2 + w / 2, w / 2, Math.PI, 0); ctx.lineTo(w / 2, h * .25); ctx.arc(0, h / 2 - br, br, -Math.PI / 2 + .9, Math.PI * 1.5 - .9); ctx.closePath(); };
+  shape(); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.shadowColor = 'transparent'; shape(); ctx.lineWidth = h * .025; ctx.strokeStyle = INK; ctx.stroke();
+  rrect(ctx, -w * .2, h * .02, w * .4, h * .3, w * .2); ctx.fillStyle = '#4fb2f0'; ctx.fill(); circle(ctx, 0, h / 2 - br, br * .72); ctx.fillStyle = '#4fb2f0'; ctx.fill();
+  for (let i = 0; i < 6; i++) line(ctx, w * .18, -h * .34 + i * h * .06, w * .38, -h * .34 + i * h * .06, h * .012);
+  text(ctx, '35°', 0, h / 2 - br + h * .02, h * .13, '#ffffff', INK, h * .02); text(ctx, '35°', 0, h / 2 - br + h * .02, h * .13, '#ffffff');
+  ctx.restore();
+}
+function wide() {
+  const c = document.getElementById('wide').getContext('2d');
+  bg(c, 640, 330, 1700, 5);
+  [[520, 690], [600, 705], [660, 685]].forEach(([x, y], i) => orange(c, x, y, 20, i));
+  gran(c, 430, 800, 560); ben(c, 860, 830, 560);
+  c.setTransform(1, 0, 0, 1, 0, 0); snowfall(c, 1, 60, .8, 5, .7);
+  grade(c, 1280, 720);
+  banner(c, 600, 90, 1040, 120, "GRAN'S FREEZING!", 86);
+  thermo(c, 1160, 430, 330, .12);
+}
+function tall() {
+  const c = document.getElementById('tall').getContext('2d');
+  bg(c, 560, 900, 2300, 9);
+  [[560, 1700], [660, 1730], [740, 1690]].forEach(([x, y], i) => orange(c, x, y, 34, i));
+  gran(c, 360, 1900, 1100); ben(c, 820, 2050, 1000);
+  c.setTransform(1, 0, 0, 1, 0, 0); snowfall(c, 1, 90, .9, 5, 1);
+  grade(c, 1080, 1920);
+  banner(c, 540, 290, 1000, 380, ["GRAN'S", 'FREEZING!'], 158, .55);
+  thermo(c, 900, 800, 400, .12);
+}
+document.fonts.load('700 40px Poppins').then(() => { wide(); tall(); window.DONE = true; });
+</script></body></html>
