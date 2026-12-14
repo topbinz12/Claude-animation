@@ -1,0 +1,18 @@
+{
+  "title": "S2E12 sprain",
+  "vo_at": 3.1,
+  "gap": 0.24,
+  "tail": 0.5,
+  "endcard": 2.6,
+  "lines": [
+    "Rolled ankle? Stop playing, and rest it.",
+    {"text": "Quick quiz: heat pack, or ice pack?", "pre": 0.2},
+    {"text": "Ice, wrapped in a towel. Ten minutes max.", "pre": 1.3},
+    "Skip heat for the first couple of days.",
+    {"text": "Wrap a bandage round it. Snug, not tight.", "pre": 0.2},
+    "Then raise it up on a pillow.",
+    {"text": "Heard a crack, or it looks bent? Call emergency services.", "pre": 0.2},
+    "Can't put weight on it? Get it checked.",
+    {"text": "Tag your team's ankle-roller.", "pre": 0.2}
+  ]
+}
