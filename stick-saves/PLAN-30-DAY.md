@@ -2,6 +2,15 @@
 
 > **How to use this page:** do the rows in the 📅 Daily Schedule table at the bottom of this page, on their date, top to bottom. Set Status to Done. Don't skip. Every 3 days, send Claude a screenshot of your YouTube Studio numbers. Everything else on this page is the "why".
 
+## ✅ Decisions locked (15 Dec 2026)
+1. **Keep first aid and the stickman look. Change the format, not the topic.** Season 3 is the switch. No chasing whatever trends this week. A second channel for trends only after Stick Saves runs on schedule (decide at the 13 Jan review).
+2. **Money:** this month, the cheat sheet + affiliate links. In about 90 days, the 500-sub tier. Ads after that.
+3. **Numbers decide, not trends.** If most Shorts get under 60% viewed vs swiped, change the hooks and format. Over 70% but low views: test more survival topics. The topic changes only if every format fails over 30 days.
+4. **Decision day: Sun 20 Dec** (6 days of Season 2 numbers). S3E1-E4 still get built on 18 Dec in the new format.
+5. **The name stays Stick Saves.** Your own voice from Season 3; Kokoro as backup.
+6. **Season 1 in a long video:** send the 6 Season 1 MP4s and they go into long video #2 (4 Jan).
+7. **New chat:** paste `MASTER-PROMPT-NEW-CHAT.md`.
+
 ## 🎯 The goal, honestly
 - Real money in the next 30 days will **not** come from YouTube ads. Shorts pay about $0.02 to $0.15 per 1,000 views in most niches.
 - YouTube changes the rules on **1 Feb 2027**. New channels will then need 1,000 subs plus 20M Shorts views in 90 days (or 8,000 watch hours) to get ad money. To earn from Shorts ads each month you must also keep 10M Shorts views per 90 days.
