@@ -29,17 +29,17 @@ Posts: S3E1 on 29 Dec to S3E16 on 13 Jan, in the order of PLAN-30-DAY.md.
 
 ## S3E2 · Carbon monoxide
 **Title:** Would you know if your heater is poisoning your home?
-**Frame 1:** grandad on the sofa, hand on forehead, banner: "Headache? Dizzy? Read this."
-**Hook:** "wrong feeling" (silence + record scratch). **Hero:** grandad + flatmate. **Extra:** A/B quiz ("Smelly gas or silent gas?") as the mid-card.
+**Frame 1:** Dad on the sofa, hand on forehead, banner: "Headache? Dizzy? Read this."
+**Hook:** "wrong feeling" (silence + record scratch). **Hero:** Dad + Mom. **Extra:** A/B quiz ("Smelly gas or silent gas?") as the mid-card.
 **Turn line:** "You can't see it. You can't smell it. Act anyway."
 
 **Script (about 80 words)**
-1. "Grandad's got a headache. Then his friend feels sick and dizzy. Nobody's smelled anything."
+1. "Dad's got a headache. Then Mom feels sick and dizzy. Nobody's smelled anything."
 2. "Carbon monoxide has no smell and no colour. It's silent."
 3. "Open the doors and windows. Get everyone outside into fresh air."
 4. "Then call 999 or 911 from outside. Don't go back in."
 5. "Headache, dizziness, sickness, confusion? That's the warning sign."
-6. "Get an alarm, and check your boiler yearly." → loops to "Grandad's got a headache…"
+6. "Get an alarm, and check your boiler yearly." → loops to "Dad's got a headache…"
 
 **Check (NHS carbon monoxide poisoning):** symptoms; fresh air; call 999 (UK) / 911 (US); no return; alarm.
 
@@ -47,12 +47,12 @@ Posts: S3E1 on 29 Dec to S3E16 on 13 Jan, in the order of PLAN-30-DAY.md.
 
 ## S3E3 · Fireworks burn
 **Title:** What if a firework burns your hand right now?
-**Frame 1:** cousin holding a hot sparkler shell, hand red, banner: "Hand on fire? Do this."
-**Hook:** countdown (3-2-1 on screen). **Hero:** cousin (adult). **Extra:** "Most people get this wrong: ice on a burn."
+**Frame 1:** Dad holding a hot firework shell, hand red, banner: "Hand burnt? Do this."
+**Hook:** countdown (3-2-1 on screen). **Hero:** Dad. **Extra:** "Most people get this wrong: ice on a burn."
 **Setting:** back garden at night, fence, bonfire glow. **Turn line:** "Cool it. Then clean it. Then call."
 
 **Script (about 78 words)**
-1. "Three, two, one… bang. Your cousin's hand is burnt."
+1. "Three, two, one… bang. Your dad's hand is burnt."
 2. "Most people get this wrong. Don't use ice."
 3. "Cool the burn under cool running water for twenty minutes."
 4. "Take off rings and watches now, before it swells."
@@ -66,8 +66,8 @@ Posts: S3E1 on 29 Dec to S3E16 on 13 Jan, in the order of PLAN-30-DAY.md.
 
 ## S3E4 · Cold-water shock
 **Title:** You fall into freezing water right now. What do you do?
-**Frame 1:** friend splashing into a cold lake, banner: "Freezing water. 60 seconds."
-**Hook:** gasp + sudden splash SFX. **Hero:** friend (adult). **Extra:** stat, "Cold water makes you gasp before you can think."
+**Frame 1:** big sister splashing into a cold lake, banner: "Freezing water. 60 seconds."
+**Hook:** gasp + sudden splash SFX. **Hero:** Big sister. **Extra:** stat, "Cold water makes you gasp before you can think."
 **Setting:** lake shore, winter, misty. **Turn line:** "Breathe first. Float second. Swim last."
 
 **Script (about 80 words)**
@@ -84,13 +84,13 @@ Posts: S3E1 on 29 Dec to S3E16 on 13 Jan, in the order of PLAN-30-DAY.md.
 ---
 
 ## S3E5 · Food allergy (anaphylaxis)
-**Title:** Would you know what to do if your friend's face swells after lunch?
-**Frame 1:** friend clutching throat, face swollen, banner: "Swelling? Do this now."
-**Hook:** "wrong way" fail (friend eats a snack, then wrong). **Hero:** friend. **Extra:** "Do NOT stand up" myth.
+**Title:** Would you know what to do if your mom's face swells after lunch?
+**Frame 1:** Mom clutching her throat, face swollen, banner: "Swelling? Do this now."
+**Hook:** "wrong way" fail (Mom eats a snack, then wrong). **Hero:** Mom. **Extra:** "Do NOT stand up" myth.
 **Setting:** office canteen. **Turn line:** "Panic is normal. Their pen is your priority."
 
 **Script (about 78 words)**
-1. "Your friend bites into a snack. Ten minutes later, their face swells."
+1. "Your mom bites into a snack. Ten minutes later, her face swells."
 2. "Anaphylaxis is serious. Act fast."
 3. "Use their adrenaline pen now, if they have one. Push it into the outer thigh."
 4. "Call 999 or 911. Say 'anaphylaxis'."
@@ -104,12 +104,12 @@ Posts: S3E1 on 29 Dec to S3E16 on 13 Jan, in the order of PLAN-30-DAY.md.
 
 ## S3E6 · Snake bite
 **Title:** What if a snake bites you on a hike right now?
-**Frame 1:** stickman on the trail, snake in grass, bite mark on the leg, banner: "Snake bite. Here's the fix."
-**Hook:** slow-mo fall. **Hero:** dad on the trail. **Extra:** "NO cutting, NO sucking" myth-buster.
+**Frame 1:** Grandpa on the trail, snake in grass, bite mark on his leg, banner: "Snake bite. Here's the fix."
+**Hook:** slow-mo fall. **Hero:** Grandpa on the trail. **Extra:** "NO cutting, NO sucking" myth-buster.
 **Setting:** UK moorland path. **Turn line:** "Stay still. Stay calm. Call."
 
 **Script (about 78 words)**
-1. "You're on the trail. A snake bites your leg. Panic is normal. Stay still."
+1. "Grandpa's on the trail. A snake bites his leg. Panic is normal. Stay still."
 2. "Don't cut the wound. Don't suck out the venom. Don't tie a tight band."
 3. "Keep the bite still and below your heart."
 4. "Take off rings and watches before it swells."
@@ -121,13 +121,13 @@ Posts: S3E1 on 29 Dec to S3E16 on 13 Jan, in the order of PLAN-30-DAY.md.
 ---
 
 ## S3E7 · Stroke (FAST)
-**Title:** What if your teammate's face droops mid-match?
-**Frame 1:** teammate on the pitch, one side of face drooping, banner: "Face droop? Act now."
-**Hook:** silence + record scratch. **Hero:** teammate. **Extra:** A/B ("Smile test: which side drops?")
-**Setting:** five-a-side pitch at dusk. **Turn line:** "Be fast. FAST saves brain."
+**Title:** What if your grandma's face droops at lunch?
+**Frame 1:** Grandma at lunch, one side of her face drooping, banner: "Face droop? Act now."
+**Hook:** silence + record scratch. **Hero:** Grandma. **Extra:** A/B ("Smile test: which side drops?")
+**Setting:** kitchen table at lunch. **Turn line:** "Be fast. FAST saves brain."
 
 **Script (about 80 words)**
-1. "Your teammate stops mid-match. Their face droops on one side."
+1. "Grandma stops mid-sentence. One side of her face droops."
 2. "Use FAST. Face drooping? Arm weak? Speech strange?"
 3. "Time to call 999 or 911. Note the time it started."
 4. "Sit them down. Don't give food or drink."
@@ -140,12 +140,12 @@ Posts: S3E1 on 29 Dec to S3E16 on 13 Jan, in the order of PLAN-30-DAY.md.
 
 ## S3E8 · Someone drowning (don't jump in)
 **Title:** Would you jump in? Most people get this wrong.
-**Frame 1:** stickman at the pool edge, friend under the surface, banner: "Don't jump. Reach."
-**Hook:** countdown on the splash. **Hero:** stranger at the pool. **Extra:** myth-buster ("Jumping in is not always the hero move").
+**Frame 1:** stickman at the pool edge, Dad under the surface, banner: "Don't jump. Reach."
+**Hook:** countdown on the splash. **Hero:** Dad. **Extra:** myth-buster ("Jumping in is not always the hero move").
 **Setting:** public pool, lifeguard whistle. **Turn line:** "Reach. Throw. Then call."
 
 **Script (about 78 words)**
-1. "Someone's struggling in the water. Your first instinct is to jump in."
+1. "Your dad's struggling in the water. Your first instinct is to jump in."
 2. "Most people get this wrong. Don't jump in unless you're trained."
 3. "Reach with a pole or towel. Throw a rope or float."
 4. "Call 999 or 911 right now. Or the lifeguard."
@@ -158,12 +158,12 @@ Posts: S3E1 on 29 Dec to S3E16 on 13 Jan, in the order of PLAN-30-DAY.md.
 
 ## S3E9 · Nosebleed myth
 **Title:** Most people get this wrong: tilting your head back for a nosebleed
-**Frame 1:** mum with a nosebleed, head tilted back, banner: "Head back? Wrong."
-**Hook:** "wrong way" fail (head back, blood runs down throat). **Hero:** mum. **Extra:** myth-buster.
+**Frame 1:** Mom with a nosebleed, head tilted back, banner: "Head back? Wrong."
+**Hook:** "wrong way" fail (head back, blood runs down throat). **Hero:** Mom. **Extra:** myth-buster.
 **Setting:** bright bathroom. **Turn line:** "Lean forward. Pinch. Wait."
 
 **Script (about 75 words)**
-1. "Nosebleed. Mum tilts her head back. That's the myth."
+1. "Nosebleed. Mom tilts her head back. That's the myth."
 2. "Tilting back makes you swallow blood. Lean forward instead."
 3. "Pinch the soft part of your nose for ten minutes."
 4. "Breathe through your mouth. Spit out the blood."
@@ -176,12 +176,12 @@ Posts: S3E1 on 29 Dec to S3E16 on 13 Jan, in the order of PLAN-30-DAY.md.
 
 ## S3E10 · Dog bite
 **Title:** What if a dog bites you on the walk right now?
-**Frame 1:** neighbour's dog jumping at a stickman in the park, banner: "Dog bite. Do this."
-**Hook:** slow-mo fall. **Hero:** neighbour. **Extra:** stat ("Most dog bites are from dogs people know").
+**Frame 1:** Big sister's dog jumping at her in the park, banner: "Dog bite. Do this."
+**Hook:** slow-mo fall. **Hero:** Big sister. **Extra:** stat ("Most dog bites are from dogs people know").
 **Setting:** park path, autumn. **Turn line:** "Wash. Press. Check."
 
 **Script (about 78 words)**
-1. "You're on your walk. A dog bites your hand. Stay calm."
+1. "Your big sister's on her walk. A dog bites her hand. Stay calm."
 2. "Stop the dog and get away safely."
 3. "Wash the wound with soap and running water for five minutes."
 4. "Press a clean cloth on it until the bleeding stops."
@@ -194,12 +194,12 @@ Posts: S3E1 on 29 Dec to S3E16 on 13 Jan, in the order of PLAN-30-DAY.md.
 
 ## S3E11 · Electric shock
 **Title:** What if you get an electric shock with wet hands?
-**Frame 1:** stickman at the garden shed with a wet extension lead, banner: "Live wire? Don't touch."
-**Hook:** "wrong way" fail (grabs the lead). **Hero:** a stranger on the allotment. **Extra:** A/B ("Switch it off, or pull it out?").
+**Frame 1:** Grandpa at the garden shed with a wet extension lead, banner: "Live wire? Don't touch."
+**Hook:** "wrong way" fail (grabs the lead). **Hero:** Grandpa. **Extra:** A/B ("Switch it off, or pull it out?").
 **Setting:** garden shed, wet grass. **Turn line:** "Don't touch them. Switch it off."
 
 **Script (about 78 words)**
-1. "Your neighbour grabs a wet cable. Don't touch them. The power is still on."
+1. "Grandpa grabs a wet cable. Don't touch him. The power is still on."
 2. "Switch off the power at the wall or the fuse box."
 3. "Can't reach it? Pull the plug or cable with something dry, like wood."
 4. "Call 999 or 911. Check breathing. Start CPR if needed."
@@ -212,12 +212,12 @@ Posts: S3E1 on 29 Dec to S3E16 on 13 Jan, in the order of PLAN-30-DAY.md.
 
 ## S3E12 · Frostbite
 **Title:** What if your fingers go numb in the snow? Would you know?
-**Frame 1:** stickman in snow, hands grey and numb, banner: "Numb fingers? Act now."
-**Hook:** gasp (cold breath puff). **Hero:** ski instructor. **Extra:** "Don't rub it" myth-buster.
+**Frame 1:** Dad in the snow, hands grey and numb, banner: "Numb fingers? Act now."
+**Hook:** gasp (cold breath puff). **Hero:** Dad. **Extra:** "Don't rub it" myth-buster.
 **Setting:** snowy hill, ski lift. **Turn line:** "Warm them gently. Don't rub."
 
 **Script (about 78 words)**
-1. "Your fingers go white and numb on the slope. That's frostbite."
+1. "Your dad's fingers go white and numb on the slope. That's frostbite."
 2. "Get out of the cold. Remove wet gloves and jewellery."
 3. "Warm the area gently with lukewarm water, about body temperature."
 4. "Don't rub it. Don't use a fire or heater."
@@ -230,12 +230,12 @@ Posts: S3E1 on 29 Dec to S3E16 on 13 Jan, in the order of PLAN-30-DAY.md.
 
 ## S3E13 · Deep cut, heavy bleeding
 **Title:** What if you cut your leg open and it won't stop bleeding?
-**Frame 1:** friend holding a cloth on a leg, banner: "Press hard. Keep pressing."
-**Hook:** countdown. **Hero:** friend (teammate). **Extra:** stat ("Firm pressure for 10 minutes usually works").
+**Frame 1:** Mom holding a cloth on her leg, banner: "Press hard. Keep pressing."
+**Hook:** countdown. **Hero:** Mom. **Extra:** stat ("Firm pressure for 10 minutes usually works").
 **Setting:** garden fence, wooden gate. **Turn line:** "Press. Don't lift. Call."
 
 **Script (about 78 words)**
-1. "Your friend cuts their leg on the fence. Blood is coming fast."
+1. "Your mom cuts her leg on the fence. Blood is coming fast."
 2. "Press hard on the wound with a clean cloth. Keep pressing."
 3. "Don't lift the cloth to check. Add more on top."
 4. "Raise the leg if you can."
@@ -265,13 +265,13 @@ Posts: S3E1 on 29 Dec to S3E16 on 13 Jan, in the order of PLAN-30-DAY.md.
 ---
 
 ## S3E15 · Broken arm
-**Title:** What if a stranger breaks their arm in front of you?
-**Frame 1:** stranger on the pavement, arm bent wrong, banner: "Arm bent wrong? Do this."
-**Hook:** slow-mo fall. **Hero:** stranger. **Extra:** A/B ("Straighten it or support it?").
+**Title:** What if your big sister breaks her arm on the pavement?
+**Frame 1:** Big sister on the pavement, arm bent wrong, banner: "Arm bent wrong? Do this."
+**Hook:** slow-mo fall. **Hero:** Big sister. **Extra:** A/B ("Straighten it or support it?").
 **Setting:** city pavement, bus stop. **Turn line:** "Support. Don't straighten. Call."
 
 **Script (about 78 words)**
-1. "A stranger falls at the bus stop. Their arm is bent the wrong way."
+1. "Your big sister falls at the bus stop. Her arm is bent the wrong way."
 2. "Don't try to straighten it. Support it as it lies."
 3. "Use a sling or a folded towel to hold the arm still."
 4. "Ice wrapped in a towel helps. Never put ice on bare skin."
@@ -284,12 +284,12 @@ Posts: S3E1 on 29 Dec to S3E16 on 13 Jan, in the order of PLAN-30-DAY.md.
 
 ## S3E16 · Adult CPR
 **Title:** Would you know how to restart a heart right now?
-**Frame 1:** coworker collapsed at the desk, banner: "Not breathing? Start now."
-**Hook:** countdown (3-2-1 pump). **Hero:** coworker. **Extra:** stat ("Pumping faster than 120 a minute is too fast").
-**Setting:** office, desks, staff room. **Turn line:** "Call. Push. Don't stop."
+**Frame 1:** Dad collapsed at his desk, banner: "Not breathing? Start now."
+**Hook:** countdown (3-2-1 pump). **Hero:** Dad. **Extra:** stat ("Pumping faster than 120 a minute is too fast").
+**Setting:** office desk, lunchtime. **Turn line:** "Call. Push. Don't stop."
 
 **Script (about 80 words)**
-1. "Your coworker collapses. Not breathing. Panic is normal. Start now."
+1. "Your dad collapses. Not breathing. Panic is normal. Start now."
 2. "Shout for help. Call 999 or 911. Put your phone on speaker."
 3. "Heel of your hand in the centre of the chest. Lock your elbows."
 4. "Push hard and fast: about 100 to 120 a minute. Push about 5 cm deep."
@@ -305,23 +305,23 @@ Posts: S3E1 on 29 Dec to S3E16 on 13 Jan, in the order of PLAN-30-DAY.md.
 | Ep | Title type | Hook | Scream/gasp | Hero | Extra | Setting |
 |---|---|---|---|---|---|---|
 | 1 | What if | gasp | gasp | you (alone) | myth | kitchen |
-| 2 | Would you | wrong feeling | silence | grandad + flatmate | A/B | sofa, home |
-| 3 | What if | countdown | scream | cousin | myth (ice) | garden |
-| 4 | You fall | gasp | gasp | friend | stat | lake |
-| 5 | Would you | wrong way | scream | friend | myth (no stand) | canteen |
-| 6 | What if | slow-mo | scream | dad | myth (no cutting) | moorland |
-| 7 | What if | silence | scream | teammate | A/B | pitch |
-| 8 | Would you | countdown | gasp | stranger | myth | pool |
+| 2 | Would you | wrong feeling | silence | Mom + Dad | A/B | sofa, home |
+| 3 | What if | countdown | scream | Dad | myth (ice) | garden |
+| 4 | What if | gasp | gasp | Big sister | stat | lake |
+| 5 | What if | wrong way | scream | Mom | myth (no stand) | canteen |
+| 6 | What if | slow-mo | scream | Grandpa | myth (no cutting) | moorland |
+| 7 | What if | silence | scream | Grandma | A/B | pitch |
+| 8 | Would you | countdown | gasp | Dad | myth | pool |
 | 9 | Most people | wrong way | scream | mum | myth | bathroom |
-| 10 | What if | slow-mo | gasp | neighbour | stat | park |
-| 11 | What if | wrong way | scream | stranger | A/B | shed |
-| 12 | What if | gasp | gasp | ski instructor | myth (no rub) | snow |
-| 13 | What if | countdown | scream | friend | stat | garden fence |
+| 10 | What if | slow-mo | gasp | Big sister | stat | park |
+| 11 | What if | wrong way | scream | Grandpa | A/B | shed |
+| 12 | What if | gasp | gasp | Dad | myth (no rub) | snow |
+| 13 | What if | countdown | scream | Mom | stat | garden fence |
 | 14 | What if | wrong feeling | silence | grandma | myth | armchair |
-| 15 | What if | slow-mo | scream | stranger | A/B | pavement |
-| 16 | Would you | countdown | scream | coworker | stat | office |
+| 15 | What if | slow-mo | scream | Big sister | A/B | pavement |
+| 16 | Would you | countdown | scream | Dad | stat | office |
 
-Hooks, screams and heroes change every episode. Same setting only in S3E3 and S3E13 (both garden fences), so swap one of them at render.
+Heroes are now the Stick Family (Mom, Dad, Grandpa, Grandma, Big sister) because every Season 1-2 view came from family framing; the strangers and friends got 5-8 views. Hooks, screams and settings still change every episode. Garden fence in S3E3 and S3E13: swap one at render.
 
 ---
 
