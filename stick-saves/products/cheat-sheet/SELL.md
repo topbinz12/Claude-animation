@@ -2,6 +2,8 @@
 
 This is the fastest real money: it can sell today, long before YouTube ad money is possible.
 
+**Step-by-step beginner guide (with follow-up emails, Pinterest and the offer): `SELLING-GUIDE.md`.**
+
 ## What's in `out/`
 | File | Use |
 |---|---|
