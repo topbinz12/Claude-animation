@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../../engine/web/lib.js"></script><script src="../../../engine/web/chars.js"></script><script src="../../../engine/web/env.js"></script><script src="../../../engine/web/env2.js"></script><script src="../../../engine/web/common.js"></script><script src="../../../engine/web/sets.js"></script><script src="../../../engine/web/s3.js"></script><script src="../../../engine/web/sets3.js"></script><script src="../../../engine/web/cover3.js"></script>
+<script src="words.js"></script><script src="shots.js"></script>
+<script>
+// S3E6 cover: snowball splat on Grandpa's face, hand over his eye, bruise ring; your throwing arm in the corner
+function coverShot(ctx, cam) {
+  garden(ctx, cam, .3, { snowmanX: 1150 });
+  const g = gpa(ctx, .3, { cover: 1, ring: 1, face: Object.assign({ eyesL: 'squint' }, SCARED) });
+  const [fx, fy] = toS(ctx, g.ex, g.ey), z = cam.z; scr(ctx); throwArm(ctx, 1);
+  const R = rng(4); for (let i = 0; i < 9; i++) { const a = -1.9 + i * .38, d = (150 + R() * 90) * z / 2.2; circle(ctx, fx + 40 * z / 2.2 + Math.cos(a) * d, fy + Math.sin(a) * d, (10 + R() * 16) * z / 2.2); fillStroke(ctx, '#ffffff', 4); }
+  for (let i = 0; i < 3; i++) sparkle(ctx, fx + Math.cos(-1.5 + i) * 200 * z / 2.2, fy + Math.sin(-1.5 + i) * 200 * z / 2.2, 22 * z / 2.2, 1);
+}
+window.COVER = { words: 'RIGHT IN\nTHE EYE!', emoji: '❄️', burst: '#e8352e', ty: 330, side: 'left',
+  scene(ctx) { coverShot(ctx, { x: 671, y: 760, z: 2.2, r: 0 }); },
+  wideScene(ctx) { coverShot(ctx, { x: 509, y: 810, z: 1.4, r: 0 }); } };
+makeCovers();
+</script></body></html>

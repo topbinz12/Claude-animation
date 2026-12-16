@@ -372,3 +372,70 @@ function rolledCoat(ctx, x, y, w, h, rot = 0, col = '#2f6fd0') {
   ellipse(ctx, w / 2 - h * .28, 0, h * .3, h / 2 - 2); fillStroke(ctx, col, 5); ctx.beginPath(); for (let a = 0; a < 9; a += .3) { const r = a / 9 * (h / 2 - 8); ctx.lineTo(w / 2 - h * .28 + Math.cos(a) * r * .6, Math.sin(a) * r); } ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
   ctx.restore();
 }
+
+// ===== E6: snowy back garden, bright day (fence, shed, snowman, bird table) =====
+function drawSnowGarden(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1150; applyCam(ctx, cam, .3);
+  const g = ctx.createLinearGradient(0, -900, 0, fy); g.addColorStop(0, '#4fa3ea'); g.addColorStop(1, '#d6eeff'); ctx.fillStyle = g; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  drawSun(ctx, 1250, fy - 1150, 70, t, .6);
+  applyCam(ctx, cam, .5);   // rooftops + snowy trees beyond the fence
+  for (let i = 0; i < 7; i++) { const x = -700 + i * 420, h = 360 + (i % 3) * 60; rrect(ctx, x, fy - h, 380, h + 200, 4); ctx.fillStyle = ['#c98f7a', '#b9a3c9', '#9fb5d6'][i % 3]; ctx.fill(); path(ctx, [[x - 20, fy - h], [x + 190, fy - h - 140], [x + 400, fy - h]]); ctx.fillStyle = '#8a7f9a'; ctx.fill(); snowCap(ctx, x - 14, fy - h - 6, 408, 26); }
+  for (let i = 0; i < 6; i++) { const x = -500 + i * 520, y = fy - 330; for (const [dx, dy, r] of [[0, 0, 120], [-80, 50, 90], [90, 40, 95], [0, -90, 90]]) { circle(ctx, x + dx, y + dy, r); ctx.fillStyle = '#e8f2ff'; ctx.fill(); } line(ctx, x, y + 60, x, fy, 26, '#7a5a48'); }
+  applyCam(ctx, cam, .82);   // wooden fence with snow on top
+  ctx.fillStyle = '#a8703f'; ctx.fillRect(-1600, fy - 470, 4400, 770);
+  for (let x = -1600; x < 2800; x += 110) { line(ctx, x, fy - 470, x, fy, 5, 'rgba(70,35,15,.45)'); }
+  line(ctx, -1600, fy - 360, 2800, fy - 360, 8, 'rgba(70,35,15,.35)'); line(ctx, -1600, fy - 120, 2800, fy - 120, 8, 'rgba(70,35,15,.35)');
+  snowCap(ctx, -1610, fy - 478, 4420, 28);
+  applyCam(ctx, cam, 1);
+  // shed (left) + bird table, snowman (right), snowy bushes
+  const sx = o.shedX == null ? -360 : o.shedX; rrect(ctx, sx - 260, fy - 560, 520, 560, 6); fillStroke(ctx, '#3f9a6b', 7); for (let x = sx - 260; x < sx + 260; x += 52) line(ctx, x, fy - 560, x, fy, 4, 'rgba(0,0,0,.18)');
+  path(ctx, [[sx - 300, fy - 560], [sx, fy - 720], [sx + 300, fy - 560]]); fillStroke(ctx, '#5a4a6a', 7); snowCap(ctx, sx - 300, fy - 570, 600, 34);
+  rrect(ctx, sx - 90, fy - 400, 180, 400, 6); fillStroke(ctx, '#2f7a52', 6); circle(ctx, sx + 60, fy - 200, 10); ctx.fillStyle = '#ffd23a'; ctx.fill();
+  if (o.snowman !== false) snowman(ctx, o.snowmanX || 1280, fy + 60, 520, t);
+  for (const [bx, bw] of [[-900, 420], [180, 300], [1700, 460]]) { ellipse(ctx, bx, fy - 40, bw / 2, 120); fillStroke(ctx, '#3f8f5a', 6); ellipse(ctx, bx, fy - 120, bw / 2 - 20, 50); ctx.fillStyle = '#f4f8ff'; ctx.fill(); }
+  // snowy lawn: blue shadows, footprints, spare snowballs
+  ctx.fillStyle = '#f4f8ff'; ctx.fillRect(-1700, fy, 4500, 2600); ctx.fillStyle = 'rgba(110,140,200,.25)'; ctx.fillRect(-1700, fy, 4500, 16);
+  for (let i = 0; i < 14; i++) { const R = rng(i + 820); ellipse(ctx, -900 + R() * 3000, fy + 140 + R() * 700, 160 + R() * 200, 26); ctx.fillStyle = 'rgba(140,170,220,.18)'; ctx.fill(); }
+  for (let i = 0; i < 12; i++) { const R = rng(i + 860), x = -200 + i * 150, y = fy + 260 + (i % 2) * 50; ellipse(ctx, x, y, 22, 11, .2); ctx.fillStyle = 'rgba(120,150,210,.35)'; ctx.fill(); }
+  for (const [bx, by] of [[150, 1250], [210, 1270], [175, 1225]]) { circle(ctx, bx + (o.ballsX || 0), by + (fy - 1150), 26); fillStroke(ctx, '#ffffff', 5); }
+  for (let i = 0; i < 20; i++) { const R = rng(i + 900); sparkle(ctx, -800 + R() * 2800, fy + 40 + R() * 800, 6 + R() * 8, .4 + .35 * Math.sin(t * 2 + i)); }
+}
+function snowman(ctx, x, gy, s, t) {   // gy = ground; carrot nose, scarf, stick arms
+  for (const [dy, r] of [[-.2, .2], [-.52, .15], [-.77, .11]]) { circle(ctx, x, gy + dy * s, r * s); fillStroke(ctx, '#ffffff', s * .012); }
+  line(ctx, x - .14 * s, gy - .55 * s, x - .32 * s, gy - .68 * s, s * .014, '#6a4a32'); line(ctx, x + .14 * s, gy - .55 * s, x + .3 * s, gy - .66 * s, s * .014, '#6a4a32');
+  for (const d of [-1, 1]) { circle(ctx, x + d * .04 * s, gy - .8 * s, .012 * s); ctx.fillStyle = INK; ctx.fill(); }
+  path(ctx, [[x, gy - .77 * s], [x + .12 * s, gy - .755 * s], [x, gy - .745 * s]]); fillStroke(ctx, '#ff8a3d', s * .008);
+  rrect(ctx, x - .13 * s, gy - .68 * s, .26 * s, .05 * s, .02 * s); fillStroke(ctx, '#e8352e', s * .01); rrect(ctx, x + .04 * s, gy - .66 * s, .05 * s, .14 * s, .02 * s); fillStroke(ctx, '#e8352e', s * .01);
+  for (let i = 0; i < 3; i++) { circle(ctx, x, gy - (.43 + i * .07) * s, .014 * s); ctx.fillStyle = INK; ctx.fill(); }
+}
+// snowball in flight (k 0..1 squash on hit) + burst of powder (p 0..1 after impact)
+function snowball(ctx, x, y, r) { circle(ctx, x, y, r); fillStroke(ctx, '#ffffff', Math.max(4, r * .14)); ellipse(ctx, x - r * .3, y - r * .3, r * .3, r * .18, -.5); ctx.fillStyle = 'rgba(160,190,230,.5)'; ctx.fill(); }
+function snowBurst(ctx, x, y, r, p, seed = 3) {
+  if (p <= 0 || p >= 1) return; const R = rng(seed), k = .75 + easeOut(clamp(p * 3)) * .5;
+  ctx.save(); ctx.globalAlpha = clamp((1 - p) * 1.6);
+  ctx.beginPath(); for (let i = 0; i <= 16; i++) { const ang = i / 16 * TAU, rr = r * k * (.55 + (i % 2 ? .2 : 0) + R() * .12), px = x + Math.cos(ang) * rr, py = y + Math.sin(ang) * rr; i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); } ctx.closePath();
+  ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(110,140,200,.85)'; ctx.lineJoin = 'round'; ctx.stroke();
+  for (let i = 0; i < 10; i++) { const ang = R() * TAU, d = r * (.45 + easeOut(p) * (1.1 + R() * .8)); circle(ctx, x + Math.cos(ang) * d, y + Math.sin(ang) * d + p * p * r * .8, r * (.08 + R() * .1) * (1 - p * .5)); fillStroke(ctx, '#ffffff', 4); }
+  for (let i = 0; i < 5; i++) sparkle(ctx, x + Math.cos(i * 1.3) * r * (.8 + p), y + Math.sin(i * 1.3) * r * (.8 + p), r * .14, 1);
+  ctx.restore();
+}
+// cartoon eye (icons): o.blood (red patch), o.odd (irregular pupil), o.ghost (second offset eye), o.arrows (crossed look arrows)
+function eyeIcon(ctx, x, y, s, o = {}) {
+  const one = (dx, al) => { ctx.save(); ctx.globalAlpha *= al; ctx.translate(x + dx, y);
+    ctx.beginPath(); ctx.moveTo(-s * .5, 0); ctx.quadraticCurveTo(0, -s * .48, s * .5, 0); ctx.quadraticCurveTo(0, s * .48, -s * .5, 0); ctx.closePath(); ctx.fillStyle = '#ffffff'; ctx.fill();
+    ctx.save(); ctx.clip(); if (o.blood) { ellipse(ctx, -s * .27, s * .02, s * .16 * o.blood, s * .12 * o.blood, .3); ctx.fillStyle = '#e8352e'; ctx.fill(); }
+    circle(ctx, 0, 0, s * .2); ctx.fillStyle = '#4a8fe0'; ctx.fill(); ctx.lineWidth = s * .02; ctx.strokeStyle = INK; ctx.stroke();
+    if (o.odd) { ctx.beginPath(); ctx.moveTo(-s * .06, -s * .07); ctx.quadraticCurveTo(s * .1, -s * .1, s * .07, 0); ctx.lineTo(s * .02, s * .15); ctx.quadraticCurveTo(-s * .1, s * .06, -s * .06, -s * .07); ctx.fillStyle = INK; ctx.fill(); } else { circle(ctx, 0, 0, s * .09); ctx.fillStyle = INK; ctx.fill(); }
+    circle(ctx, -s * .06, -s * .07, s * .04); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.moveTo(-s * .5, 0); ctx.quadraticCurveTo(0, -s * .48, s * .5, 0); ctx.quadraticCurveTo(0, s * .48, -s * .5, 0); ctx.closePath(); ctx.lineWidth = s * .05; ctx.strokeStyle = INK; ctx.lineJoin = 'round'; ctx.stroke(); ctx.restore(); };
+  if (o.ghost) one(s * .2, .45); one(0, 1);
+  if (o.arrows) { for (const d of [-1, 1]) { line(ctx, x + d * s * .6, y + s * .42, x + d * s * .3, y + s * .42, s * .06, INK); path(ctx, [[x + d * s * .66, y + s * .42], [x + d * s * .52, y + s * .33], [x + d * s * .52, y + s * .51]]); ctx.fillStyle = INK; ctx.fill(); }
+    line(ctx, x - s * .14, y + s * .3, x + s * .14, y + s * .54, s * .06, '#e8352e'); line(ctx, x + s * .14, y + s * .3, x - s * .14, y + s * .54, s * .06, '#e8352e'); }
+}
+// medicine box (y = centre)
+function pillBox(ctx, x, y, s, lab, col = '#2f7fe0', rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); rrect(ctx, -s * .5, -s * .3, s, s * .6, s * .06); fillStroke(ctx, '#ffffff', s * .03);
+  rrect(ctx, -s * .5, -s * .3, s, s * .17, s * .06); fillStroke(ctx, col, s * .03); text(ctx, lab, 0, s * .06, fitSize(ctx, lab, s * .17, s * .86), INK);
+  for (let i = 0; i < 3; i++) { ellipse(ctx, -s * .22 + i * s * .22, s * .2, s * .07, s * .035); fillStroke(ctx, i % 2 ? col : '#ffffff', s * .015); }
+  ctx.restore();
+}
