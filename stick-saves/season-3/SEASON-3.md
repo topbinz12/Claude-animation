@@ -1,6 +1,6 @@
 # Stick Saves Season 3 (v2): new topics, quizzes, interactive episodes (15 Dec 2026)
 
-Replaces `SCRIPTS.md` and `TITLES-AND-PACKAGING.md` (both retired; git history keeps them).
+Replaces the v1 `SCRIPTS.md` and `TITLES-AND-PACKAGING.md` (git history keeps them). **The 16 v2 scripts are in `SCRIPTS.md` (written 16 Dec 2026); titles there override the table below.**
 
 ## 1. Topic audit: what's already used (never repeat)
 - **Season 1-2 Shorts:** heart attack, asthma, fainting, low blood sugar, baby choking, chemical in eye, dishwasher tablet, seizure, sleeve fire, hypothermia, head injury, sprain, stroke (grandpa), teammate AED/CPR, friend stung.
