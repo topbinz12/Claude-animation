@@ -184,6 +184,12 @@ def cue_sound(kind, p):
     if kind == 'powerdown': d = .7; n = int(d * SR); t = T(n); f = 220 * np.exp(-t * 3); return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 3) * .4
     if kind == 'car': d = p or 1.4; n = int(d * SR); t = T(n); return lp(R.standard_normal(n), 300 + 900 * np.sin(np.pi * t / d).mean()) * np.sin(np.pi * t / d) ** 2 * .8
     if kind == 'beep': out = np.zeros(int(((p or 3) * .35) * SR)); n = int(.18 * SR); b = np.sin(2 * np.pi * 3100 * T(n)) * .3; [place(out, b, i * .35) for i in range(p or 3)]; return out
+    if kind == 'woof':   # two short cartoon barks
+        out = np.zeros(int(.5 * SR))
+        for i, at in enumerate((0, .22)):
+            n = int(.15 * SR); t = T(n); f = 340 * np.exp(-t * 4); x = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * .5 + R.standard_normal(n) * .3
+            place(out, bp(x, 250, 1700) * np.minimum(1, t / .01) * np.exp(-t * 13), at, 1 - i * .25)
+        return out
     if kind == 'gulp': return boing(140, .18) * .5
     if kind == 'zip': return noise_hit(2000, 7000, .25, 12) * .6
     if kind == 'bubbles': out = np.zeros(int(.8 * SR)); [place(out, pop(500 + 400 * R.random()) * .25, R.random() * .7) for _ in range(9)]; return out
