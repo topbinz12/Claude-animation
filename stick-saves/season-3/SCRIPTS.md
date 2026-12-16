@@ -20,7 +20,7 @@ WI = "What if…" · W = "Would you know…" · Y = "You have…" · M = "Most p
 | S3E3 | Thu 31 Dec | Car crash, first on scene | W | Mom | Rainy junction, New Year's Eve |
 | S3E4 | Fri 1 Jan | Panic attack | WI | Big sister | Busy shopping centre, sales |
 | S3E5 | Sat 2 Jan | Ice fall, bent wrist | M | Grandma | Icy front path, morning |
-| S3E6 | Sun 3 Jan | Heatstroke at a match | WI | Grandpa | Summer cricket abroad (Australia trip), stands |
+| S3E6 | Sun 3 Jan | Snowball in the eye (black eye) | WI | Grandpa | Snowy back garden, snowball fight |
 | S3E7 | Mon 4 Jan | Electric shock | W | Dad | Garage, wet floor, extension lead |
 | S3E8 | Tue 5 Jan | Dog bite | WI | Big sister | Park path, winter afternoon |
 | S3E9 | Wed 6 Jan | Dislocated shoulder | M | Mom | Ice rink |
@@ -151,26 +151,26 @@ WI = "What if…" · W = "Would you know…" · Y = "You have…" · M = "Most p
 
 ---
 
-## S3E6: Heatstroke at the match (Sun 3 Jan)
-**Title (WI):** What if your grandpa collapses in the heat at the match?
-**Backups:** Would you know heatstroke from just "too hot"? · You have 30 minutes to cool Grandpa down
-**Cover words:** TOO HOT!
-**Frame 1:** Sun-baked stands at a summer cricket match abroad (a "Sydney" sign, Grandpa in a Christmas-jumper-turned-sunhat joke). Grandpa sagging in his seat, red face, sun with heat lines. Banner: "Grandpa's dizzy in the heat. / Water and wait?"
+## S3E6: Snowball in the eye, black eye (Sun 3 Jan)
+**Title (WI):** What if a snowball hits your grandpa right in the eye?
+**Backups:** Would you know when a black eye is an emergency? · Most people put a frozen steak on it
+**Cover words:** RIGHT IN THE EYE!
+**Frame 1:** Snowy back garden, snowball fight. A snowball bursting into powder on Grandpa's face, Grandpa staggering back with a hand over one eye (no blood, cartoon purple ring), grandkid's arm frozen mid-throw. Banner: "Snowball, right in Grandpa's eye. / Laugh it off?"
 
 **Voice**
-1. Dizzy, / headache, / sweating, / feeling sick in the heat?
-2. Get him somewhere cool, now. / Off with the extra layers.
-3. Give him water, / or a sports drink.
-4. Cool his skin: / wet cloth, / fanning, / cold packs on his neck or armpits.
-5. Stay with him. / He should feel better in 30 minutes.
-6. Not better? / Or hot skin with no sweat, / confused, / or passed out? / That's heatstroke. / Call 999.
-**Loop:** And keep cooling him while you wait, because dizzy… → (line 1)
+1. Snowball, / right in Grandpa's eye. / Most people laugh it off.
+2. First, check his eye.
+3. Blood in the eye? / Odd-shaped pupil? / Double vision, / or he can't move it? / That's A&E. / Someone else drives, or call 999.
+4. No? / Wrap an ice pack in a cloth. / Ten to twenty minutes on the bruise.
+5. Never ice straight on the skin. / And don't rub it.
+6. Paracetamol for pain. / No aspirin.
+7. Headache that won't go, / or blurry vision later? / Call 111.
+**Loop:** So next time it's snowball, right in Grandpa's eye… → (line 1)
 
-**A/B moment:** "Hot, dry skin, confused: A) more water and wait B) 999?" → B ✅.
+**A/B moment:** "Ice it: A) straight on the skin B) wrapped in a cloth?" → B ✅.
 **On screen:** Source: NHS
-**Checked:** NHS "Heat exhaustion and heatstroke" (reviewed 28 May 2026): symptoms; move to a cool place, remove unnecessary clothing, water or sports drink, cool skin with cool water and fanning or cold packs under armpits or on the neck, stay with them, should improve within 30 min; 999 if not better after 30 min or any heatstroke sign (very high temperature, hot skin not sweating, confusion, seizure, loss of consciousness); keep cooling while waiting.
-**Affiliate:** Cooling towel (affiliate link).
-**Flag:** January post, so it's set on a summer trip abroad. If that feels off, swap posting dates with a winter topic; the script doesn't change.
+**Checked:** NHS "Black eye" (reviewed 27 Jul 2023, ⚠️ review was due 27 Jul 2026): ice pack or frozen peas wrapped in a cloth, 10-20 min at a time for the first 1-2 days; paracetamol or ibuprofen; no aspirin unless prescribed; don't press or rub; no ice directly on skin; urgent GP / 111 for a headache that won't go or blurry vision; A&E / 999 for blood in the eye, irregular pupil, bruising round both eyes after a head blow, loss of consciousness or vomiting, vision problems, can't move the eye; don't drive. The steak myth is title-only; the page doesn't mention it, so the voice doesn't either.
+**Affiliate:** Reusable cold pack (affiliate link).
 
 ---
 
@@ -408,7 +408,7 @@ WI = "What if…" · W = "Would you know…" · Y = "You have…" · M = "Most p
 ---
 
 ## Source links (checked 16 Dec 2026)
-- NHS: [Carbon monoxide poisoning](https://www.nhs.uk/conditions/carbon-monoxide-poisoning/) · [Knocked-out tooth](https://www.nhs.uk/conditions/knocked-out-tooth/) · [Panic disorder](https://www.nhs.uk/mental-health/conditions/panic-disorder/) · [Heat exhaustion and heatstroke](https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/) · [Animal and human bites](https://www.nhs.uk/conditions/animal-and-human-bites/) · [Dislocated shoulder](https://www.nhs.uk/conditions/dislocated-shoulder/) · [Dehydration](https://www.nhs.uk/conditions/dehydration/) · [Lyme disease](https://www.nhs.uk/conditions/lyme-disease/) · [Frostbite](https://www.nhs.uk/conditions/frostbite/) · [Snake bites](https://www.nhs.uk/conditions/snake-bites/) · [Jellyfish and other sea creature stings](https://www.nhs.uk/conditions/jellyfish-and-other-sea-creature-stings/) · [Hypothermia](https://www.nhs.uk/conditions/hypothermia/)
+- NHS: [Carbon monoxide poisoning](https://www.nhs.uk/conditions/carbon-monoxide-poisoning/) · [Knocked-out tooth](https://www.nhs.uk/conditions/knocked-out-tooth/) · [Panic disorder](https://www.nhs.uk/mental-health/conditions/panic-disorder/) · [Black eye](https://www.nhs.uk/conditions/black-eye/) · [Animal and human bites](https://www.nhs.uk/conditions/animal-and-human-bites/) · [Dislocated shoulder](https://www.nhs.uk/conditions/dislocated-shoulder/) · [Dehydration](https://www.nhs.uk/conditions/dehydration/) · [Lyme disease](https://www.nhs.uk/conditions/lyme-disease/) · [Frostbite](https://www.nhs.uk/conditions/frostbite/) · [Snake bites](https://www.nhs.uk/conditions/snake-bites/) · [Jellyfish and other sea creature stings](https://www.nhs.uk/conditions/jellyfish-and-other-sea-creature-stings/) · [Hypothermia](https://www.nhs.uk/conditions/hypothermia/)
 - NHS 111 Wales: [First aid](https://111.wales.nhs.uk/encyclopaedia/f/article/firstaid/) (electric shock, after an accident)
 - NHS trust: [Great Ormond Street Hospital: Button batteries](https://www.gosh.nhs.uk/conditions-and-treatments/conditions-we-treat/button-batteries-using-them-safely/) · [NHS England: swallowed objects safety plea](https://www.england.nhs.uk/2022/12/nhs-surgeons-safety-plea-after-surge-in-kids-swallowing-dangerous-objects/)
 - British Red Cross: [Broken bones and fractures](https://www.redcross.org.uk/first-aid/learn-first-aid/broken-bone) · [Don't stop at 999](https://www.redcross.org.uk/first-aid/dont-stop-at-999)

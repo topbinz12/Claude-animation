@@ -26,7 +26,7 @@ Replaces the v1 `SCRIPTS.md` and `TITLES-AND-PACKAGING.md` (git history keeps th
 | S3E3 | 31 Dec | Car crash, first on scene | What if your mom's car gets hit at the junction? | Mom | CRASH! | Car first-aid kit + warning triangle (affiliate link) |
 | S3E4 | 1 Jan | Panic attack | What if your big sister can't breathe, but nothing's wrong? | Big sister | PANIC! | None; cheat sheet link only |
 | S3E5 | 2 Jan | Ice fall, bent wrist | What if your grandma slips on the ice and her wrist bends? | Grandma | WRIST BENT! | Cold pack (affiliate link) |
-| S3E6 | 3 Jan | Heatstroke at a match | What if your grandpa collapses at the match in the heat? | Grandpa | TOO HOT! | Cooling towel (affiliate link) |
+| S3E6 | 3 Jan | Snowball in the eye (black eye) | What if a snowball hits your grandpa right in the eye? | Grandpa | RIGHT IN THE EYE! | Reusable cold pack (affiliate link) |
 | S3E7 | 4 Jan | Electric shock | What if your dad gets a shock from a wet cable? | Dad | DON'T TOUCH! | Plug-in RCD / circuit tester (affiliate, only if the product fits) |
 | S3E8 | 5 Jan | Dog bite on a walk | What if a dog bites your big sister on her walk? | Big sister | DOG BITE! | Pet first-aid kit (affiliate link) |
 | S3E9 | 6 Jan | Dislocated shoulder | Would you pop your mom's shoulder back in? Most people do. | Mom | POP IT?! | Elastic bandage / sling (affiliate link) |
@@ -93,7 +93,7 @@ Each quiz: question on screen in frame 1, a 3-second countdown, the answer, one 
 - Car crash: Red Cross "Road traffic accident" / NHS first aid
 - Panic attack: NHS "Panic disorder" (breathing advice) and Mind
 - Ice fall, wrist: NHS "Broken bones / fractures"
-- Heatstroke: NHS "Heatstroke"
+- Black eye: NHS "Black eye" (heatstroke dropped 16 Dec: already done)
 - Electric shock: Red Cross "Electric shock"
 - Dog bite: NHS "Dog bites"
 - Dislocated shoulder: NHS "Dislocated shoulder"

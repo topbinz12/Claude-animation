@@ -144,7 +144,7 @@ Notion: [Stick Saves — 30-Day Money Plan](https://app.notion.com/p/Stick-Saves
 | Fri 1 Jan | Short | 17:00 ET (22:00 UK) | Post S3E4 panic attack | Day 18. Title, description and pinned comment from the episode's PACKAGING.md. Cross-post to TikTok, IG Reels, FB Reels. Reply to every comment in the first hour. + Studio screenshot to Claude. |
 | Sat 2 Jan | Short | 17:00 ET (22:00 UK) | Post S3E5 ice fall, bent wrist | Day 19. Title, description and pinned comment from the episode's PACKAGING.md. Cross-post to TikTok, IG Reels, FB Reels. Reply to every comment in the first hour. |
 | Sun 3 Jan | Setup |  | Schedule S3E8-S3E16 + Q4-Q7 in Studio | Same times as before. |
-| Sun 3 Jan | Short | 17:00 ET (22:00 UK) | Post S3E6 heatstroke at the match | Day 20. Title, description and pinned comment from the episode's PACKAGING.md. Cross-post to TikTok, IG Reels, FB Reels. Reply to every comment in the first hour. |
+| Sun 3 Jan | Short | 17:00 ET (22:00 UK) | Post S3E6 snowball in the eye | Day 20. Title, description and pinned comment from the episode's PACKAGING.md. Cross-post to TikTok, IG Reels, FB Reels. Reply to every comment in the first hour. |
 | Sun 3 Jan | Review |  | Weekly review with Claude | Prompt 4 + screenshot. |
 | Mon 4 Jan | Quiz | 12:00 ET (17:00 UK) | Post quiz Short Q3 (A or B?) | Add to the 'A or B?' playlist. Pinned comment: the question + cheat-sheet line. Cross-post to TikTok, Instagram and Facebook. |
 | Mon 4 Jan | Short | 17:00 ET (22:00 UK) | Post S3E7 electric shock, wet cable | Day 21. Title, description and pinned comment from the episode's PACKAGING.md. Cross-post to TikTok, IG Reels, FB Reels. Reply to every comment in the first hour. + Studio screenshot to Claude. |
