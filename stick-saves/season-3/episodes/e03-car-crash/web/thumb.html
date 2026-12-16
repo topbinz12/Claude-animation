@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../../engine/web/lib.js"></script><script src="../../../engine/web/chars.js"></script><script src="../../../engine/web/env.js"></script><script src="../../../engine/web/env2.js"></script><script src="../../../engine/web/common.js"></script><script src="../../../engine/web/sets.js"></script><script src="../../../engine/web/s3.js"></script><script src="../../../engine/web/sets3.js"></script><script src="../../../engine/web/cover3.js"></script>
+<script src="words.js"></script><script src="shots.js"></script>
+<script>
+// S3E3 cover: Mom dazed at the wheel, dented front, amber hazards in the rain; inset = a hand on the door handle, crossed out
+window.COVER = { words: 'CRASH!', emoji: '🚗', burst: '#e8352e', ty: 330, side: 'left', ix: 880, iy: 1540, ir: 150,
+  scene(ctx) { junction(ctx, { x: 700, y: 1010, z: 2.4, r: 0 }, .35); momCar(ctx, .35); scr(ctx); rain3(ctx, .35, .7); },
+  wideScene(ctx) { junction(ctx, { x: 470, y: 950, z: 1.45, r: 0 }, .35); momCar(ctx, .35); scr(ctx); rain3(ctx, .35, .7); },
+  inset(ctx, x, y, r) { insetCircle(ctx, x, y, r, (c, R) => { c.scale(R / 200, R / 200); c.fillStyle = '#e8352e'; c.fillRect(-220, -220, 440, 440); line(c, -220, -40, 220, -60, 8, 'rgba(0,0,0,.35)'); rrect(c, -70, 10, 140, 34, 14); fillStroke(c, '#ffffff', 7);
+    povArm(c, 260, 260, 10, 30, 40, '#2fb3a1', 0, .6); badge(c, 90, -110, 70, 'x', 1); }, '#2a2f6a'); } };
+makeCovers();
+</script></body></html>

@@ -215,3 +215,57 @@ function drawDentist(ctx, cam, t, o = {}) {
   ctx.fillStyle = '#7b8194'; ctx.fillRect(-1600, fy, 4300, 1600); ctx.fillStyle = '#9aa0b3'; ctx.fillRect(-1600, fy, 4300, 60); line(ctx, -1600, fy, 2700, fy, 6);
   for (let i = 0; i < 20; i++) { const R = rng(i + 600); sparkle(ctx, -300 + R() * 1700, fy + 120 + R() * 600, 5 + R() * 7, .3 + .3 * Math.sin(t * 2 + i)); }
 }
+
+// ===== E3: rainy junction on New Year's Eve =====
+// small hatchback, side view facing right. gy = ground, s = length. o: { col, dent, haz (0..1 glow), driver(ctx) drawn inside the driver window, lights, flip }
+function car3(ctx, x, gy, s, t, o = {}) {
+  ctx.save(); ctx.translate(x, gy); ctx.scale((o.flip || 1) * s / 600, s / 600);
+  const col = o.col || '#e8352e', haz = o.haz || 0;
+  ellipse(ctx, 0, -6, 330, 26); ctx.fillStyle = 'rgba(0,0,0,.28)'; ctx.fill();
+  if (o.lights) { const g = ctx.createLinearGradient(300, 0, 760, 0); g.addColorStop(0, 'rgba(255,240,190,.55)'); g.addColorStop(1, 'rgba(255,240,190,0)'); ctx.fillStyle = g; path(ctx, [[290, -170], [760, -260], [760, 10], [290, -120]]); ctx.fill(); }
+  const cab = () => path(ctx, [[-215, -205], [-160, -335], [120, -335], [215, -205]]);
+  cab(); fillStroke(ctx, col, 8);
+  path(ctx, [[-180, -215], [-140, -315], [-20, -315], [-20, -215]]); fillStroke(ctx, '#9fd3ff', 6);   // rear window
+  const win = () => path(ctx, [[0, -215], [0, -315], [108, -315], [188, -215]]);
+  win(); ctx.fillStyle = '#9fd3ff'; ctx.fill();
+  if (o.driver) { ctx.save(); win(); ctx.clip(); ctx.fillStyle = '#2a3550'; ctx.fillRect(-10, -330, 220, 130); o.driver(ctx); ctx.restore(); }
+  win(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-300, -70); ctx.lineTo(-300, -190); ctx.quadraticCurveTo(-300, -215, -270, -215); ctx.lineTo(260, -215); ctx.quadraticCurveTo(300, -210, 305, -160); ctx.lineTo(305, -70); ctx.closePath(); fillStroke(ctx, col, 8);
+  line(ctx, -10, -210, -10, -80, 5, 'rgba(0,0,0,.35)'); rrect(ctx, 20, -175, 46, 12, 5); fillStroke(ctx, '#ffffff', 3);
+  rrect(ctx, 270, -185, 38, 40, 10); fillStroke(ctx, '#fff6c9', 5);   // headlight
+  rrect(ctx, -306, -190, 22, 46, 6); fillStroke(ctx, '#ff6b6b', 5);   // tail light
+  for (const [hx, hy] of [[296, -135], [-300, -132]]) { if (haz > 0) { const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 120); g.addColorStop(0, `rgba(255,170,40,${.75 * haz})`); g.addColorStop(1, 'rgba(255,170,40,0)'); ctx.fillStyle = g; ctx.fillRect(hx - 120, hy - 120, 240, 240); }
+    circle(ctx, hx, hy, 15); fillStroke(ctx, haz > .1 ? '#ffb02e' : '#c98a3a', 4); }
+  if (o.dent === 'front') { ctx.save(); ctx.scale(-1, 1); }
+  if (o.dent) { ctx.fillStyle = 'rgba(0,0,0,.22)'; path(ctx, [[-300, -200], [-262, -178], [-292, -150], [-252, -126], [-288, -98], [-300, -90]]); ctx.fill();
+    ctx.lineWidth = 6; ctx.strokeStyle = INK; path(ctx, [[-300, -200], [-262, -178], [-292, -150], [-252, -126], [-288, -98], [-300, -90]]); ctx.stroke(); line(ctx, -240, -170, -200, -150, 4, 'rgba(0,0,0,.4)'); line(ctx, -236, -118, -196, -128, 4, 'rgba(0,0,0,.4)'); }
+  if (o.dent === 'front') ctx.restore();
+  rrect(ctx, -310, -92, 70, 26, 8); fillStroke(ctx, '#5a5f70', 5); rrect(ctx, 250, -92, 66, 26, 8); fillStroke(ctx, '#5a5f70', 5);
+  for (const wx of [-185, 185]) { circle(ctx, wx, -58, 60); fillStroke(ctx, '#2b2730', 8); circle(ctx, wx, -58, 26); fillStroke(ctx, '#c9cfe0', 5); }
+  ctx.restore();
+}
+function fairyLights(ctx, x0, y0, x1, y1, sag, n, t, seed = 1) {
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + x1) / 2, (y0 + y1) / 2 + sag * 2, x1, y1); ctx.lineWidth = 4; ctx.strokeStyle = '#1b1d33'; ctx.stroke();
+  const cols = ['#ffd23a', '#ff5fa8', '#5fd3ff', '#7dffaa', '#ff8a3d'];
+  for (let i = 1; i < n; i++) { const k = i / n, x = (1 - k) * (1 - k) * x0 + 2 * (1 - k) * k * (x0 + x1) / 2 + k * k * x1, y = (1 - k) * (1 - k) * y0 + 2 * (1 - k) * k * ((y0 + y1) / 2 + sag * 2) + k * k * y1, c = cols[(i + seed) % 5];
+    const g = ctx.createRadialGradient(x, y + 8, 0, x, y + 8, 34); g.addColorStop(0, c + '99'); g.addColorStop(1, c + '00'); ctx.fillStyle = g; ctx.fillRect(x - 34, y - 26, 68, 68);
+    ellipse(ctx, x, y + 10, 8, 12); ctx.fillStyle = c; ctx.fill(); }
+}
+function drawJunction(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1000; applyCam(ctx, cam, .2);
+  const g = ctx.createLinearGradient(0, -900, 0, fy); g.addColorStop(0, '#0b1030'); g.addColorStop(1, '#2a2f6a'); ctx.fillStyle = g; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  applyCam(ctx, cam, .55);   // shops + houses with warm windows
+  const fronts = [['#5a4a7a', 0], ['#3f5a7a', 1], ['#6a4a5a', 0], ['#4a6a6a', 1], ['#5a4a7a', 0], ['#3f5a7a', 1]];
+  fronts.forEach(([c, shop], i) => { const x = -900 + i * 480; rrect(ctx, x, fy - 1000, 470, 960, 4); ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.stroke();
+    for (let w = 0; w < 2; w++) { rrect(ctx, x + 60 + w * 200, fy - 880, 140, 170, 6); ctx.fillStyle = rng(i * 3 + w)() > .3 ? '#ffd98a' : '#2a2f55'; ctx.fill(); }
+    if (shop) { rrect(ctx, x + 30, fy - 560, 410, 380, 6); ctx.fillStyle = '#ffe7a8'; ctx.fill(); rrect(ctx, x + 20, fy - 650, 430, 80, 8); fillStroke(ctx, i === 3 ? '#e8352e' : '#2f7fe0', 5); text(ctx, i === 3 ? 'HAPPY NEW YEAR' : 'OPEN LATE', x + 235, fy - 608, 44, '#ffffff'); } });
+  applyCam(ctx, cam, .75);
+  for (let i = 0; i < 4; i++) fairyLights(ctx, -700 + i * 700, fy - 1080 + (i % 2) * 40, 0 + i * 700, fy - 1060 - (i % 2) * 30, 90, 11, t, i);
+  applyCam(ctx, cam, 1);
+  ctx.fillStyle = '#7d8294'; ctx.fillRect(-1600, fy - 40, 4300, 140); ctx.fillStyle = '#9aa0b3'; ctx.fillRect(-1600, fy - 40, 4300, 20);   // pavement
+  rrect(ctx, -1600, fy + 92, 4300, 22, 4); fillStroke(ctx, '#c9cfe0', 4);   // kerb
+  const rg = ctx.createLinearGradient(0, fy + 110, 0, fy + 1600); rg.addColorStop(0, '#2a2d40'); rg.addColorStop(1, '#3b3f58'); ctx.fillStyle = rg; ctx.fillRect(-1600, fy + 110, 4300, 2200);   // wet road
+  ctx.save(); ctx.globalCompositeOperation = 'screen'; for (const [rx, c] of [[-300, '255,220,150'], [260, '255,210,120'], [900, '255,95,168'], [1400, '95,211,255']]) { const lg = ctx.createLinearGradient(0, fy + 120, 0, fy + 900); lg.addColorStop(0, `rgba(${c},.35)`); lg.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = lg; ctx.fillRect(rx - 40 + Math.sin(t * 1.3 + rx) * 6, fy + 120, 80, 780); } ctx.restore();
+  for (let i = 0; i < 9; i++) rrect(ctx, -1500 + i * 480, fy + 600, 240, 22, 8), ctx.fillStyle = 'rgba(255,255,255,.75)', ctx.fill();
+  if (o.lamp !== false) streetLamp(ctx, o.lampX || 980, fy + 20, 1150, 1);
+}

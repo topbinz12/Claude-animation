@@ -1,0 +1,26 @@
+{
+  "title": "S3E3 car crash, first on scene",
+  "vo_at": 1.05,
+  "gap": 0.4,
+  "tail": 0.15,
+  "lines": [
+    "Mom's car just got hit, / and you're the first one there. / First: / is it safe for you?",
+    "Check for traffic before you go near.",
+    "Then talk to her. / Is she awake? / Is she breathing?",
+    "Call 999.",
+    {
+      "text": "Neck or back might be hurt? / Most people try to pull them out of the car. / Don't.",
+      "pre": 0.1
+    },
+    "Don't move her / until the ambulance gets there.",
+    "Bleeding? / Press on it hard, / and keep pressing.",
+    {
+      "text": "Remember this, / because one wet night…",
+      "pre": 0.15
+    }
+  ],
+  "sound": {
+    "key": 9,
+    "bpm": 88
+  }
+}
