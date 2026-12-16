@@ -414,3 +414,27 @@ WI = "What if…" · W = "Would you know…" · Y = "You have…" · M = "Most p
 - British Red Cross: [Broken bones and fractures](https://www.redcross.org.uk/first-aid/learn-first-aid/broken-bone) · [Don't stop at 999](https://www.redcross.org.uk/first-aid/dont-stop-at-999)
 - American Red Cross: [Would You Know What to Do? (water safety)](https://www.redcross.org/content/dam/redcross/atg/PDF_s/Preparedness___Disaster_Recovery/Disaster_Preparedness/Water_Safety/WouldYouKnowWhattodo.pdf)
 - AHA / Red Cross: [2020 First Aid Guidelines](https://cpr.heart.org/en/resuscitation-science/first-aid-guidelines/first-aid)
+
+---
+
+## Pinned comments (all 16, added 16 Dec 2026)
+Links in Shorts comments aren't clickable, so every comment sends people to the channel links (free sheet + the store at sticksaves.gumroad.com). One question each, then the matching sheet.
+
+| Ep | Pinned comment |
+|---|---|
+| S3E1 | Do you have a CO alarm at home? Yes or no 👇 The Home Hazards Cheat Sheet has CO, electric shock and more for your fridge: tap my name → link at the top 🖨 |
+| S3E2 | Milk or spit: which would you have grabbed? 🦷 The Outdoor & Travel sheet has knocked-out teeth and 15 more for your sports bag: tap my name → link at the top 🖨 |
+| S3E3 | Would you have tried to pull her out? Be honest 👇 Car crash is on the Outdoor & Travel sheet. Keep it in the glovebox: tap my name → link at the top 🖨 |
+| S3E4 | What helps you most in a panic attack? 👇 Panic attacks are on the Home Hazards Cheat Sheet, with the warning signs that mean 999: tap my name → link at the top 🖨 |
+| S3E5 | Who in your family is most likely to slip on ice? 🧊 Broken bones are on the Outdoor & Travel sheet: tap my name → link at the top 🖨 |
+| S3E6 | Have you ever been hit in the face by a snowball? ❄️ The black-eye signs that mean A&E are on the Outdoor & Travel sheet: tap my name → link at the top 🖨 |
+| S3E7 | Do you know where your mains switch is? Yes or no 👇 The Home Hazards sheet has a box to write it down: tap my name → link at the top 🖨 |
+| S3E8 | Soap and water: did you know about the squeeze? 🐕 Dog bites are on the Outdoor & Travel sheet: tap my name → link at the top 🖨 |
+| S3E9 | Be honest: would you have tried to pop it back? 👇 Dislocated shoulder is on the Outdoor & Travel sheet: tap my name → link at the top 🖨 |
+| S3E10 | Big glass or small sips: what do you usually do? 💧 Dehydration is on the Outdoor & Travel sheet: tap my name → link at the top 🖨 |
+| S3E11 | Have you ever found a tick on you? 🕷 Tick bites, and when to see a GP, are on the Outdoor & Travel sheet: tap my name → link at the top 🖨 |
+| S3E12 | Reach, throw, don't go. Would you have remembered? 👇 Falling through ice is on the Outdoor & Travel sheet: tap my name → link at the top 🖨 |
+| S3E13 | Who in your house uses button batteries? 🔋 The Home Hazards sheet has this card for your fridge: tap my name → link at the top 🖨 (Babysitter sheet too, if you've got little ones.) |
+| S3E14 | Did you know you shouldn't rub frostbite? 🧤 Frostbite and hypothermia are on the Outdoor & Travel sheet: tap my name → link at the top 🖨 |
+| S3E15 | Would you have tried to suck it out? Be honest 🐍 Snake bites are on the Outdoor & Travel sheet: tap my name → link at the top 🖨 |
+| S3E16 | Who still thinks you should pee on it? 👇 Get all 4 sheets in one $12 bundle (Family, Outdoor & Travel, Home Hazards, Babysitter): tap my name → link at the top 🖨 |
