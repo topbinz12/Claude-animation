@@ -439,3 +439,100 @@ function pillBox(ctx, x, y, s, lab, col = '#2f7fe0', rot = 0) {
   for (let i = 0; i < 3; i++) { ellipse(ctx, -s * .22 + i * s * .22, s * .2, s * .07, s * .035); fillStroke(ctx, i % 2 ? col : '#ffffff', s * .015); }
   ctx.restore();
 }
+
+// ===== E7: garage, wet floor, extension lead =====
+// fuse box on the wall. x,y = centre, s = width. o.off: 0 main switch up (ON) .. 1 down (OFF)
+function consumerUnit(ctx, x, y, s, o = {}) {
+  ctx.save(); ctx.translate(x, y); const u = s / 400; ctx.scale(u, u);
+  rrect(ctx, -200, -150, 400, 300, 24); fillStroke(ctx, '#f4f4ef', 9);
+  text(ctx, 'MAIN SWITCH', -112, -108, 26, INK);
+  rrect(ctx, -180, -78, 360, 156, 14); fillStroke(ctx, '#d9dce3', 6);
+  rrect(ctx, -168, -66, 112, 132, 12); fillStroke(ctx, '#e8352e', 6);   // big red main switch
+  const k = clamp(o.off || 0), ly = lerp(-26, 26, k);
+  rrect(ctx, -150, ly - 22, 76, 44, 10); fillStroke(ctx, '#ffffff', 5); text(ctx, k < .5 ? 'ON' : 'OFF', -112, ly + 2, 24, k < .5 ? '#2a8a3e' : '#e8352e');
+  for (let i = 0; i < 6; i++) { const bx = -40 + i * 36; rrect(ctx, bx, -60, 28, 120, 6); fillStroke(ctx, '#ffffff', 4); rrect(ctx, bx + 7, -38, 14, 26, 4); ctx.fillStyle = INK; ctx.fill(); }
+  path(ctx, [[150, 95], [182, 140], [118, 140]]); fillStroke(ctx, '#ffd23a', 5);   // warning sticker
+  path(ctx, [[154, 105], [142, 122], [152, 122], [146, 136], [162, 116], [152, 116]]); ctx.fillStyle = INK; ctx.fill();
+  ctx.restore();
+}
+// 4-way extension socket block. x,y = centre, s = length
+function socketBlock(ctx, x, y, s, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const u = s / 300; ctx.scale(u, u);
+  rrect(ctx, -150, -42, 300, 84, 22); fillStroke(ctx, '#ffffff', 8);
+  for (let i = 0; i < 3; i++) { const sx = -95 + i * 80; rrect(ctx, sx - 28, -26, 56, 52, 10); fillStroke(ctx, '#eef0f5', 4); line(ctx, sx - 10, -8, sx - 10, 8, 6); line(ctx, sx + 10, -8, sx + 10, 8, 6); }
+  ctx.restore();
+}
+// orange cable reel on the floor. x = centre, gy = floor, s = diameter
+function cableReel(ctx, x, gy, s) {
+  ctx.save(); ctx.translate(x, gy - s * .5);
+  line(ctx, -s * .42, s * .5, -s * .3, 0, s * .06); line(ctx, s * .42, s * .5, s * .3, 0, s * .06);
+  circle(ctx, 0, 0, s * .5); fillStroke(ctx, '#ff8a3d', s * .04);
+  circle(ctx, 0, 0, s * .38); fillStroke(ctx, '#ffb070', s * .03);
+  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.arc(0, 0, s * (.2 + i * .045), 0, TAU); ctx.lineWidth = s * .025; ctx.strokeStyle = '#ff8a3d'; ctx.stroke(); }
+  circle(ctx, 0, 0, s * .12); fillStroke(ctx, '#ffffff', s * .03);
+  rrect(ctx, -s * .18, -s * .62, s * .36, s * .14, s * .05); fillStroke(ctx, INK, s * .02);
+  ctx.restore();
+}
+// electric-shock zigzags around a body: steady yellow (no flashing), they only wiggle. x,y = chest centre, r = radius
+function zapLines(ctx, x, y, r, t, a = 1, n = 8, seed = 3) {
+  if (a <= 0) return; ctx.save(); ctx.globalAlpha = clamp(a); ctx.lineJoin = 'miter'; ctx.lineCap = 'round';
+  for (let i = 0; i < n; i++) {
+    const R = rng(seed + i * 7), an = i / n * TAU + R() * .4, r0 = r * (.78 + R() * .12), r1 = r * (1.12 + R() * .18), w = r * .09;
+    const pts = []; for (let j = 0; j <= 3; j++) { const k = j / 3, rr = lerp(r0, r1, k), off = (j % 2 ? 1 : -1) * w * (1 + .3 * Math.sin(t * 7 + i * 2.1 + j)); pts.push([x + Math.cos(an) * rr - Math.sin(an) * off, y + Math.sin(an) * rr + Math.cos(an) * off]); }
+    for (const [lw, col] of [[r * .07, INK], [r * .036, '#ffd23a']]) { ctx.beginPath(); pts.forEach((p, j) => j ? ctx.lineTo(...p) : ctx.moveTo(...p)); ctx.lineWidth = lw; ctx.strokeStyle = col; ctx.stroke(); }
+  }
+  ctx.restore();
+}
+// steady yellow glow (no flashing)
+function glowAt(ctx, x, y, r, a = 1) {
+  if (a <= 0) return; const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,226,80,${.85 * a})`); g.addColorStop(.35, `rgba(255,210,60,${.45 * a})`); g.addColorStop(1, 'rgba(255,210,60,0)');
+  ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r);
+}
+// cable: a sagging curve between two points
+function cable(ctx, x0, y0, x1, y1, sag = 60, w = 14, col = '#ff8a3d') {
+  ctx.save(); ctx.lineCap = 'round'; for (const [lw, c] of [[w + 9, INK], [w, col]]) { ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo((x0 + x1) / 2, Math.max(y0, y1) + sag, x1, y1); ctx.lineWidth = lw; ctx.strokeStyle = c; ctx.stroke(); } ctx.restore();
+}
+// garage, one depth (shallow room). o: { floor, lit 0..1 strip light, off 0..1 main switch, cuX, puddleX, reelX }
+function drawGarage(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1150, lit = o.lit == null ? 1 : o.lit; applyCam(ctx, cam, 1);
+  ctx.fillStyle = '#cdd2dc'; ctx.fillRect(-2000, -2600, 5000, fy + 2600);
+  for (let r = 1; r < 22; r++) { const y = fy - 70 - r * 105; line(ctx, -2000, y, 3200, y, 4, 'rgba(90,96,115,.28)'); for (let x = -2000 + (r % 2) * 125; x < 3200; x += 250) line(ctx, x, y, x, y + 105, 4, 'rgba(90,96,115,.28)'); }
+  ctx.fillStyle = '#8f96a6'; ctx.fillRect(-2000, fy - 70, 5000, 70); line(ctx, -2000, fy - 70, 3200, fy - 70, 5, 'rgba(0,0,0,.25)');
+  // high window, snowy evening outside
+  const wx = 700; rrect(ctx, wx - 210, fy - 1130, 420, 330, 12); fillStroke(ctx, '#ffffff', 9);
+  ctx.save(); rrect(ctx, wx - 190, fy - 1110, 380, 290, 6); ctx.clip();
+  const g = ctx.createLinearGradient(0, fy - 1110, 0, fy - 820); g.addColorStop(0, '#5b7fd6'); g.addColorStop(1, '#c9dcff'); ctx.fillStyle = g; ctx.fillRect(wx - 200, fy - 1120, 400, 310);
+  for (let i = 0; i < 4; i++) { const hx = wx - 220 + i * 130; rrect(ctx, hx, fy - 930, 110, 140, 4); ctx.fillStyle = '#8a8fb5'; ctx.fill(); snowCap(ctx, hx - 6, fy - 934, 122, 20); }
+  for (let i = 0; i < 14; i++) { const R = rng(i + 70); circle(ctx, wx - 190 + R() * 380, fy - 1110 + ((R() * 290 + t * 40) % 290), 5); ctx.fillStyle = '#ffffff'; ctx.fill(); }
+  ctx.restore(); line(ctx, wx, fy - 1110, wx, fy - 820, 8, '#ffffff'); rrect(ctx, wx - 230, fy - 810, 460, 26, 8); fillStroke(ctx, '#ffffff', 6); snowCap(ctx, wx - 186, fy - 826, 372, 14);
+  // pegboard + tools, workbench (left)
+  rrect(ctx, -470, fy - 1060, 520, 380, 10); fillStroke(ctx, '#c99a62', 7);
+  for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) { circle(ctx, -440 + i * 58, fy - 1030 + j * 62, 5); ctx.fillStyle = 'rgba(70,40,20,.4)'; ctx.fill(); }
+  ctx.save(); ctx.fillStyle = '#3a3f4a';
+  rrect(ctx, -410, fy - 1000, 22, 200, 8); ctx.fill(); rrect(ctx, -440, fy - 1010, 82, 50, 10); ctx.fill();   // hammer
+  ctx.translate(-270, fy - 880); ctx.rotate(.15); rrect(ctx, -14, -110, 28, 200, 10); ctx.fill(); circle(ctx, 0, -120, 34); ctx.fill(); ctx.restore();   // spanner
+  ctx.save(); ctx.fillStyle = '#3a3f4a'; path(ctx, [[-170, fy - 1010], [-20, fy - 960], [-20, fy - 880], [-170, fy - 940]]); ctx.fill(); rrect(ctx, -210, fy - 1020, 60, 90, 16); ctx.fill(); ctx.restore();   // saw
+  rrect(ctx, -500, fy - 440, 600, 50, 8); fillStroke(ctx, '#b07a45', 7);
+  for (const lx of [-470, 60]) { rrect(ctx, lx, fy - 395, 30, 325, 4); fillStroke(ctx, '#8a5a32', 6); }
+  rrect(ctx, -460, fy - 250, 560, 26, 4); fillStroke(ctx, '#8a5a32', 5);
+  rrect(ctx, -400, fy - 540, 220, 100, 12); fillStroke(ctx, '#e8352e', 7); rrect(ctx, -330, fy - 572, 80, 36, 10); fillStroke(ctx, '#3a3f4a', 6);   // toolbox
+  sCan(ctx, -60, fy - 440, 110, '#2f7fe0'); sCan(ctx, 30, fy - 440, 80, '#ffd23a');
+  // consumer unit + conduit, broom, shelves (right)
+  const cx = o.cuX || 1150; line(ctx, cx, fy - 1500, cx, fy - 900, 16, '#e9ebf0'); line(ctx, cx - 9, fy - 1500, cx - 9, fy - 900, 3, 'rgba(0,0,0,.25)');
+  consumerUnit(ctx, cx, fy - 780, 230, { off: o.off || 0 });
+  ctx.save(); ctx.translate(1390, fy - 70); ctx.rotate(.12); rrect(ctx, -8, -720, 16, 720, 6); fillStroke(ctx, '#c98a52', 4); rrect(ctx, -70, -40, 140, 50, 12); fillStroke(ctx, '#2fb3a1', 6); ctx.restore();
+  for (const sy of [fy - 900, fy - 560]) { rrect(ctx, 1450, sy, 560, 24, 4); fillStroke(ctx, '#b07a45', 6); }
+  sCan(ctx, 1520, fy - 900, 120, '#e8352e', 'PAINT'); sCan(ctx, 1640, fy - 900, 100, '#3fa35b'); sBox(ctx, 1820, fy - 900, 200, 150, '#d9b382');
+  sBox(ctx, 1560, fy - 560, 200, 190, '#d9b382'); sBottle(ctx, 1730, fy - 560, 150, '#2f7fe0'); sCan(ctx, 1850, fy - 560, 110, '#ffd23a');
+  // strip light
+  rrect(ctx, 300, fy - 1330, 600, 44, 20); fillStroke(ctx, lit > .5 ? '#fffbe0' : '#c9ccd4', 7);
+  if (lit > 0) { ctx.save(); ctx.globalAlpha = .35 * lit; const gl = ctx.createRadialGradient(600, fy - 1300, 0, 600, fy - 1300, 900); gl.addColorStop(0, '#fff6c9'); gl.addColorStop(1, 'rgba(255,246,201,0)'); ctx.fillStyle = gl; ctx.fillRect(-300, fy - 2200, 1800, 1800); ctx.restore(); }
+  // concrete floor, stains, joints
+  ctx.fillStyle = '#a9aeb8'; ctx.fillRect(-2000, fy, 5200, 2600); ctx.fillStyle = 'rgba(0,0,0,.1)'; ctx.fillRect(-2000, fy, 5200, 16);
+  for (let i = -6; i < 12; i++) line(ctx, 540 + (i * 420 - 540) * .5, fy, 540 + (i * 420 - 540) * 2.2, fy + 1600, 4, 'rgba(70,75,90,.18)');
+  for (const yy of [fy + 230, fy + 620]) line(ctx, -2000, yy, 3200, yy, 4, 'rgba(70,75,90,.18)');
+  ellipse(ctx, 1250, fy + 330, 190, 40); ctx.fillStyle = 'rgba(60,60,70,.18)'; ctx.fill();
+  if (o.puddle !== false) drawPuddle(ctx, o.puddleX || 640, fy + 175, 330, 70);
+  cableReel(ctx, o.reelX || -120, fy + 120, 190);
+  line(ctx, -2000, fy, 3200, fy, 6);
+}

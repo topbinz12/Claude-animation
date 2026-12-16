@@ -1,0 +1,27 @@
+{
+  "title": "S3E7 electric shock",
+  "vo_at": 1.0,
+  "gap": 0.45,
+  "tail": 0.15,
+  "lines": [
+    "Dad's getting a shock. / Most people grab him.",
+    "Don't touch him. / You'll get it too.",
+    "So what do you do? / Pull him off, / or power off?",
+    "Switch off the power at the mains first.",
+    "Can't reach the switch? / Stay away from him / until you're sure it's off.",
+    {
+      "text": "Power off? / Now check on him.",
+      "pre": 0.3
+    },
+    "Not breathing? / Call 999.",
+    "Even if he seems fine, / he still needs to see a doctor.",
+    {
+      "text": "Because when Dad's getting a shock…",
+      "pre": 0.15
+    }
+  ],
+  "sound": {
+    "key": 2,
+    "bpm": 84
+  }
+}

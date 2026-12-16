@@ -198,7 +198,12 @@ music, ambb, fx = np.zeros(N), np.zeros(N), np.zeros(N)
 k, bpm = S.get('key', 0), S.get('bpm', 92)
 b0 = 60 / bpm; beat = TOTAL / (4 * max(1, round(TOTAL / (4 * b0))))   # whole bars in the loop
 parts = [[when(a), s] for a, s in (SH.get('music') or S.get('parts', [[0, 'drone']]))] + [[TOTAL, None]]
-for (a, s), (b, _) in zip(parts, parts[1:]): bed(s, a, b, beat, k, music)
+cuts = [a for a, s in parts if s == 'none']   # 'none' = hard cut to silence: earlier pads stop dead there (30 ms fade)
+for (a, s), (b, _) in zip(parts, parts[1:]):
+    tmp = np.zeros(N); bed(s, a, b, beat, k, tmp)
+    c = next((x for x in cuts if x >= b - 1e-6), None)
+    if c is not None: i0 = int(c * SR); f0 = max(0, i0 - int(.03 * SR)); tmp[i0:] = 0; tmp[f0:i0] *= np.linspace(1, 0, i0 - f0)
+    music += tmp
 for kind, a, b, g in S.get('amb', []) + SH.get('amb', []):
     a, b = when(a), min(when(b), TOTAL); x = amb(kind, b - a + .01, seed=int(a * 10) + 3)[:int((b - a) * SR)]
     e = np.ones(len(x)); f = int(.35 * SR)
