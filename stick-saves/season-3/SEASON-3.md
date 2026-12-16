@@ -58,10 +58,10 @@ Check each affiliate fit before you publish. If a product category doesn't fit, 
 
 Each quiz: question on screen in frame 1, a 3-second countdown, the answer, one line why, loop to the question. Pinned: "Free cheat sheet: link in my channel links. Full version: $5 for all 17 emergencies." (The cheat sheet covers topics this channel doesn't cover, so it's a reason to buy.)
 
-**Interactive "You Decide" episodes (2 in this season, Wed 7 Jan and Sun 11 Jan; 30-40 s, Part 1 + Part 2):**
+**Interactive "You Decide" episodes (2 in this season: Part 1 Thu 7 Jan + Part 2 Fri 8 Jan; Part 1 Mon 11 Jan + Part 2 Tue 12 Jan; all 14:00 ET; 30-40 s, Part 1 + Part 2):**
 - Part 1: two choices on screen (A or B). "Comment A or B. Part 2 next."
 - Part 2 is posted with the answer and the vote count on screen.
-- Example (Wed 7 Jan): "Your grandma's dog eats a chocolate bar. Do you (A) make it sick at home or (B) call a vet/poison line?" Verify the answer (B) on the day with the vet/poison-line source before posting.
+- Example (Thu 7 Jan): "Your grandma's dog eats a chocolate bar. Do you (A) make it sick at home or (B) call a vet/poison line?" Verify the answer (B) on the day with the vet/poison-line source before posting.
 - Pinned comment for each: "Your vote is in. Next Short is the answer." Link to the cheat sheet.
 - Reason: comments are the strongest signal on Shorts and "Part 2" brings people back.
 
