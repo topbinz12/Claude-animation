@@ -1,0 +1,96 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Stick Saves printables</title>
+<link rel="stylesheet" href="poster.css">
+<style>
+.hero.sm{padding:9px 14px}.hero.sm h1{font-size:25px}.hero.sm canvas{width:120px;height:90px}
+.small .card li{font-size:10.2px;margin-bottom:3.6px;line-height:1.33}.small .card canvas{width:108px;height:81px}.small .card .hd h2{font-size:13.5px}
+.check{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:8px 14px;box-shadow:3px 3px 0 var(--ink)}
+.check h3{font:700 15px Poppins;margin:0 0 4px}.check ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px}
+.check li{font:500 10.4px/1.35 Inter;padding-left:22px;position:relative;margin:0 0 4px;break-inside:avoid}.check li:before{content:'';position:absolute;left:0;top:0;width:13px;height:13px;border:2px solid var(--ink);border-radius:4px;background:#fff}
+.kid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.info .field{margin-top:11px}
+</style></head><body>
+<script src="../../season-2/engine/web/lib.js"></script><script src="../../season-2/engine/web/chars.js"></script><script src="../../season-2/engine/web/env.js"></script><script src="../../season-2/engine/web/env2.js"></script><script src="../../season-2/engine/web/common.js"></script><script src="../../season-2/engine/web/sets.js"></script>
+<script src="../cheat-sheet/icons.js"></script><script src="../cheat-sheet/content.js"></script><script src="cards2.js"></script><script src="icons2.js"></script>
+<script>
+const Q = new URLSearchParams(location.search), SIZE = Q.get('size') || 'letter', PROD = Q.get('product') || 'outdoor';
+if (SIZE === 'a4') document.documentElement.classList.add('a4');
+const tintOf = h => { const [r, g, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); return `rgba(${r},${g},${b},.14)`; };
+const ALL = Object.fromEntries(CARDS.map(c => [c.id, c]));
+let N0 = 0;
+function card(id) {
+  const c = ALL[id]; N0++;
+  const li = c.items.map(it => typeof it === 'string' ? `<li class="s">${it}</li>` : it.call ? `<li class="call">${it.call}</li>` : it.dont ? `<li class="dont">${it.dont}</li>` : `<li class="note">${it.note}</li>`).join('');
+  return `<div class="card" style="--c:${c.col};--t:${tintOf(c.col)}"><div class="hd"><div class="n">${N0}</div><h2>${c.title}</h2></div>
+    <div class="bd"><canvas data-icon="${id}" width="448" height="336"></canvas><ol>${li}</ol></div><div class="src">Source: ${c.src}</div></div>`;
+}
+const footBar = (p, n) => `<div class="foot"><span>⚠ Not medical training. Take a certified first-aid course. · Emergency: <b>911</b> US · <b>999</b> UK · <b>112</b> EU</span><span>Stick Saves · youtube.com/@StickSaves · ${p}/${n}</span></div>`;
+const topBar = sec => `<div class="top"><div class="logo"><div class="cross"></div>STICK SAVES</div><div class="sec">${sec}</div></div>`;
+const hero = (t, p, cls = '') => `<div class="hero ${cls}"><canvas class="mascot" width="600" height="448"></canvas><div><h1>${t}</h1><p>${p}</p></div></div>`;
+const callbar = `<div class="callbar"><div class="num"><b>911</b><span>US</span></div><div class="num"><b>999</b><span>UK</span></div><div class="num"><b>112</b><span>EU</span></div>
+  <div class="rules"><b>1. Stay safe. 2. Call. 3. Do the steps.</b>Put the phone on speaker and follow the call handler. They can talk you through it.</div></div>`;
+const F = (a, cls = '') => `<div class="field ${cls}"><span>${a}</span><i></i></div>`;
+const disc = `<div class="disc">This sheet is a reminder, not training or medical advice. In an emergency, call your local emergency number and follow the call handler. Take a certified first-aid course to learn it properly. Version 1, checked December 2026. Guidance can change, so check your local health service's website.</div>`;
+const srcbox = k => `<div class="srcbox"><p><b>Sources</b> (each card names its own):</p>${SOURCES2[k].map(s => `<p>${s}</p>`).join('')}</div>`;
+const grid = (ids, cls) => `<div class="grid ${cls}">${ids.map(card).join('')}</div>`;
+
+const PRODUCTS = {
+  outdoor() {
+    const N = 3;
+    return `<div class="page">${topBar('OUTDOORS · SNOW · WATER')}${hero('Outdoor &amp; Travel<br>First Aid Cheat Sheet', 'What to do in the first minutes of 16 emergencies on hikes, in the snow, at the beach and on the road. Print it, fold it, take it with you.')}${callbar}${grid(['ice', 'frost', 'cold', 'snake'], 'r2 big')}${footBar(1, N)}</div>`
+      + `<div class="page">${topBar('BITES · STINGS · BUMPS')}${grid(['tick', 'dog', 'jelly', 'crash', 'bone', 'shoulder'], 'r3 big')}${footBar(2, N)}</div>`
+      + `<div class="page">${topBar('ON THE WAY HOME')}${grid(['blackeye', 'tooth', 'dehyd', 'sprain', 'bleed', 'head'], 'r3 small')}${srcbox('outdoor')}${disc}${footBar(3, N)}</div>`;
+  },
+  home() {
+    const N = 2;
+    return `<div class="page">${topBar('HOME HAZARDS')}${hero('Home Hazards<br>Cheat Sheet', 'Gas, electricity, batteries, and the scares that happen at home. What to do in the first minutes, in plain words. Print it and stick it by the boiler or on the fridge.')}${callbar}${grid(['co', 'shock', 'battery', 'panic'], 'r2 big')}${footBar(1, N)}</div>`
+      + `<div class="page">${topBar('MORE AT HOME')}<div class="grid big" style="flex:none;height:3.7in">${['tooth', 'poison'].map(card).join('')}</div>
+        <div class="info" style="flex:1"><h3>Our home info</h3><div class="sub">Fill this in now, while it's calm.</div>${F('Our address')}<div class="two">${F('Mains electric switch is')}${F('Gas shut-off valve is')}${F('Gas emergency line')}${F('Power cut / electric emergency')}${F('CO alarms are in')}${F('Alarm last tested')}${F('Poison help line')}${F('Non-emergency (UK: 111)')}${F('Contact 1')}${F('Phone')}${F('Contact 2')}${F('Phone')}${F('First-aid kit is kept')}${F('Nearest AED (defibrillator)')}</div>${F('Medical conditions / allergies in our home')}</div>
+        <div class="check"><h3>5-minute home safety check</h3><ul>
+          <li>A <b>CO alarm</b> in every room with a gas, oil, coal or wood appliance. Test it.</li>
+          <li>Button batteries and spare remotes <b>out of reach</b>, away from pills.</li>
+          <li>Laundry pods and cleaners <b>up high, ideally locked</b>.</li>
+          <li>Everyone knows where the <b>mains switch</b> is.</li>
+          <li>Everyone knows the emergency number: <b>911 / 999 / 112</b>.</li>
+          <li>This sheet is <b>on the fridge</b>, and everyone knows it's there.</li></ul></div>
+        ${srcbox('home')}${disc}${footBar(2, N)}</div>`;
+  },
+  sitter() {
+    const N = 2;
+    return `<div class="page">${topBar('FOR THE BABYSITTER')}${hero('Babysitter<br>Emergency Sheet', 'Everything a babysitter, nanny or grandparent needs if something goes wrong. Parents: fill in this page. Sitters: page 2 says what to do.')}${callbar}
+      <div class="info" style="flex:none"><h3>Where you are</h3><div class="sub">Fill this in before you go out. In an emergency, read the address to the call handler.</div>
+        ${F('Our address')}${F('Nearest cross street / landmark')}
+        <div class="two">${F('Parent 1')}${F('Phone')}${F('Parent 2')}${F('Phone')}${F('Backup adult / neighbour')}${F('Phone')}</div>
+        <h3 style="margin-top:14px">The children</h3>
+        <div class="kid">${F('Name')}${F('Age')}${F('Allergies')}${F('Medicines + when')}${F('Name')}${F('Age')}${F('Allergies')}${F('Medicines + when')}</div>
+        ${F('Medical conditions (asthma, epilepsy, diabetes...)')}${F('Inhaler / auto-injector / medicines are kept')}
+        <div class="two">${F('Doctor')}${F('Phone')}${F('Poison help line')}${F('Non-emergency (UK: 111)')}${F('First-aid kit is kept')}${F('Bedtime')}</div>
+        ${F('House rules / notes')}${F('')}</div>
+        <div class="check"><h3>Before the parents leave</h3><ul>
+          <li>Sitter knows the <b>address</b> by heart, or where this sheet is.</li>
+          <li>Sitter's phone is <b>charged</b>.</li>
+          <li>Sitter knows where the <b>inhaler / auto-injector</b> is kept, if any.</li>
+          <li>Sitter knows where the <b>first-aid kit</b> and <b>house keys</b> are.</li>
+          <li>Medicines, batteries, pods and cleaners are <b>out of reach</b>.</li>
+          <li>Page 2 is <b>read once</b>, before anything happens.</li></ul></div>
+        ${disc}${footBar(1, N)}</div>`
+      + `<div class="page">${topBar('WHAT TO DO')}${grid(['cpr', 'choke', 'baby', 'burn', 'poison', 'battery'], 'r3 small')}${srcbox('sitter')}${footBar(2, N)}</div>`;
+  },
+};
+
+function build() {
+  document.body.insertAdjacentHTML('beforeend', PRODUCTS[PROD]());
+  document.querySelectorAll('canvas[data-icon]').forEach(c => drawIcon(c, c.dataset.icon));
+  document.querySelectorAll('canvas.mascot').forEach(drawMascot);
+  const over = [...document.querySelectorAll('.card .bd, .page')].filter(e => e.scrollHeight > e.clientHeight + 1).map(e => (e.closest('.card') ? e.closest('.card').querySelector('h2').textContent : 'PAGE') + ' +' + (e.scrollHeight - e.clientHeight));
+  console.log('OVERFLOW ' + JSON.stringify(over));
+  window.DONE = true;
+}
+function drawMascot(cv) {
+  const ctx = cv.getContext('2d'), k = cv.width / IW; ctx.setTransform(k, 0, 0, k, 0, 0);
+  burst(ctx, 240, 170, 170, 12, '#ffd23a', 4, .6);
+  const who = { outdoor: SAMI, home: UNC, sitter: ZOE }[PROD];
+  const o = C(who, { x: 240, y: IGY + 20, s: 290, shadow: false, face: { eyes: 'normal', mouth: 'grin', browAng: -.1 }, arms: { L: [.9, -2.2], R: [2.6, .4] }, legs: POSE.idle.legs });
+  drawStick(ctx, o);
+}
+Promise.all([document.fonts.load('700 20px Poppins'), document.fonts.load('400 12px Inter'), document.fonts.load('700 12px Inter'), document.fonts.load('600 12px Inter')]).then(build);
+</script></body></html>

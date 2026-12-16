@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Poppins;font-weight:700;src:url(../../season-2/engine/web/fonts/Poppins-Bold.ttf)}
+body{margin:0;background:#333}*{box-sizing:border-box}
+.m{position:relative;overflow:hidden;font-family:Poppins;color:#221c22;margin-bottom:20px}
+.m:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.18) 0 40px,transparent 40px 80px)}
+.pg{position:absolute;border:4px solid #221c22;border-radius:6px;box-shadow:14px 18px 0 rgba(34,28,34,.35);background:#fff}
+.h{position:absolute;font-weight:700;line-height:1}
+.tag{position:absolute;background:#e8352e;color:#fff;border:5px solid #221c22;border-radius:99px;font-weight:700;white-space:nowrap;box-shadow:6px 6px 0 #221c22}
+.pill{position:absolute;background:#fff;border:5px solid #221c22;border-radius:22px;font-weight:700;box-shadow:6px 6px 0 #221c22;text-align:center;line-height:1.1;white-space:nowrap}
+</style></head><body><div id="root"></div>
+<script>
+const P = {
+  outdoor: { bg: '#bfe8ff', t: 'Outdoor &amp; Travel<br>First Aid Cheat Sheet', ts: 'Outdoor &amp;<br>Travel<br>First Aid', th: 'Outdoor<br>First Aid', tag: '16 emergencies', pill: 'Hikes · Snow · Beach · Road', pages: ['out/outdoor/preview-p1.png', 'out/outdoor/preview-p2.png', 'out/outdoor/preview-p3.png'] },
+  home: { bg: '#ffd23a', t: 'Home Hazards<br>Cheat Sheet', ts: 'Home<br>Hazards<br>Cheat Sheet', th: 'Home<br>Hazards', tag: 'Gas · Electric · Batteries', pill: '+ fill-in home info page', pages: ['out/home/preview-p1.png', 'out/home/preview-p2.png', 'out/home/preview-p2.png'] },
+  sitter: { bg: '#ffc7de', t: 'Babysitter<br>Emergency Sheet', ts: 'Babysitter<br>Emergency<br>Sheet', th: 'Babysitter<br>Sheet', tag: 'Fill it in. Leave it out.', pill: 'Info page + 6 emergencies', pages: ['out/sitter/preview-p1.png', 'out/sitter/preview-p2.png', 'out/sitter/preview-p2.png'] },
+  bundle: { bg: '#c9f2c7', t: 'Family First Aid<br>Printable Bundle', ts: 'Family<br>First Aid<br>Bundle', th: 'First Aid<br>Bundle', tag: '4 printables', pill: 'Save $6 · US Letter + A4', pages: ['../cheat-sheet/out/preview-full-p1.png', 'out/outdoor/preview-p1.png', 'out/home/preview-p1.png', 'out/sitter/preview-p1.png'] },
+};
+let h = '';
+for (const [k, v] of Object.entries(P)) {
+  const pg = v.pages;
+  const extra = pg[3] ? `<img class="pg" src="${pg[3]}" style="width:600px;left:1330px;top:560px;transform:rotate(9deg)">` : '';
+  h += `<div class="m" id="${k}-etsy" style="width:2000px;height:1600px;background:${v.bg}">${extra}
+    <img class="pg" src="${pg[2]}" style="width:640px;left:1270px;top:430px;transform:rotate(7deg)">
+    <img class="pg" src="${pg[1]}" style="width:680px;left:900px;top:330px;transform:rotate(-3deg)">
+    <img class="pg" src="${pg[0]}" style="width:760px;left:150px;top:420px;transform:rotate(-6deg)">
+    <div class="h" style="left:90px;top:70px;font-size:110px">${v.t}</div>
+    <div class="tag" style="left:1260px;top:95px;font-size:58px;padding:18px 36px;transform:rotate(4deg)">${v.tag}</div>
+    <div class="pill" style="left:1260px;top:250px;font-size:36px;padding:16px 26px">${v.pill}</div></div>`;
+  h += `<div class="m" id="${k}-cover" style="width:1280px;height:720px;background:${v.bg}">
+    <img class="pg" src="${pg[1]}" style="width:380px;left:840px;top:110px;transform:rotate(6deg)">
+    <img class="pg" src="${pg[0]}" style="width:420px;left:580px;top:150px;transform:rotate(-4deg)">
+    <div class="h" style="left:56px;top:60px;font-size:66px">${v.ts}</div>
+    <div class="tag" style="left:56px;top:330px;font-size:34px;padding:12px 26px">${v.tag}</div>
+    <div class="pill" style="left:56px;top:450px;font-size:24px;padding:12px 20px">${v.pill}</div></div>`;
+  h += `<div class="m" id="${k}-thumb" style="width:1000px;height:1000px;background:${v.bg}">
+    <img class="pg" src="${pg[0]}" style="width:560px;left:330px;top:300px;transform:rotate(-5deg)">
+    <div class="h" style="left:60px;top:60px;font-size:96px">${v.th}</div>
+    <div class="tag" style="left:60px;top:300px;font-size:32px;padding:10px 22px;transform:rotate(-3deg)">${v.tag}</div></div>`;
+}
+document.getElementById('root').innerHTML = h;
+Promise.all([document.fonts.load('700 40px Poppins'), ...[...document.images].map(i => i.decode())]).then(() => window.DONE = true);
+</script></body></html>
