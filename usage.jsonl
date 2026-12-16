@@ -2,3 +2,4 @@
 {"id": "toolu_01ScyQ5EG1UwhSp8kGgJt1Lp", "ts": "2026-12-13T23:01:04Z", "skill": "skill-ranker:skill-ranker", "how": "claude", "session": "74882be3-bce2-4b2a-ab0c-4b370a985855", "source": "transcript"}
 {"id": "15012a28-4912-57da-b9b3-739f0736f0db:2026-12-15T00:16:52Z:grilling:claude", "ts": "2026-12-15T00:16:52Z", "skill": "grilling", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "hook"}
 {"id": "15012a28-4912-57da-b9b3-739f0736f0db:2026-12-15T00:30:31Z:apple-design:apple-design:claude", "ts": "2026-12-15T00:30:31Z", "skill": "apple-design:apple-design", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "hook"}
+{"id": "15012a28-4912-57da-b9b3-739f0736f0db:2026-12-16T04:22:30Z:caveman:caveman:claude", "ts": "2026-12-16T04:22:30Z", "skill": "caveman:caveman", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "hook"}
