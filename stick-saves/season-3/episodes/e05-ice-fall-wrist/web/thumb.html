@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../../engine/web/lib.js"></script><script src="../../../engine/web/chars.js"></script><script src="../../../engine/web/env.js"></script><script src="../../../engine/web/env2.js"></script><script src="../../../engine/web/common.js"></script><script src="../../../engine/web/sets.js"></script><script src="../../../engine/web/s3.js"></script><script src="../../../engine/web/sets3.js"></script><script src="../../../engine/web/cover3.js"></script>
+<script src="words.js"></script><script src="shots.js"></script>
+<script>
+// S3E5 cover: Grandma on the icy path holding up her bent wrist, milk spilled (no inset: the wrist is the picture)
+window.COVER = { words: 'WRIST BENT!', emoji: '🧊', burst: '#e8352e', ty: 330, side: 'right',
+  scene(ctx) { icy(ctx, { x: 600, y: 1165, z: 2.1, r: 0 }, .3); bottle(ctx); gran(ctx, .3); },
+  wideScene(ctx) { icy(ctx, { x: 730, y: 1190, z: 1.05, r: 0 }, .3); bottle(ctx); gran(ctx, .3); } };
+makeCovers();
+</script></body></html>

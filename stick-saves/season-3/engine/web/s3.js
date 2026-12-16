@@ -55,12 +55,12 @@ function myth3(ctx, str, lt, o = {}) {
   const p = popIn(lt, 0, .3); if (p <= 0) return; const at = o.at != null ? o.at : .7, hit = lt - at;
   const sh = hit > 0 ? shake(lt, 18 * Math.exp(-hit * 7), 3) : [0, 0];
   ctx.save(); scr(ctx); ctx.translate((o.x || 540) + sh[0], (o.y || 760) + sh[1]); ctx.rotate(o.rot != null ? o.rot : -.04); ctx.scale(p, p); ctx.globalAlpha = clamp(p);
-  const lines = str.split('\n'), size = Math.min(...lines.map(s => fitSize(ctx, s, o.size || 100, 760))), h = size * (1.25 * lines.length + .9);
+  const lines = str.split('\n'), size = Math.min(...lines.map(s => fitSize(ctx, s, o.size || 100, o.tw || 760))), h = size * (1.25 * lines.length + .9);
   ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10; rrect(ctx, -440, -h / 2, 880, h, 34); ctx.fillStyle = '#fffdf6'; ctx.fill(); ctx.shadowColor = 'transparent';
   rrect(ctx, -440, -h / 2, 880, h, 34); fillStroke(ctx, null, 9);
   label(ctx, o.tag || 'MYTH', -300, -h / 2, 40, '#ffd23a', 1, INK);
-  lines.forEach((s, i) => text(ctx, s, 0, (i - (lines.length - 1) / 2) * size * 1.2 + size * .05, size, INK));
-  if (hit > 0) slam(ctx, 'x', 250, 0, 230, hit);
+  lines.forEach((s, i) => text(ctx, s, o.tx || 0, (i - (lines.length - 1) / 2) * size * 1.2 + size * .05, size, INK));
+  if (hit > 0) slam(ctx, 'x', o.xx != null ? o.xx : 250, 0, o.xr || 230, hit);   // tx/tw/xx/xr: keep a long claim readable beside the X
   ctx.restore();
 }
 // question banner + cover-word burst: frame 1 until line 1 ends, and back for the last HK.back s so the loop is seamless

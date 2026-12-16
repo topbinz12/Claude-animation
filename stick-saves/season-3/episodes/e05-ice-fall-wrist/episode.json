@@ -1,0 +1,25 @@
+{
+  "title": "S3E5 ice fall, bent wrist",
+  "vo_at": 1.0,
+  "gap": 0.4,
+  "tail": 0.15,
+  "lines": [
+    "Grandma's wrist looks bent. / Most people try to straighten it.",
+    "Don't. / Never force it.",
+    "Don't move it more than you have to.",
+    "Support it, / with her other hand, / a cushion, / or a rolled-up coat.",
+    "Support above and below the injury if you can.",
+    "Then get her to hospital.",
+    "In a lot of pain, or can't move? / Call 999.",
+    "Keep supporting it until help arrives.",
+    {
+      "text": "Because if Grandma's wrist looks bent…",
+      "pre": 0.15
+    },
+    "…you know what most people do."
+  ],
+  "sound": {
+    "key": 3,
+    "bpm": 80
+  }
+}

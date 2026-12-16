@@ -310,3 +310,65 @@ function beach3(ctx, x, y, w, h, t) {
   ctx.fillStyle = '#f4dca0'; ctx.fillRect(x - w / 2, y + h * .2, w, h * .3);
   line(ctx, x - w * .28, y + h * .32, x - w * .22, y - h * .12, 8, '#8a5a3a'); for (const a of [-1.2, -.6, 0, .6]) { ctx.save(); ctx.translate(x - w * .22, y - h * .12); ctx.rotate(a); ellipse(ctx, h * .1, 0, h * .11, h * .03); ctx.fillStyle = '#3fa35b'; ctx.fill(); ctx.restore(); }
 }
+
+// ===== E5: icy front path, cold morning (house front, frosty lawn, garden wall + gate, street behind) =====
+function drawIcyPath(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1150; applyCam(ctx, cam, .3);
+  const g = ctx.createLinearGradient(0, -900, 0, fy); g.addColorStop(0, '#6fa8e6'); g.addColorStop(.7, '#bcd9f3'); g.addColorStop(1, '#ffd9b0'); ctx.fillStyle = g; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  drawSun(ctx, 1350, fy - 820, 80, t, .8);
+  applyCam(ctx, cam, .55);   // houses across the road, snowy roofs
+  for (let i = 0; i < 6; i++) { const x = 700 + i * 420, h = 520 + (i % 2) * 90; rrect(ctx, x, fy - h, 400, h + 200, 4); ctx.fillStyle = i % 2 ? '#9a8fc4' : '#8aa0cc'; ctx.fill();
+    path(ctx, [[x - 20, fy - h], [x + 200, fy - h - 160], [x + 420, fy - h]]); ctx.fillStyle = '#6f6a9a'; ctx.fill(); snowCap(ctx, x - 14, fy - h - 8, 428, 26);
+    for (let k = 0; k < 2; k++) { rrect(ctx, x + 70 + k * 160, fy - h + 120, 100, 110, 6); ctx.fillStyle = (i + k) % 3 ? '#ffe0a0' : '#c8d6f0'; ctx.fill(); } }
+  applyCam(ctx, cam, 1);
+  if (o.behind) o.behind(ctx);   // e.g. the ambulance in the street, behind the garden wall
+  // low garden wall + white gate (right), snowy hedge
+  for (let x = 1050; x < 2700; x += 140) { rrect(ctx, x, fy - 120, 140, 180, 3); fillStroke(ctx, '#b5654a', 5); }
+  snowCap(ctx, 1040, fy - 128, 1660, 22);
+  const gx = o.gateX || 1380; ctx.fillStyle = '#e9eef7'; ctx.fillRect(gx, fy - 140, 260, 200);   // gap for the gate
+  for (const px of [gx - 40, gx + 260]) { rrect(ctx, px, fy - 220, 60, 280, 6); fillStroke(ctx, '#a24f38', 6); snowCap(ctx, px - 6, fy - 226, 72, 18); }
+  const open = o.gateOpen || 0; ctx.save(); ctx.translate(gx + 20, 0); ctx.scale(1 - open * .7, 1);
+  for (let k = 0; k < 6; k++) { rrect(ctx, k * 38, fy - 170, 26, 200, 6); fillStroke(ctx, '#ffffff', 5); } rrect(ctx, -4, fy - 130, 230, 22, 6); fillStroke(ctx, '#ffffff', 5); rrect(ctx, -4, fy - 20, 230, 22, 6); fillStroke(ctx, '#ffffff', 5); ctx.restore();
+  // house front: brick, door with wreath, warm windows with snowy sills
+  ctx.fillStyle = '#b5654a'; ctx.fillRect(-1700, fy - 1700, 2700, 1700);
+  for (let y = fy - 1700, r = 0; y < fy; y += 60, r++) { line(ctx, -1700, y, 1000, y, 4, 'rgba(70,25,15,.3)'); for (let x = -1700 + (r % 2) * 70; x < 1000; x += 140) line(ctx, x, y, x, y + 60, 4, 'rgba(70,25,15,.3)'); }
+  ctx.save(); ctx.globalCompositeOperation = 'soft-light'; const sl = ctx.createLinearGradient(1000, fy - 900, 200, fy); sl.addColorStop(0, 'rgba(255,200,120,.9)'); sl.addColorStop(1, 'rgba(255,200,120,0)'); ctx.fillStyle = sl; ctx.fillRect(-1700, fy - 1700, 2700, 1700); ctx.restore();
+  line(ctx, 1000, fy - 1700, 1000, fy, 8, INK);
+  const dx = 100, dw = 300, dh = 640;
+  rrect(ctx, dx - 24, fy - dh - 24, dw + 48, dh + 24, 6); fillStroke(ctx, '#f4efe6', 7); rrect(ctx, dx, fy - dh, dw, dh, 4); fillStroke(ctx, '#c8423a', 7);
+  for (const [ry, rh] of [[fy - dh + 50, 230], [fy - dh + 330, 250]]) { rrect(ctx, dx + 40, ry, dw - 80, rh, 6); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.stroke(); }
+  circle(ctx, dx + dw - 40, fy - dh * .48, 12); fillStroke(ctx, '#ffd23a', 4); rrect(ctx, dx + 110, fy - dh * .42, 80, 16, 4); fillStroke(ctx, '#ffd23a', 4);
+  ctx.save(); ctx.translate(dx + dw / 2, fy - dh * .72); circle(ctx, 0, 0, 62); ctx.lineWidth = 28; ctx.strokeStyle = '#2f8a4f'; ctx.stroke(); circle(ctx, 0, 0, 62); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke(); circle(ctx, 0, 0, 48); ctx.stroke(); path(ctx, [[-16, 46], [16, 46], [0, 68]]); fillStroke(ctx, '#e8352e', 4); ctx.restore();
+  rrect(ctx, dx - 60, fy - 8, dw + 120, 46, 6); fillStroke(ctx, '#cfc9bf', 6); snowCap(ctx, dx - 64, fy - 12, dw + 128, 12);
+  for (const [wx, ww] of [[-700, 420], [520, 420]]) { rrect(ctx, wx, fy - 800, ww, 380, 8); fillStroke(ctx, '#f4efe6', 7); rrect(ctx, wx + 22, fy - 778, ww - 44, 336, 4); ctx.fillStyle = '#ffd98a'; ctx.fill();
+    line(ctx, wx + ww / 2, fy - 778, wx + ww / 2, fy - 442, 8, '#f4efe6'); rrect(ctx, wx - 14, fy - 420, ww + 28, 26, 6); fillStroke(ctx, '#f4efe6', 6); snowCap(ctx, wx - 18, fy - 424, ww + 36, 16); }
+  if (o.bottles !== false) { milkBottle(ctx, dx + dw + 20, fy - 6, 70); }
+  // ground: frosty bed by the wall, icy path, frosty lawn
+  ctx.fillStyle = '#eef3fa'; ctx.fillRect(-1700, fy + 34, 4400, 2600); ctx.fillStyle = 'rgba(90,110,160,.22)'; ctx.fillRect(-1700, fy + 34, 4400, 12);
+  const p0 = fy + 90, p1 = fy + 470;
+  const pg = ctx.createLinearGradient(0, p0, 0, p1); pg.addColorStop(0, '#c4d9ee'); pg.addColorStop(1, '#a9c6e2'); ctx.fillStyle = pg; ctx.fillRect(-1700, p0, 4400, p1 - p0);
+  line(ctx, -1700, p0, 2700, p0, 6, 'rgba(70,100,150,.45)'); line(ctx, -1700, p1, 2700, p1, 6, 'rgba(70,100,150,.45)');
+  for (let x = -1600; x < 2700; x += 260) line(ctx, x, p0, x - 60, p1, 4, 'rgba(70,100,150,.22)');
+  ctx.save(); ctx.beginPath(); ctx.rect(-1700, p0, 4400, p1 - p0); ctx.clip();
+  for (let i = 0; i < 16; i++) { const R = rng(i + 640), x = -1500 + R() * 4000, y = p0 + 40 + R() * (p1 - p0 - 80); ellipse(ctx, x, y, 140 + R() * 160, 26 + R() * 18, -.06); ctx.fillStyle = 'rgba(255,255,255,.45)'; ctx.fill(); }
+  for (let i = 0; i < 10; i++) { const R = rng(i + 700), x = -1500 + R() * 4000, y = p0 + 30 + R() * (p1 - p0 - 60); line(ctx, x, y, x + 160, y - 40, 7, 'rgba(255,255,255,.7)'); }
+  const glint = ctx.createRadialGradient(900, p0 + 160, 0, 900, p0 + 160, 520); glint.addColorStop(0, 'rgba(255,225,170,.55)'); glint.addColorStop(1, 'rgba(255,225,170,0)'); ctx.fillStyle = glint; ctx.fillRect(300, p0, 1200, p1 - p0);
+  ctx.restore();
+  for (let i = 0; i < 24; i++) { const R = rng(i + 230); sparkle(ctx, -800 + R() * 2600, (R() > .5 ? p1 + 40 + R() * 500 : fy + 50 + R() * 30), 6 + R() * 8, .45 + .35 * Math.sin(t * 2 + i)); }
+}
+// glass milk bottle (y = bottom centre when upright); spill = white puddle when knocked over
+function milkBottle(ctx, x, y, s, rot = 0, spill = 0) {
+  if (spill > 0) { ctx.save(); ctx.translate(x + Math.sin(rot) * s * 1.3, y - Math.cos(rot) * s * .1 + s * .25); const r = s * (.4 + spill * 1.3); ctx.beginPath(); ctx.moveTo(-r, 0); ctx.bezierCurveTo(-r, -r * .32, -r * .2, -r * .3, r * .15, -r * .28); ctx.bezierCurveTo(r * .9, -r * .3, r * 1.1, 0, r * .6, r * .12); ctx.bezierCurveTo(r * .2, r * .3, -r * .9, r * .25, -r, 0); fillStroke(ctx, '#fbfbff', 5); ellipse(ctx, -r * .2, -r * .1, r * .3, r * .06); ctx.fillStyle = 'rgba(180,200,230,.5)'; ctx.fill(); ctx.restore(); }
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.beginPath(); ctx.moveTo(-s * .28, 0); ctx.lineTo(-s * .28, -s * .62); ctx.quadraticCurveTo(-s * .28, -s * .86, -s * .14, -s * .98); ctx.lineTo(-s * .14, -s * 1.12); ctx.lineTo(s * .14, -s * 1.12); ctx.lineTo(s * .14, -s * .98); ctx.quadraticCurveTo(s * .28, -s * .86, s * .28, -s * .62); ctx.lineTo(s * .28, 0); ctx.closePath();
+  ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.save(); ctx.clip(); ctx.fillStyle = 'rgba(160,200,230,.35)'; ctx.fillRect(s * .08, -s * 1.2, s * .3, s * 1.3); ctx.restore(); ctx.lineWidth = Math.max(4, s * .06); ctx.strokeStyle = INK; ctx.stroke();
+  rrect(ctx, -s * .17, -s * 1.22, s * .34, s * .14, s * .04); fillStroke(ctx, '#2fa35b', Math.max(3, s * .05)); ctx.restore();
+}
+// rolled-up coat (cylinder with a spiral end), x,y = centre
+function rolledCoat(ctx, x, y, w, h, rot = 0, col = '#2f6fd0') {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  rrect(ctx, -w / 2, -h / 2, w, h, h / 2); fillStroke(ctx, col, 6);
+  for (let i = -2; i <= 2; i++) line(ctx, i * w * .16, -h / 2 + 6, i * w * .16 + 10, h / 2 - 6, 4, 'rgba(0,0,0,.18)');
+  ellipse(ctx, w / 2 - h * .28, 0, h * .3, h / 2 - 2); fillStroke(ctx, col, 5); ctx.beginPath(); for (let a = 0; a < 9; a += .3) { const r = a / 9 * (h / 2 - 8); ctx.lineTo(w / 2 - h * .28 + Math.cos(a) * r * .6, Math.sin(a) * r); } ctx.lineWidth = 3; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.restore();
+}
