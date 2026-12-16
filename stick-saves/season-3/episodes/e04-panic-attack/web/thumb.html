@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../../engine/web/lib.js"></script><script src="../../../engine/web/chars.js"></script><script src="../../../engine/web/env.js"></script><script src="../../../engine/web/env2.js"></script><script src="../../../engine/web/common.js"></script><script src="../../../engine/web/sets.js"></script><script src="../../../engine/web/s3.js"></script><script src="../../../engine/web/sets3.js"></script><script src="../../../engine/web/cover3.js"></script>
+<script src="words.js"></script><script src="shots.js"></script>
+<script>
+// S3E4 cover: big sister gripping the railing, panicking, sale crowd behind; inset = the calm beach she pictures
+window.COVER = { words: 'PANIC!', emoji: '😰', burst: '#e8352e', ty: 330, side: 'right', ix: 860, iy: 1330, ir: 160,
+  scene(ctx) { mall(ctx, { x: 470, y: 640, z: 2.0, r: 0 }, .3); sis(ctx, 470, .3); mallRail(ctx, RAIL); },
+  wideScene(ctx) { mall(ctx, { x: 640, y: 630, z: 1.4, r: 0 }, .3); sis(ctx, 470, .3); mallRail(ctx, RAIL); },
+  inset(ctx, x, y, r) { insetCircle(ctx, x, y, r, (c, R) => { beach3(c, 0, 0, R * 2.2, R * 2.2, .3); }, '#7fd3ff'); } };
+makeCovers();
+</script></body></html>

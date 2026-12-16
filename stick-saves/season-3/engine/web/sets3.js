@@ -201,12 +201,12 @@ function foldedCloth(ctx, x, y, w, h, rot = 0, col = '#ffffff') { ctx.save(); ct
 // night street: emergency dentist shopfront with a glowing tooth sign
 function drawDentist(ctx, cam, t, o = {}) {
   const fy = o.floor || 1200; applyCam(ctx, cam, .3);
-  const g = ctx.createLinearGradient(0, -900, 0, fy); g.addColorStop(0, '#10153f'); g.addColorStop(1, '#34397c'); ctx.fillStyle = g; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  const g = ctx.createLinearGradient(0, -900, 0, fy); g.addColorStop(0, o.day ? '#5fb6ff' : '#10153f'); g.addColorStop(1, o.day ? '#d8f0ff' : '#34397c'); ctx.fillStyle = g; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
   applyCam(ctx, cam, 1);
   ctx.fillStyle = '#d9d2c4'; ctx.fillRect(-1600, fy - 1500, 4300, 1500); for (let y = fy - 1500; y < fy; y += 120) line(ctx, -1600, y, 2700, y, 4, 'rgba(0,0,0,.08)');
   rrect(ctx, 60, fy - 1180, 960, 170, 16); fillStroke(ctx, '#1f5fc4', 8);
   const gl = ctx.createRadialGradient(540, fy - 1095, 0, 540, fy - 1095, 700); gl.addColorStop(0, 'rgba(120,200,255,.35)'); gl.addColorStop(1, 'rgba(120,200,255,0)'); ctx.fillStyle = gl; ctx.fillRect(-200, fy - 1800, 1500, 1400);
-  tooth(ctx, 170, fy - 1110, 110, -.1); text(ctx, 'EMERGENCY', 600, fy - 1130, 70, '#ffffff'); text(ctx, 'DENTIST', 600, fy - 1060, 62, '#9fe0ff');
+  if (o.icon) o.icon(ctx, 170, fy - 1095); else tooth(ctx, 170, fy - 1110, 110, -.1); text(ctx, o.l1 || 'EMERGENCY', 600, fy - 1130, 70, '#ffffff'); text(ctx, o.l2 || 'DENTIST', 600, fy - 1060, 62, '#9fe0ff');
   rrect(ctx, 60, fy - 960, 960, 960, 10); fillStroke(ctx, '#2a3550', 8);
   rrect(ctx, 100, fy - 920, 520, 640, 6); ctx.fillStyle = '#fff3c9'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
   for (let i = 0; i < 2; i++) { rrect(ctx, 160 + i * 230, fy - 700, 170, 230, 20); fillStroke(ctx, '#ffffff', 5); circle(ctx, 245 + i * 230, fy - 760, 40); fillStroke(ctx, '#ffffff', 5); }
@@ -268,4 +268,45 @@ function drawJunction(ctx, cam, t, o = {}) {
   ctx.save(); ctx.globalCompositeOperation = 'screen'; for (const [rx, c] of [[-300, '255,220,150'], [260, '255,210,120'], [900, '255,95,168'], [1400, '95,211,255']]) { const lg = ctx.createLinearGradient(0, fy + 120, 0, fy + 900); lg.addColorStop(0, `rgba(${c},.35)`); lg.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = lg; ctx.fillRect(rx - 40 + Math.sin(t * 1.3 + rx) * 6, fy + 120, 80, 780); } ctx.restore();
   for (let i = 0; i < 9; i++) rrect(ctx, -1500 + i * 480, fy + 600, 240, 22, 8), ctx.fillStyle = 'rgba(255,255,255,.75)', ctx.fill();
   if (o.lamp !== false) streetLamp(ctx, o.lampX || 980, fy + 20, 1150, 1);
+}
+
+// ===== E4: January sales shopping centre (upper walkway, glass railing, crowd) =====
+const SALE_COLS = ['#e8352e', '#ffd23a', '#ff5fa8', '#2f7fe0', '#2fb3a1', '#ff8a3d'];
+function drawMall(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1150; applyCam(ctx, cam, .3);
+  ctx.fillStyle = '#f3ead8'; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  for (let i = 0; i < 6; i++) { rrect(ctx, -700 + i * 420, fy - 1500, 300, 200, 20); ctx.fillStyle = '#cfe9ff'; ctx.fill(); }   // skylights
+  applyCam(ctx, cam, .6);   // shopfronts with SALE signs
+  for (let i = 0; i < 7; i++) { const x = -1000 + i * 520, c = SALE_COLS[i % 6]; rrect(ctx, x, fy - 1000, 500, 860, 8); fillStroke(ctx, '#ffffff', 6);
+    rrect(ctx, x + 20, fy - 980, 460, 120, 10); fillStroke(ctx, c, 6); text(ctx, i % 2 ? 'SALE' : 'UP TO 70% OFF', x + 250, fy - 918, i % 2 ? 78 : 48, c === '#ffd23a' ? INK : '#ffffff');
+    rrect(ctx, x + 40, fy - 820, 420, 560, 6); ctx.fillStyle = '#fff6e0'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+    for (let k = 0; k < 3; k++) { rrect(ctx, x + 80 + k * 130, fy - 700, 90, 140, 10); ctx.fillStyle = SALE_COLS[(i + k + 2) % 6]; ctx.fill(); } }
+  for (let i = 0; i < 4; i++) { const x = -600 + i * 760; line(ctx, x, fy - 1300, x, fy - 1150, 4, '#8a8f9c'); rrect(ctx, x - 150, fy - 1160, 300, 110, 12); fillStroke(ctx, '#e8352e', 5); text(ctx, 'JANUARY SALE', x, fy - 1104, 34, '#ffffff'); }
+  applyCam(ctx, cam, .8);   // bustling shoppers (silhouettes)
+  ctx.fillStyle = '#e6dccb'; ctx.fillRect(-1600, fy - 140, 4300, 600);
+  for (let i = 0; i < 12; i++) { const R = rng(i + 500), sp = (R() > .5 ? 1 : -1) * (60 + R() * 70), x = ((R() * 3000 + t * sp) % 3000 + 3000) % 3000 - 1100;
+    drawStick(ctx, { x, y: fy - 40 + R() * 40, s: 300 + R() * 80, t, sil: SALE_COLS[i % 6] + '55', shadow: false, legs: walkLegs(t + i, 9, .45), arms: walkArms(t + i, 9, .4), flip: sp < 0 ? -1 : 1 }); }
+  applyCam(ctx, cam, 1);
+  ctx.fillStyle = '#d8cfbf'; ctx.fillRect(-1600, fy - 60, 4300, 2400); for (let x = -1600; x < 2700; x += 160) line(ctx, x, fy - 60, x + (x - 540) * .6, fy + 800, 3, 'rgba(0,0,0,.06)');
+}
+// glass balustrade + steel top rail in front of the characters (y = rail height)
+function mallRail(ctx, y, x0 = -1600, x1 = 2700) {
+  ctx.fillStyle = 'rgba(190,230,255,.28)'; ctx.fillRect(x0, y, x1 - x0, 1200); for (let x = x0; x < x1; x += 420) line(ctx, x, y, x, y + 1200, 6, 'rgba(255,255,255,.5)');
+  rrect(ctx, x0, y - 16, x1 - x0, 32, 14); fillStroke(ctx, '#c9d0dc', 6);
+}
+// little month calendar: o.marks = day indexes with a red cross (past attacks)
+function calendar3(ctx, x, y, s, lt, marks = [3, 9, 17]) {
+  const p = popIn(lt, 0, .3); if (p <= 0) return; ctx.save(); ctx.translate(x, y); ctx.scale(p, p); ctx.globalAlpha = clamp(p);
+  rrect(ctx, -s / 2, -s * .45, s, s * .9, s * .06); fillStroke(ctx, '#ffffff', s * .02); rrect(ctx, -s / 2, -s * .45, s, s * .18, s * .06); fillStroke(ctx, '#e8352e', s * .02); text(ctx, 'DEC', 0, -s * .36, s * .1, '#ffffff');
+  for (let i = 0; i < 21; i++) { const cx = -s * .4 + (i % 7) * s * .133, cy = -s * .15 + Math.floor(i / 7) * s * .2; circle(ctx, cx, cy, s * .025); ctx.fillStyle = '#c9cfe0'; ctx.fill();
+    if (marks.includes(i)) { const k = clamp((lt - .3 - marks.indexOf(i) * .2) / .15); if (k > 0) { ctx.save(); ctx.globalAlpha = k; line(ctx, cx - s * .045, cy - s * .045, cx + s * .045, cy + s * .045, s * .025, '#e8352e'); line(ctx, cx + s * .045, cy - s * .045, cx - s * .045, cy + s * .045, s * .025, '#e8352e'); ctx.restore(); } } }
+  ctx.restore();
+}
+// calm beach inside a clip region (call after clipping)
+function beach3(ctx, x, y, w, h, t) {
+  const g = ctx.createLinearGradient(0, y - h / 2, 0, y + h / 2); g.addColorStop(0, '#7fd3ff'); g.addColorStop(1, '#d8f4ff'); ctx.fillStyle = g; ctx.fillRect(x - w / 2, y - h / 2, w, h);
+  circle(ctx, x + w * .25, y - h * .22, h * .12); ctx.fillStyle = '#ffe27a'; ctx.fill();
+  ctx.fillStyle = '#2fa3c9'; ctx.fillRect(x - w / 2, y + h * .02, w, h * .2); for (let i = 0; i < 4; i++) line(ctx, x - w * .4 + i * w * .22 + Math.sin(t + i) * 8, y + h * .1, x - w * .3 + i * w * .22 + Math.sin(t + i) * 8, y + h * .1, 5, 'rgba(255,255,255,.7)');
+  ctx.fillStyle = '#f4dca0'; ctx.fillRect(x - w / 2, y + h * .2, w, h * .3);
+  line(ctx, x - w * .28, y + h * .32, x - w * .22, y - h * .12, 8, '#8a5a3a'); for (const a of [-1.2, -.6, 0, .6]) { ctx.save(); ctx.translate(x - w * .22, y - h * .12); ctx.rotate(a); ellipse(ctx, h * .1, 0, h * .11, h * .03); ctx.fillStyle = '#3fa35b'; ctx.fill(); ctx.restore(); }
 }

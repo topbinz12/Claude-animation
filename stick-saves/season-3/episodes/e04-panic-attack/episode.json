@@ -1,0 +1,35 @@
+{
+  "title": "S3E4 panic attack",
+  "vo_at": 1.0,
+  "gap": 0.4,
+  "tail": 0.15,
+  "lines": [
+    "Racing heart. / Shaking. / Can't catch her breath.",
+    "She's had these before. / It's a panic attack.",
+    "Scary, / but it's not dangerous.",
+    "Stay where you are, if you can.",
+    "Breathe slowly and deeply.",
+    {
+      "text": "In…",
+      "pre": 0.2
+    },
+    {
+      "text": "And out.",
+      "pre": 1.2
+    },
+    {
+      "text": "Remind her: / it will pass. / Most last 5 to 20 minutes.",
+      "pre": 0.8
+    },
+    "Help her picture somewhere peaceful.",
+    "And she should see a GP about them.",
+    {
+      "text": "So, next time it starts…",
+      "pre": 0.15
+    }
+  ],
+  "sound": {
+    "key": 0,
+    "bpm": 72
+  }
+}
