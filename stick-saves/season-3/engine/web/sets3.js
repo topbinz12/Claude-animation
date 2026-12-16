@@ -123,3 +123,95 @@ function tissueBox(ctx, x, y, s) {   // y = bottom
   for (let i = 0; i < 4; i++) { circle(ctx, x - s * .35 + i * s * .23, y - s * .22, s * .06); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fill(); }
   ctx.beginPath(); ctx.moveTo(x - s * .12, y - s * .45); ctx.quadraticCurveTo(x - s * .2, y - s * .75, x, y - s * .8); ctx.quadraticCurveTo(x + s * .1, y - s * .7, x + s * .14, y - s * .45); fillStroke(ctx, '#ffffff', s * .025);
 }
+
+// ===== E2: floodlit frosty 5-a-side cage at night =====
+function drawCage(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1000;
+  applyCam(ctx, cam, .2);
+  const g = ctx.createLinearGradient(0, -900, 0, fy); g.addColorStop(0, '#0c1236'); g.addColorStop(1, '#2c3478'); ctx.fillStyle = g; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  for (let i = 0; i < 40; i++) { const R = rng(i + 90); circle(ctx, -700 + R() * 2400, -800 + R() * 1200, 2 + R() * 3); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.fill(); }
+  applyCam(ctx, cam, .4);   // houses far away, a few lit windows
+  for (let i = 0; i < 9; i++) { const R = rng(i + 140), x = -900 + i * 330, h = 260 + R() * 160; path(ctx, [[x, fy - 200], [x, fy - 200 - h], [x + 150, fy - 290 - h], [x + 300, fy - 200 - h], [x + 300, fy - 200]]); ctx.fillStyle = '#1f2552'; ctx.fill();
+    for (let w = 0; w < 3; w++) if (R() > .45) { rrect(ctx, x + 40 + w * 80, fy - 170 - h * .6, 46, 56, 4); ctx.fillStyle = '#ffd98a'; ctx.fill(); } }
+  applyCam(ctx, cam, .6);   // floodlights
+  for (const fx of [-420, 1500]) { line(ctx, fx, fy - 60, fx, fy - 1150, 18, '#4a4f78'); rrect(ctx, fx - 130, fy - 1270, 260, 120, 12); fillStroke(ctx, '#4a4f78', 6);
+    for (let c = 0; c < 4; c++) { rrect(ctx, fx - 110 + c * 56, fy - 1250, 48, 80, 8); ctx.fillStyle = '#fffbe2'; ctx.fill(); }
+    ctx.save(); ctx.globalCompositeOperation = 'screen'; const lg = ctx.createRadialGradient(fx, fy - 1210, 20, fx, fy - 1210, 620); lg.addColorStop(0, 'rgba(255,250,220,.8)'); lg.addColorStop(1, 'rgba(255,250,220,0)'); ctx.fillStyle = lg; ctx.fillRect(fx - 700, fy - 1900, 1400, 1400);
+    const cg = ctx.createLinearGradient(0, fy - 1200, 0, fy + 200); cg.addColorStop(0, 'rgba(255,250,220,.16)'); cg.addColorStop(1, 'rgba(255,250,220,0)'); ctx.fillStyle = cg;
+    path(ctx, [[fx - 60, fy - 1200], [fx + 60, fy - 1200], [fx + (fx < 540 ? 900 : 200), fy + 200], [fx - (fx < 540 ? 200 : 900), fy + 200]]); ctx.fill(); ctx.restore(); }
+  applyCam(ctx, cam, .85);   // back fence: posts, chain-link, green kickboards
+  const top = fy - 760; ctx.save(); ctx.beginPath(); ctx.rect(-1600, top, 4300, 700); ctx.clip(); ctx.globalAlpha = .28; ctx.lineWidth = 3; ctx.strokeStyle = '#c9d3e8';
+  for (let x = -1600; x < 2800; x += 46) { ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x + 700, top + 700); ctx.moveTo(x, top); ctx.lineTo(x - 700, top + 700); ctx.stroke(); } ctx.restore();
+  line(ctx, -1600, top, 2700, top, 9, '#8a93ad'); for (let x = -1500; x < 2700; x += 380) line(ctx, x, top - 10, x, fy - 40, 12, '#8a93ad');
+  for (let x = -1600; x < 2700; x += 300) { rrect(ctx, x, fy - 190, 296, 150, 6); fillStroke(ctx, '#2f7a4a', 5); }
+  rrect(ctx, 380, fy - 330, 360, 110, 10); fillStroke(ctx, '#ffffff', 6); text(ctx, '5-A-SIDE', 560, fy - 275, 58, '#2f7a4a');
+  applyCam(ctx, cam, 1);   // astroturf, frosty
+  ctx.fillStyle = '#3a9a58'; ctx.fillRect(-1600, fy - 40, 4300, 2800);
+  for (let i = 0; i < 14; i++) { const bx = -1600 + i * 320; ctx.beginPath(); ctx.moveTo(540 + (bx - 540) * .3, fy - 40); ctx.lineTo(540 + (bx + 160 - 540) * .3, fy - 40); ctx.lineTo(bx + 160, 2900); ctx.lineTo(bx, 2900); ctx.closePath(); ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fill(); }
+  const fr = ctx.createLinearGradient(0, fy - 40, 0, fy + 900); fr.addColorStop(0, 'rgba(210,230,255,.45)'); fr.addColorStop(1, 'rgba(210,230,255,.12)'); ctx.fillStyle = fr; ctx.fillRect(-1600, fy - 40, 4300, 2800);
+  line(ctx, -1600, fy + 60, 2700, fy + 60, 9, 'rgba(255,255,255,.85)');
+  ctx.beginPath(); ctx.ellipse(540, fy + 330, 520, 140, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.lineWidth = 9; ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.stroke();
+  if (o.goalX != null) { const gx = o.goalX, gw = 420, gh = 300; ctx.save(); ctx.globalAlpha = .45; for (let i = 0; i <= 10; i++) line(ctx, gx + i * gw / 10, fy + 40 - gh, gx + i * gw / 10 + 24, fy + 20, 2, '#ffffff'); for (let j = 0; j <= 6; j++) line(ctx, gx, fy + 40 - gh + j * gh / 6, gx + gw + 24, fy + 40 - gh + j * gh / 6 + 8, 2, '#ffffff'); ctx.restore();
+    path(ctx, [[gx, fy + 40], [gx, fy + 40 - gh], [gx + gw, fy + 40 - gh], [gx + gw, fy + 40]]); ctx.lineWidth = 16; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 9; ctx.strokeStyle = '#ffffff'; ctx.stroke(); }
+  for (let i = 0; i < 30; i++) { const R = rng(i + 400); sparkle(ctx, -500 + R() * 2100, fy + 20 + R() * 900, 5 + R() * 8, .35 + .35 * Math.sin(t * 2.2 + i * 1.7)); }
+}
+// cartoon tooth, crown up (o.down: crown down, root up). y = centre. o: { dirt, glowTop, glowRoot, baby }
+function tooth(ctx, x, y, s, rot = 0, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); if (o.down) ctx.scale(1, -1);
+  const rl = o.baby ? .35 : .85;   // root length (baby teeth have short roots)
+  const root = () => { ctx.beginPath(); ctx.moveTo(-s * .3, 0); ctx.quadraticCurveTo(-s * .26, s * rl * .7, -s * .02, s * rl); ctx.quadraticCurveTo(s * .04, s * rl * 1.02, s * .08, s * rl * .9); ctx.quadraticCurveTo(s * .28, s * rl * .5, s * .3, 0); ctx.closePath(); };
+  const crown = () => { ctx.beginPath(); ctx.moveTo(-s * .34, s * .04); ctx.quadraticCurveTo(-s * .44, -s * .42, -s * .3, -s * .62); ctx.quadraticCurveTo(0, -s * .72, s * .3, -s * .62); ctx.quadraticCurveTo(s * .44, -s * .42, s * .34, s * .04); ctx.closePath(); };
+  if (o.glowRoot) { ctx.save(); ctx.globalAlpha = o.glowRoot; ctx.shadowColor = '#ff2d2d'; ctx.shadowBlur = s * .25; root(); ctx.fillStyle = '#ff6b5e'; ctx.fill(); ctx.restore(); }
+  if (o.glowTop) { ctx.save(); ctx.globalAlpha = o.glowTop; ctx.shadowColor = '#3fe07a'; ctx.shadowBlur = s * .25; crown(); ctx.fillStyle = '#7dffaa'; ctx.fill(); ctx.restore(); }
+  root(); fillStroke(ctx, o.glowRoot ? `rgb(255,${Math.round(236 - 120 * o.glowRoot)},${Math.round(200 - 110 * o.glowRoot)})` : '#f3e2c4', s * .05);
+  crown(); fillStroke(ctx, '#ffffff', s * .05);
+  ellipse(ctx, -s * .14, -s * .4, s * .07, s * .14, .2); ctx.fillStyle = 'rgba(160,200,255,.35)'; ctx.fill();
+  if (o.dirt) { ctx.save(); ctx.globalAlpha = o.dirt; for (let i = 0; i < 7; i++) { const R = rng(i + 77); circle(ctx, (R() - .5) * s * .5, -s * .5 + R() * s * 1.1, s * (.03 + R() * .03)); ctx.fillStyle = '#7a5a3a'; ctx.fill(); } ctx.restore(); }
+  ctx.restore();
+}
+function milkCarton(ctx, x, y, s, rot = 0) {   // y = bottom
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  rrect(ctx, -s * .3, -s, s * .6, s, s * .04); fillStroke(ctx, '#ffffff', s * .035);
+  path(ctx, [[-s * .3, -s], [0, -s * 1.22], [s * .3, -s]]); fillStroke(ctx, '#e9f2ff', s * .035); rrect(ctx, -s * .06, -s * 1.3, s * .12, s * .1, s * .02); fillStroke(ctx, '#2f7fe0', s * .025);
+  rrect(ctx, -s * .3, -s * .62, s * .6, s * .3, 0); fillStroke(ctx, '#2f7fe0', s * .03); text(ctx, 'MILK', 0, -s * .46, s * .18, '#ffffff');
+  ctx.restore();
+}
+function milkCup(ctx, x, y, s, fill = .7) {   // y = bottom, clear glass
+  path(ctx, [[x - s * .32, y - s], [x + s * .32, y - s], [x + s * .26, y], [x - s * .26, y]]); ctx.fillStyle = 'rgba(220,240,255,.55)'; ctx.fill();
+  const fy = y - s * fill; path(ctx, [[x - s * (.26 + .06 * fill), fy], [x + s * (.26 + .06 * fill), fy], [x + s * .26, y], [x - s * .26, y]]); ctx.fillStyle = '#fbfbf6'; ctx.fill();
+  path(ctx, [[x - s * .32, y - s], [x + s * .32, y - s], [x + s * .26, y], [x - s * .26, y]]); ctx.lineWidth = s * .04; ctx.strokeStyle = INK; ctx.stroke();
+  line(ctx, x - s * .2, y - s * .85, x - s * .17, y - s * .2, s * .03, 'rgba(255,255,255,.8)');
+}
+// close-up open mouth: upper teeth with one gap at index 2 (fill = 0..1, tooth sliding up into the gap)
+function bigMouth(ctx, x, y, s, fill = 0, t = 0) {
+  ctx.save(); ctx.translate(x, y);
+  ctx.beginPath(); ctx.moveTo(-s * .62, 0); ctx.quadraticCurveTo(0, -s * .42, s * .62, 0); ctx.quadraticCurveTo(0, s * .62, -s * .62, 0); ctx.closePath(); fillStroke(ctx, '#5a1f2e', s * .03);
+  ctx.save(); ctx.clip();
+  ellipse(ctx, 0, s * .32, s * .34, s * .16); ctx.fillStyle = '#d0546a'; ctx.fill();   // tongue
+  ctx.fillStyle = '#ef8b9b'; ctx.fillRect(-s, -s * .5, s * 2, s * .27);   // upper gum
+  const n = 6, tw = s * .17;
+  for (let i = 0; i < n; i++) { const tx = (i - (n - 1) / 2) * tw, ty = -s * .24, h = s * (.2 - Math.abs(i - 2.5) * .02);
+    if (i === 2) { ellipse(ctx, tx, ty + s * .01, tw * .3, s * .03); ctx.fillStyle = '#b8495d'; ctx.fill(); if (fill > 0) tooth(ctx, tx, ty + h * .5 + (1 - fill) * s * .5, tw * 1.05, 0, { down: 1 }); continue; }
+    rrect(ctx, tx - tw * .46, ty - s * .05, tw * .92, h + s * .05, tw * .3); fillStroke(ctx, '#ffffff', s * .016); }
+  ctx.restore();
+  ctx.beginPath(); ctx.moveTo(-s * .62, 0); ctx.quadraticCurveTo(0, -s * .42, s * .62, 0); ctx.quadraticCurveTo(0, s * .62, -s * .62, 0); ctx.closePath(); ctx.lineWidth = s * .07; ctx.strokeStyle = '#c45a6e'; ctx.stroke(); ctx.lineWidth = s * .02; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.restore();
+}
+function foldedCloth(ctx, x, y, w, h, rot = 0, col = '#ffffff') { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); rrect(ctx, -w / 2, -h / 2, w, h, Math.min(w, h) * .25); fillStroke(ctx, col, Math.max(4, Math.min(w, h) * .08)); const v = h > w; line(ctx, v ? -w * .2 : -w * .42, v ? -h * .42 : -h * .05, v ? -w * .2 : w * .42, v ? h * .42 : -h * .05, Math.max(3, Math.min(w, h) * .06), 'rgba(47,127,224,.45)'); ctx.restore(); }
+// night street: emergency dentist shopfront with a glowing tooth sign
+function drawDentist(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1200; applyCam(ctx, cam, .3);
+  const g = ctx.createLinearGradient(0, -900, 0, fy); g.addColorStop(0, '#10153f'); g.addColorStop(1, '#34397c'); ctx.fillStyle = g; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  applyCam(ctx, cam, 1);
+  ctx.fillStyle = '#d9d2c4'; ctx.fillRect(-1600, fy - 1500, 4300, 1500); for (let y = fy - 1500; y < fy; y += 120) line(ctx, -1600, y, 2700, y, 4, 'rgba(0,0,0,.08)');
+  rrect(ctx, 60, fy - 1180, 960, 170, 16); fillStroke(ctx, '#1f5fc4', 8);
+  const gl = ctx.createRadialGradient(540, fy - 1095, 0, 540, fy - 1095, 700); gl.addColorStop(0, 'rgba(120,200,255,.35)'); gl.addColorStop(1, 'rgba(120,200,255,0)'); ctx.fillStyle = gl; ctx.fillRect(-200, fy - 1800, 1500, 1400);
+  tooth(ctx, 170, fy - 1110, 110, -.1); text(ctx, 'EMERGENCY', 600, fy - 1130, 70, '#ffffff'); text(ctx, 'DENTIST', 600, fy - 1060, 62, '#9fe0ff');
+  rrect(ctx, 60, fy - 960, 960, 960, 10); fillStroke(ctx, '#2a3550', 8);
+  rrect(ctx, 100, fy - 920, 520, 640, 6); ctx.fillStyle = '#fff3c9'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+  for (let i = 0; i < 2; i++) { rrect(ctx, 160 + i * 230, fy - 700, 170, 230, 20); fillStroke(ctx, '#ffffff', 5); circle(ctx, 245 + i * 230, fy - 760, 40); fillStroke(ctx, '#ffffff', 5); }
+  rrect(ctx, 660, fy - 920, 320, 920, 6); fillStroke(ctx, '#bfe6ff', 7); circle(ctx, 700, fy - 450, 14); fillStroke(ctx, '#ffd23a', 4);
+  text(ctx, 'OPEN', 820, fy - 820, 54, '#3fae4f');
+  ctx.fillStyle = '#7b8194'; ctx.fillRect(-1600, fy, 4300, 1600); ctx.fillStyle = '#9aa0b3'; ctx.fillRect(-1600, fy, 4300, 60); line(ctx, -1600, fy, 2700, fy, 6);
+  for (let i = 0; i < 20; i++) { const R = rng(i + 600); sparkle(ctx, -300 + R() * 1700, fy + 120 + R() * 600, 5 + R() * 7, .3 + .3 * Math.sin(t * 2 + i)); }
+}

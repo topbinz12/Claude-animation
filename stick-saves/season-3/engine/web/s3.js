@@ -200,11 +200,11 @@ function bubble3(ctx, x, y, w, h, str, tx, ty, o = {}) {
   ctx.restore();
 }
 // POV arm reaching in from off screen: shoulder (sx, sy) -> hand (hx, hy), sleeve colour = YOU
-function povArm(ctx, sx, sy, hx, hy, w = 34, sleeve = '#2fb3a1', bend = 0) {
+function povArm(ctx, sx, sy, hx, hy, w = 34, sleeve = '#2fb3a1', bend = 0, sl = .55) {
   const mx = (sx + hx) / 2 + bend, my = (sy + hy) / 2;
   ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(mx, my, hx, hy); ctx.lineWidth = w * 1.9; ctx.strokeStyle = INK; ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(mx, my, lerp(sx, hx, .55), lerp(sy, hy, .55)); ctx.lineWidth = w * 1.9 - 12; ctx.strokeStyle = sleeve; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.quadraticCurveTo(mx, my, lerp(sx, hx, sl), lerp(sy, hy, sl)); ctx.lineWidth = w * 1.9 - 12; ctx.strokeStyle = sleeve; ctx.stroke();
   circle(ctx, hx, hy, w * 1.05); ctx.fillStyle = INK; ctx.fill(); ctx.restore();
 }
 // big close-up hand (fist-ish blob) for detail shots

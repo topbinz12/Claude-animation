@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../../engine/web/lib.js"></script><script src="../../../engine/web/chars.js"></script><script src="../../../engine/web/env.js"></script><script src="../../../engine/web/env2.js"></script><script src="../../../engine/web/common.js"></script><script src="../../../engine/web/sets.js"></script><script src="../../../engine/web/s3.js"></script><script src="../../../engine/web/sets3.js"></script><script src="../../../engine/web/cover3.js"></script>
+<script src="words.js"></script><script src="shots.js"></script>
+<script>
+// S3E2 cover: Dad kneeling, hand over his mouth, the tooth glowing on the turf; inset = tooth in a cup of milk
+function toothGlow(ctx, x, y, s) { const g = ctx.createRadialGradient(x, y, 0, x, y, s * 1.8); g.addColorStop(0, 'rgba(255,255,255,.7)'); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.fillRect(x - s * 2, y - s * 2, s * 4, s * 4); tooth(ctx, x, y, s, -.35); sparkle(ctx, x + s * .8, y - s * .7, s * .28, 1); }
+window.COVER = { words: 'TOOTH OUT!', emoji: '🦷', burst: '#e8352e', ty: 330, side: 'right', ix: 860, iy: 1000, ir: 150,
+  scene(ctx) { cage(ctx, { x: 540, y: 760, z: 2.0, r: 0 }, .3); dadKneel(ctx, 420, 1150, 700, .3); toothGlow(ctx, 640, 980, 100); },
+  wideScene(ctx) { cage(ctx, { x: 700, y: 740, z: 1.2, r: 0 }, .3); dadKneel(ctx, 420, 1150, 700, .3); toothGlow(ctx, 600, 900, 90); },
+  inset(ctx, x, y, r) { insetCircle(ctx, x, y, r, (c, R) => { c.scale(R / 200, R / 200); milkCup(c, 0, 150, 300, .72); tooth(c, 30, -40, 80, .45); }, '#2c3478'); } };
+makeCovers();
+</script></body></html>
