@@ -799,3 +799,87 @@ function sachet3(ctx, x, y, s, rot = 0) {
   rrect(ctx, -s / 2, -s * .7, s, s * 1.4, s * .06); ctx.lineWidth = s * .03; ctx.strokeStyle = INK; ctx.stroke();
   ctx.restore();
 }
+// ---- S3E11 tick bite ----
+const SKIN = '#ffe0b8';
+// cartoon tick, top view, head toward +x (rotate with rot); s = body length; t wiggles the legs
+function tick3(ctx, x, y, s, rot = 0, t = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const sd of [-1, 1]) for (let i = 0; i < 4; i++) {
+    const w = Math.sin(t * 8 + i * 1.7 + sd) * s * .02, bx = s * (.22 - i * .1), by = sd * s * .16, kx = bx + s * (.16 - i * .1), ky = by + sd * s * .2, fx = kx + s * (.14 - i * .09) + w, fy = ky + sd * s * .14;
+    ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(kx, ky); ctx.lineTo(fx, fy); ctx.lineWidth = s * .055; ctx.strokeStyle = INK; ctx.stroke();
+  }
+  ellipse(ctx, -s * .08, 0, s * .4, s * .29); fillStroke(ctx, '#7a4430', s * .04);
+  ellipse(ctx, s * .14, 0, s * .17, s * .17); ctx.fillStyle = '#2e1d17'; ctx.fill();
+  rrect(ctx, s * .28, -s * .055, s * .14, s * .11, s * .04); ctx.fillStyle = '#2e1d17'; ctx.fill();
+  ellipse(ctx, -s * .18, -s * .1, s * .12, s * .05, -.3); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fill();
+  ctx.restore();
+}
+// zoomed skin (lens / tile background)
+function skinPatch(ctx, x, y, w, h, seed = 7) {
+  ctx.fillStyle = SKIN; ctx.fillRect(x - w / 2, y - h / 2, w, h); const R = rng(seed);
+  for (let i = 0; i < 9; i++) { const px = x - w / 2 + R() * w, py = y - h / 2 + R() * h, a = -.9 + R() * .4; line(ctx, px, py, px + Math.cos(a) * w * .07, py + Math.sin(a) * w * .07, Math.max(2, w * .008), 'rgba(120,80,50,.45)'); }
+}
+// magnifying glass: inner(ctx) is drawn clipped inside the lens; ha = handle angle
+function lens3(ctx, x, y, r, inner, ha = .8) {
+  ctx.save(); const c = Math.cos(ha), s = Math.sin(ha);
+  line(ctx, x + c * r * 1.02, y + s * r * 1.02, x + c * r * 1.75, y + s * r * 1.75, r * .24, INK); line(ctx, x + c * r * 1.08, y + s * r * 1.08, x + c * r * 1.7, y + s * r * 1.7, r * .14, '#8a5a3a');
+  ctx.save(); circle(ctx, x, y, r); ctx.clip(); inner(ctx); ctx.restore();
+  circle(ctx, x, y, r); ctx.lineWidth = r * .12; ctx.strokeStyle = INK; ctx.stroke(); circle(ctx, x, y, r * .985); ctx.lineWidth = r * .05; ctx.strokeStyle = '#d9dde3'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x, y, r * .78, -2.5, -1.7); ctx.lineWidth = r * .06; ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.restore();
+}
+// close-up calf, horizontal: rolled trouser on the left, sock on the right. Returns the tick spot in screen space.
+function bigLeg(ctx, x, y, s, rot = 0, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const w = s * .36;
+  rrect(ctx, s * .95, -w * .42, s * .7, w * .84, w * .2); fillStroke(ctx, '#e9e6ef', s * .014);   // sock
+  for (let i = 0; i < 2; i++) { ctx.fillStyle = '#e8352e'; ctx.fillRect(s * (1.02 + i * .1), -w * .41, s * .045, w * .82); }
+  ctx.beginPath(); ctx.moveTo(-s * .5, -w * .52); ctx.bezierCurveTo(s * .2, -w * .56, s * .7, -w * .44, s * 1.0, -w * .4); ctx.lineTo(s * 1.0, w * .4); ctx.bezierCurveTo(s * .6, w * .46, s * .2, w * .7, -s * .5, w * .55); ctx.closePath(); fillStroke(ctx, SKIN, s * .016);
+  const R = rng(5); for (let i = 0; i < 12; i++) { const px = -s * .4 + R() * s * 1.3, py = (R() - .5) * w * .8; line(ctx, px, py, px + s * .03, py - s * .012, s * .005, 'rgba(120,80,50,.35)'); }
+  rrect(ctx, -s * .75, -w * .66, s * .42, w * 1.32, w * .22); fillStroke(ctx, o.trouser || '#6d7486', s * .016);   // rolled trouser
+  line(ctx, -s * .44, -w * .6, -s * .44, w * .6, s * .01, 'rgba(0,0,0,.25)');
+  const tx = s * .42, ty = -w * .08;
+  if (o.wet > 0) { ctx.save(); ctx.globalAlpha = clamp(o.wet); for (let i = 0; i < 8; i++) { const R2 = rng(i + 60); ellipse(ctx, s * (.05 + R2() * .8), (R2() - .5) * w * .7, s * .022, s * .013); ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.fill(); } ctx.restore(); }
+  if (o.bite > 0) { circle(ctx, tx, ty, s * .012); ctx.fillStyle = `rgba(230,110,110,${o.bite})`; ctx.fill(); }
+  if ((o.tick == null ? 1 : o.tick) > 0) tick3(ctx, tx, ty, s * .09, -.3, o.t || 0);
+  ctx.restore();
+  return [x + Math.cos(rot) * tx - Math.sin(rot) * ty, y + Math.sin(rot) * tx + Math.cos(rot) * ty];
+}
+// fine-tipped tweezers, tips at (x, y), pointing along rot; open 0..1
+function tweezers3(ctx, x, y, s, rot = 0, open = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; const o = open * s * .05;
+  for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(-s, sd * s * .025); ctx.lineTo(-s * .4, sd * (s * .06 + o)); ctx.lineTo(0, sd * (o * .5 + s * .004));
+    ctx.lineWidth = s * .05; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = s * .03; ctx.strokeStyle = '#cfd8e3'; ctx.stroke(); }
+  for (const sd of [-1, 1]) for (let i = 0; i < 3; i++) line(ctx, -s * (.62 - i * .05), sd * s * .055, -s * (.62 - i * .05), sd * s * .07, s * .008, 'rgba(0,0,0,.35)');
+  circle(ctx, -s, 0, s * .04); fillStroke(ctx, '#cfd8e3', s * .014);
+  ctx.restore();
+}
+// tick removal tool: plastic hook with a V-notch at the tip (toward +x)
+function tickTool3(ctx, x, y, s, rot = 0, col = '#3fae4f') {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.beginPath(); ctx.moveTo(-s, -s * .09); ctx.lineTo(-s * .25, -s * .08); ctx.quadraticCurveTo(-s * .02, -s * .08, s * .02, -s * .16); ctx.lineTo(s * .1, -s * .12); ctx.lineTo(-s * .02, s * .0); ctx.lineTo(s * .1, s * .12); ctx.lineTo(s * .02, s * .16); ctx.quadraticCurveTo(-s * .02, s * .08, -s * .25, s * .08); ctx.lineTo(-s, s * .09); ctx.quadraticCurveTo(-s * 1.08, 0, -s, -s * .09); ctx.closePath();
+  fillStroke(ctx, col, s * .03); circle(ctx, -s * .82, 0, s * .035); ctx.fillStyle = INK; ctx.fill();
+  ctx.restore();
+}
+// kitchen chair, side view, facing +x (back post on the left); seat top at gy - h
+function chair3(ctx, x, gy, h, col = '#b07a4a') {
+  const w = h * .9; line(ctx, x - w * .42, gy - h, x - w * .46, gy, h * .1); line(ctx, x + w * .42, gy - h, x + w * .46, gy, h * .1);
+  line(ctx, x - w * .42, gy - h, x - w * .46, gy, h * .06, col); line(ctx, x + w * .42, gy - h, x + w * .46, gy, h * .06, col);
+  rrect(ctx, x - w * .55, gy - h * 2.3, h * .16, h * 1.38, h * .06); fillStroke(ctx, col, h * .04);
+  for (let i = 0; i < 2; i++) { rrect(ctx, x - w * .55, gy - h * (2.1 - i * .4), h * .16, h * .12, 4); fillStroke(ctx, '#8a5a3a', h * .03); }
+  rrect(ctx, x - w * .55, gy - h - h * .12, w * 1.1, h * .14, h * .05); fillStroke(ctx, col, h * .04);
+}
+// pair of muddy wellies, side view, gy = floor
+function boots3(ctx, x, gy, s, col = '#3f6b3a') {
+  for (let i = 0; i < 2; i++) { const bx = x + i * s * .55;
+    ctx.beginPath(); ctx.moveTo(bx - s * .18, gy - s); ctx.lineTo(bx + s * .14, gy - s); ctx.lineTo(bx + s * .14, gy - s * .3); ctx.quadraticCurveTo(bx + s * .5, gy - s * .28, bx + s * .5, gy - s * .05); ctx.lineTo(bx + s * .5, gy); ctx.lineTo(bx - s * .2, gy); ctx.closePath(); fillStroke(ctx, col, s * .05);
+    ctx.save(); ctx.clip(); ctx.fillStyle = '#7a5434'; ctx.fillRect(bx - s * .3, gy - s * .16, s, s * .2); for (let j = 0; j < 4; j++) { circle(ctx, bx - s * .12 + j * s * .17, gy - s * (.2 + (j % 2) * .08), s * .045); ctx.fill(); } ctx.restore();
+    rrect(ctx, bx - s * .2, gy - s * 1.02, s * .36, s * .08, s * .03); fillStroke(ctx, '#2e4f2a', s * .03); }
+}
+// round rash on a skin tile (no blood, just a pink ring)
+function rashIcon(ctx, s) { ctx.save(); rrect(ctx, -s * .38, -s * .38, s * .76, s * .76, s * .18); ctx.clip(); skinPatch(ctx, 0, 0, s * .76, s * .76, 3); circle(ctx, 0, 0, s * .22); ctx.lineWidth = s * .07; ctx.strokeStyle = 'rgba(235,90,90,.75)'; ctx.stroke(); circle(ctx, 0, 0, s * .05); ctx.fillStyle = 'rgba(235,90,90,.6)'; ctx.fill(); ctx.restore(); }
+// three calendar pages fanned out, numbered 1-3
+function months3(ctx, x, y, s, lt) {
+  for (let i = 0; i < 3; i++) { const p = popIn(lt, i * .18, .25); if (p <= 0) continue; ctx.save(); ctx.translate(x + (i - 1) * s * .62, y + Math.abs(i - 1) * s * .06); ctx.rotate((i - 1) * .12); ctx.scale(p, p); ctx.globalAlpha = clamp(p);
+    rrect(ctx, -s * .3, -s * .36, s * .6, s * .72, s * .06); fillStroke(ctx, '#ffffff', s * .025); rrect(ctx, -s * .3, -s * .36, s * .6, s * .18, s * .06); fillStroke(ctx, '#e8352e', s * .025);
+    text(ctx, 'MONTH', 0, -s * .27, s * .085, '#ffffff'); text(ctx, String(i + 1), 0, s * .1, s * .3, INK); ctx.restore(); }
+}
