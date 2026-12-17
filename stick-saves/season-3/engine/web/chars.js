@@ -39,7 +39,11 @@ function drawStick(ctx, o) {
   }
   // torso (bean)
   const tw = .25, tTop = -.62, tBot = -.27;
-  const torso = () => { ctx.beginPath(); ctx.roundRect(-tw / 2, tTop, tw, tBot - tTop, [.1, .1, .12, .12]); };
+  // o.sqSh = 'L' | 'R': that shoulder squared off and dropped (dislocated shoulder, cartoon), its arm hangs from lower down
+  const sq = o.sqSh === 'L' ? -1 : o.sqSh === 'R' ? 1 : 0;
+  const torso = () => { ctx.beginPath(); if (!sq) { ctx.roundRect(-tw / 2, tTop, tw, tBot - tTop, [.1, .1, .12, .12]); return; }
+    const P = [[-tw / 2, tBot, .12], [-tw / 2 - (sq < 0 ? .015 : 0), tTop + (sq < 0 ? .05 : 0), sq < 0 ? .012 : .1], [tw / 2 + (sq > 0 ? .015 : 0), tTop + (sq > 0 ? .05 : 0), sq > 0 ? .012 : .1], [tw / 2, tBot, .12]];
+    ctx.moveTo(-tw / 2, (tTop + tBot) / 2); for (let i = 1; i <= 4; i++) { const a = P[i % 4], b = P[(i + 1) % 4]; ctx.arcTo(a[0], a[1], b[0], b[1], a[2]); } ctx.closePath(); };
   const cols = o.cols || PAL.red;
   if (sil) { torso(); ctx.fillStyle = sil; ctx.fill(); }
   else {
@@ -60,10 +64,10 @@ function drawStick(ctx, o) {
   const handP = {};
   for (const [k, side] of [['L', -1], ['R', 1]]) {
     const al = o.armLen || 1;
-    let a1, a2;
-    if (arms[k].ik) [a1, a2] = ik(side, side * .1, shY, arms[k].ik[0], arms[k].ik[1], .14 * al, .13 * al, arms[k].bend || 1);
+    let a1, a2; const dz = sq === side, sx0 = side * (dz ? .135 : .1), sy0 = shY + (dz ? .06 : 0);
+    if (arms[k].ik) [a1, a2] = ik(side, sx0, sy0, arms[k].ik[0], arms[k].ik[1], .14 * al, .13 * al, arms[k].bend || 1);
     else [a1, a2] = arms[k];
-    const p = limbPts(side * .1, shY, side, a1, a2, .14 * al, .13 * al); handP[k] = p;
+    const p = limbPts(sx0, sy0, side, a1, a2, .14 * al, .13 * al); handP[k] = p;
     if (o.propBehind) o.propBehind(ctx, k, p[2], p[3], side);
     ctx.beginPath(); ctx.moveTo(...p[0]); ctx.lineTo(...p[1]); ctx.lineTo(...p[2]);
     ctx.lineWidth = limbW; ctx.strokeStyle = ink; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke();

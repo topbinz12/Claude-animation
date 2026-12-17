@@ -647,3 +647,84 @@ function bubbles3(ctx, x, y, r, t, n = 14, a = 1, seed = 3) {
     circle(ctx, x + Math.cos(an) * d + wob - rr * .3, y + Math.sin(an) * d * .6 - rr * .3, rr * .25); ctx.fillStyle = '#ffffff'; ctx.fill(); }
   ctx.restore();
 }
+
+// ===== E9: outdoor Christmas ice rink at dusk (town roofs, market huts, big tree, fairy lights, skaters, white boards) =====
+function marketHut(ctx, x, gy, col) {   // x = centre, gy = ground
+  const w = 420, h = 300;
+  const gl = ctx.createRadialGradient(x, gy - h + 140, 0, x, gy - h + 140, 340); gl.addColorStop(0, 'rgba(255,210,120,.4)'); gl.addColorStop(1, 'rgba(255,210,120,0)'); ctx.fillStyle = gl; ctx.fillRect(x - 340, gy - h - 200, 680, 540);
+  rrect(ctx, x - w / 2, gy - h, w, h, 6); fillStroke(ctx, '#8a5a3a', 6);
+  for (let i = 1; i < 6; i++) line(ctx, x - w / 2, gy - h + i * 50, x + w / 2, gy - h + i * 50, 3, 'rgba(0,0,0,.15)');
+  rrect(ctx, x - w / 2 + 40, gy - h + 70, w - 80, 140, 6); ctx.fillStyle = '#ffd98a'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();   // lit counter
+  path(ctx, [[x - w / 2 - 50, gy - h + 14], [x, gy - h - 150], [x + w / 2 + 50, gy - h + 14]]); fillStroke(ctx, '#6b4430', 6);
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - w / 2 - 44, gy - h + 6); ctx.lineTo(x, gy - h - 142); ctx.lineTo(x + w / 2 + 44, gy - h + 6); ctx.lineWidth = 26; ctx.strokeStyle = '#f4f8ff'; ctx.stroke(); ctx.restore();   // snow on the roof
+  for (let i = 0; i < 7; i++) { ctx.fillStyle = i % 2 ? '#ffffff' : col; ctx.fillRect(x - w / 2 - 20 + i * (w + 40) / 7, gy - h + 14, (w + 40) / 7 + 1, 46); }   // striped awning
+  rrect(ctx, x - w / 2 - 20, gy - h + 14, w + 40, 46, 4); ctx.lineWidth = 5; ctx.strokeStyle = INK; ctx.stroke();
+}
+function drawRink(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1000; applyCam(ctx, cam, .2);
+  const g = ctx.createLinearGradient(0, -1400, 0, fy); g.addColorStop(0, '#0d1540'); g.addColorStop(.65, '#2a3c8c'); g.addColorStop(1, '#6f63b8'); ctx.fillStyle = g; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  for (let i = 0; i < 46; i++) { const R = rng(i + 900); circle(ctx, -1400 + R() * 3900, -1300 + R() * 1500, 2 + R() * 3.5); ctx.fillStyle = `rgba(255,255,255,${.3 + .4 * R()})`; ctx.fill(); }   // still stars (no twinkle)
+  applyCam(ctx, cam, .4);   // town roofs, warm windows
+  for (let i = 0; i < 10; i++) { const R = rng(i + 950), x = -1500 + i * 420, h = 620 + R() * 420, w = 380;
+    rrect(ctx, x, fy - h, w, h + 400, 4); ctx.fillStyle = ['#262c66', '#30377a', '#372f6c'][i % 3]; ctx.fill();
+    path(ctx, [[x - 24, fy - h + 2], [x + w / 2, fy - h - 140], [x + w + 24, fy - h + 2]]); ctx.fillStyle = '#20245a'; ctx.fill();
+    ctx.save(); ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - 20, fy - h); ctx.lineTo(x + w / 2, fy - h - 136); ctx.lineTo(x + w + 20, fy - h); ctx.lineWidth = 22; ctx.strokeStyle = '#e9efff'; ctx.stroke(); ctx.restore();
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) { rrect(ctx, x + 45 + c * 110, fy - h + 70 + r * 150, 70, 92, 8); ctx.fillStyle = R() > .35 ? '#ffd98a' : '#1c2150'; ctx.fill(); } }
+  applyCam(ctx, cam, .6);   // Christmas market + the big tree
+  xmasTree(ctx, o.treeX || 1300, fy - 40, 1050, t);
+  marketHut(ctx, -350, fy - 40, '#e8352e'); marketHut(ctx, 300, fy - 40, '#2fb3a1'); marketHut(ctx, 2050, fy - 40, '#ffd23a');
+  applyCam(ctx, cam, .75);
+  for (let i = 0; i < 6; i++) fairyLights(ctx, -1100 + i * 650, fy - 980 + (i % 2) * 50, -450 + i * 650, fy - 960 - (i % 2) * 40, 70, 10, t, i);
+  applyCam(ctx, cam, 1);
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(-1600, fy - 170, 4300, 170);   // far boards
+  for (let x = -1600; x < 2700; x += 320) line(ctx, x, fy - 165, x, fy, 4, 'rgba(40,60,110,.22)');
+  for (let i = 0; i < 7; i++) text(ctx, '❄', -1040 + i * 640, fy - 80, 70, '#9fd3ff', null, 0, 'Poppins', 400);
+  rrect(ctx, -1600, fy - 186, 4300, 30, 10); fillStroke(ctx, '#5fb6ff', 5);   // blue cap rail
+  const ig = ctx.createLinearGradient(0, fy, 0, fy + 1400); ig.addColorStop(0, '#cfe4fa'); ig.addColorStop(1, '#f3f9ff'); ctx.fillStyle = ig; ctx.fillRect(-1600, fy, 4300, 2400);   // ice
+  line(ctx, -1600, fy, 2700, fy, 5, 'rgba(40,60,110,.35)');
+  ctx.save(); ctx.globalCompositeOperation = 'multiply'; for (let i = 0; i < 9; i++) { const R = rng(i + 970), x = -700 + i * 360 + R() * 100, c = ['255,226,140', '255,170,210', '150,215,255', '255,190,140'][i % 4];
+    const lg = ctx.createLinearGradient(0, fy, 0, fy + 650); lg.addColorStop(0, `rgba(${c},.8)`); lg.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = lg; ctx.fillRect(x - 28, fy, 56, 650); } ctx.restore();   // light reflections
+  ctx.save(); ctx.lineCap = 'round'; for (let i = 0; i < 16; i++) { const R = rng(i + 990), x = -900 + R() * 3000, y = fy + 120 + R() * 1000, w = 200 + R() * 500;
+    ctx.beginPath(); ctx.ellipse(x, y, w, w * .12, 0, Math.PI * (1.1 + R() * .2), Math.PI * (1.6 + R() * .3)); ctx.lineWidth = 3 + R() * 3; ctx.strokeStyle = `rgba(255,255,255,${.5 + R() * .4})`; ctx.stroke(); } ctx.restore();   // skate marks
+  if (o.skaters !== false) for (let i = 0; i < 7; i++) { const R = rng(i + 1010), sp = (R() > .5 ? 1 : -1) * (90 + R() * 80), x = ((R() * 3200 + t * sp) % 3200 + 3200) % 3200 - 1100, w = Math.sin(t * 2 + i) * .1;
+    drawStick(ctx, { x, y: fy + 50 + R() * 70, s: 330 + R() * 60, t, sil: ['#5fb6ff', '#ff5fa8', '#ffd23a', '#7dd88a', '#ff8a3d', '#b48aff', '#5fd3ff'][i] + '77', shadow: false, flip: sp < 0 ? -1 : 1, lean: .12,
+      legs: walkLegs(t * .55 + i, 5, .5), arms: { L: [1.1 + w, -.3], R: [1.1 - w, -.3] } }); }
+}
+// ice skates on a stick figure's feet (me = its drawStick options). rot tilts the boots (sitting: toes up)
+function skates3(ctx, me, rot = 0, col = '#ffffff') {
+  const s = me.s, f = me.flip || 1, a = me.lean || 0, legs = me.legs || { L: [.12, -.05], R: [.12, -.05] };
+  for (const [k, side] of [['L', -1], ['R', 1]]) {
+    const p = limbPts(side * .055, -.3, side, legs[k][0], legs[k][1], .155, .155)[2], px = p[0] + side * .022, py = p[1] + (me.bob || 0);
+    ctx.save(); ctx.translate(me.x + s * f * (px * Math.cos(a) - py * Math.sin(a)), me.y + s * (px * Math.sin(a) + py * Math.cos(a))); ctx.scale(f * s / 600, s / 600); ctx.rotate(a + rot);
+    rrect(ctx, -32, -40, 64, 46, 14); fillStroke(ctx, col, 5);
+    line(ctx, -24, 6, -24, 17, 5); line(ctx, 26, 6, 26, 17, 5); line(ctx, -36, 18, 42, 18, 8, INK); line(ctx, -34, 18, 40, 18, 4, '#d8dee8');
+    ctx.restore(); }
+}
+// movie clapperboard (screen space): l1 small chalk line, l2 big. The clapper snaps shut at lt = .25
+function clapper3(ctx, x, y, w, lt, l1, l2, o = {}) {
+  const p = popIn(lt, 0, .3); if (p <= 0) return; const ang = lerp(-.45, 0, easeIn(clamp((lt - .05) / .2))), h = w * .62, bh = w * .14;
+  ctx.save(); scr(ctx); ctx.translate(x, y); ctx.rotate(o.rot != null ? o.rot : -.05); ctx.scale(p, p); ctx.globalAlpha = clamp(p);
+  const bar = yy => { ctx.save(); rrect(ctx, -w / 2, yy, w, bh, 8); ctx.clip(); ctx.fillStyle = '#ffffff'; ctx.fillRect(-w / 2, yy, w, bh); ctx.fillStyle = '#2b2730';
+    for (let i = -1; i < 7; i++) { path(ctx, [[-w / 2 + i * w / 6, yy + bh], [-w / 2 + i * w / 6 + w / 12, yy + bh], [-w / 2 + (i + 1) * w / 6 + w / 12, yy], [-w / 2 + (i + 1) * w / 6, yy]]); ctx.fill(); }
+    ctx.restore(); rrect(ctx, -w / 2, yy, w, bh, 8); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); };
+  ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10; rrect(ctx, -w / 2, -h / 2, w, h, 18); ctx.fillStyle = '#2b2730'; ctx.fill(); ctx.shadowColor = 'transparent';
+  rrect(ctx, -w / 2, -h / 2, w, h, 18); fillStroke(ctx, null, 8); bar(-h / 2 - bh);
+  ctx.save(); ctx.translate(-w / 2, -h / 2 - bh); ctx.rotate(ang); ctx.translate(w / 2, h / 2 + bh); bar(-h / 2 - bh * 2 - 4); ctx.restore();
+  line(ctx, -w / 2 + 30, -h * .06, w / 2 - 30, -h * .06, 4, 'rgba(255,255,255,.45)');
+  text(ctx, l1, 0, -h * .27, fitSize(ctx, l1, w * .075, w * .8), '#d8d8e6');
+  text(ctx, l2, 0, h * .2, fitSize(ctx, l2, w * .15, w * .86), '#ffffff');
+  ctx.restore();
+}
+// X-ray lightbox (screen space) with a cartoon shoulder: ball on the upper arm + cup. k: 0 out of place .. 1 back in
+function xray3(ctx, x, y, w, k) {
+  const h = w * 1.05, bone = 'rgba(235,248,255,.92)';
+  ctx.save(); scr(ctx); ctx.translate(x, y);
+  ctx.shadowColor = 'rgba(80,170,255,.7)'; ctx.shadowBlur = 70; rrect(ctx, -w / 2, -h / 2, w, h, 26); ctx.fillStyle = '#0e2a4f'; ctx.fill(); ctx.shadowColor = 'transparent';
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, w * .7); g.addColorStop(0, 'rgba(120,200,255,.45)'); g.addColorStop(1, 'rgba(120,200,255,.05)'); ctx.fillStyle = g; rrect(ctx, -w / 2, -h / 2, w, h, 26); ctx.fill();
+  rrect(ctx, -w / 2, -h / 2, w, h, 26); fillStroke(ctx, null, 10); rrect(ctx, -w / 2 + 18, -h / 2 + 18, w - 36, h - 36, 14); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(200,235,255,.5)'; ctx.stroke();
+  ctx.lineCap = 'round'; line(ctx, -w * .4, -h * .32, w * .14, -h * .24, w * .07, bone);
+  ctx.beginPath(); ctx.arc(w * .14, -h * .06, w * .14, -Math.PI * .42, Math.PI * .5); ctx.lineWidth = w * .055; ctx.strokeStyle = bone; ctx.stroke();
+  const bx = lerp(-w * .06, w * .11, k), by = lerp(h * .14, -h * .06, k);
+  line(ctx, bx - w * .01, by + w * .05, bx - w * .08, h * .46, w * .13, bone); circle(ctx, bx, by, w * .1); ctx.fillStyle = bone; ctx.fill();
+  ctx.restore();
+}

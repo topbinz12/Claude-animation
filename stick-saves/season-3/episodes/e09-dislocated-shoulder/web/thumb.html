@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../../engine/web/lib.js"></script><script src="../../../engine/web/chars.js"></script><script src="../../../engine/web/env.js"></script><script src="../../../engine/web/env2.js"></script><script src="../../../engine/web/common.js"></script><script src="../../../engine/web/sets.js"></script><script src="../../../engine/web/s3.js"></script><script src="../../../engine/web/sets3.js"></script><script src="../../../engine/web/cover3.js"></script>
+<script src="words.js"></script><script src="shots.js"></script>
+<script>
+function coverShot(ctx, cam) { rink(ctx, cam, .3); friend(ctx, .3, { reach: .55 }); mom(ctx, .3, { pain: 1 }); }
+window.COVER = { words: 'POP\nIT?!', emoji: '⛸️', burst: '#e8352e', ty: 330, side: 'right',
+  scene(ctx) { coverShot(ctx, { x: 470, y: 1073, z: 1.95, r: 0 }); },
+  wideScene(ctx) { coverShot(ctx, { x: 790, y: 1087, z: .95, r: 0 }); } };
+makeCovers();
+</script></body></html>
