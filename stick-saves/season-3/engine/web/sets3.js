@@ -1126,3 +1126,160 @@ function gauge3(ctx, x, y, r, k) {
   text(ctx, 'HOT', r * .78, r * .25, r * .22, '#e8352e'); text(ctx, 'COLD', -r * .74, r * .25, r * .2, '#2f7fe0');
   ctx.restore();
 }
+
+// ===== E15: heath trail on a sunny winter day, adder =====
+// silver birch: bare branches + white trunk with dark marks
+function birch3(ctx, x, gy, h, seed = 1) {
+  bareTree(ctx, x, gy, h, seed, '#6e6170');
+  rrect(ctx, x - h * .025, gy - h * .5, h * .05, h * .5, h * .02); fillStroke(ctx, '#f6f3ee', 5);
+  for (let i = 0; i < 5; i++) { const R = rng(seed * 7 + i); line(ctx, x - h * .02, gy - h * (.08 + R() * .4), x + h * (.0 + R() * .02), gy - h * (.08 + R() * .4), 5, '#3a3038'); }
+}
+// heather clump (purple, pink flower dots) or gorse (green, yellow flowers): a bumpy mound, x,y = base centre, s = width
+function heathClump(ctx, x, y, s, gorse = false, seed = 1) {
+  const R = rng(seed), col = gorse ? '#4f7a3a' : '#b78fd8', dk = gorse ? '#3c5f2c' : '#7d5a9c';
+  ctx.beginPath(); ctx.moveTo(x - s / 2, y);
+  for (let i = 0; i < 5; i++) { const x0 = x - s / 2 + i * s / 5, x1 = x0 + s / 5, hh = s * (.28 + R() * .16) * (1 - Math.abs(i - 2) * .18); ctx.bezierCurveTo(x0, y - hh, x1, y - hh, x1, y - (i < 4 ? hh * .45 : 0)); }
+  ctx.closePath(); fillStroke(ctx, col, 5);
+  for (let i = 0; i < 9; i++) { circle(ctx, x - s * .38 + R() * s * .76, y - s * (.06 + R() * .22), s * .022 + 1.5); ctx.fillStyle = gorse ? '#ffd23a' : (i % 2 ? '#e7a6d8' : dk); ctx.fill(); }
+}
+// grey boulder: x = centre, gy = ground, w, h
+function rock3(ctx, x, gy, w, h) {
+  ctx.beginPath(); ctx.moveTo(x - w / 2, gy); ctx.bezierCurveTo(x - w / 2, gy - h * .7, x - w * .3, gy - h, x, gy - h); ctx.bezierCurveTo(x + w * .32, gy - h, x + w / 2, gy - h * .6, x + w / 2, gy); ctx.closePath(); fillStroke(ctx, '#a7a2ad', 7);
+  ctx.beginPath(); ctx.moveTo(x - w * .3, gy - h * .78); ctx.quadraticCurveTo(x - w * .05, gy - h * .95, x + w * .18, gy - h * .85); ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.stroke();
+  ellipse(ctx, x, gy, w * .55, 14); ctx.fillStyle = 'rgba(40,30,60,.18)'; ctx.fill();
+}
+// heath: pale winter sky, low sun, purple heather hills, birches, heather + gorse clumps, a sandy trail winding down to the frame bottom. fy = ground line
+function drawHeath(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1250; applyCam(ctx, cam, .25);
+  const g = ctx.createLinearGradient(0, -800, 0, fy); g.addColorStop(0, '#8ec3ef'); g.addColorStop(.72, '#f4e4cc'); g.addColorStop(1, '#ffd79a'); ctx.fillStyle = g; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  drawSun(ctx, o.sunX == null ? 1200 : o.sunX, fy - 430, 90, t, .8);
+  applyCam(ctx, cam, .45);
+  for (const [cx, w, h, col] of [[-500, 1900, 300, '#b29ccd'], [1350, 2300, 360, '#a18ac2']]) { ctx.beginPath(); ctx.ellipse(cx, fy - 20, w / 2, h, 0, Math.PI, 0); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); }
+  for (let i = 0; i < 70; i++) { const R = rng(i + 1500); circle(ctx, -1400 + R() * 3900, fy - 30 - R() * 240, 4 + R() * 5); ctx.fillStyle = 'rgba(110,70,140,.3)'; ctx.fill(); }
+  applyCam(ctx, cam, .7);
+  for (const [bx, h, sd] of [[-640, 640, 21], [-430, 520, 22], [1700, 700, 23], [1930, 560, 24]]) birch3(ctx, bx, fy + 10, h, sd);
+  applyCam(ctx, cam, 1);
+  ctx.fillStyle = '#8f6daa'; ctx.fillRect(-1800, fy, 4800, 2600); line(ctx, -1800, fy, 3000, fy, 5, 'rgba(0,0,0,.2)');
+  for (let i = 0; i < 70; i++) { const R = rng(i + 1600), y = fy + 20 + R() * 1150; heathClump(ctx, -900 + R() * 2700, y, 70 + (y - fy) * .3, R() > .78, i + 1700); }
+  ctx.beginPath(); ctx.moveTo(570, fy); ctx.lineTo(680, fy); ctx.quadraticCurveTo(900, fy + 500, 1250, 2700); ctx.lineTo(-50, 2700); ctx.quadraticCurveTo(470, fy + 500, 570, fy); ctx.closePath(); fillStroke(ctx, '#ead5a6', 6);
+  ctx.save(); ctx.clip(); for (let i = 0; i < 30; i++) { const R = rng(i + 1800); ellipse(ctx, -300 + R() * 1900, fy + 40 + R() * 1500, 5 + R() * 7, 3 + R() * 4); ctx.fillStyle = 'rgba(150,120,80,.35)'; ctx.fill(); } ctx.restore();
+  for (let i = 0; i < 14; i++) { const R = rng(i + 1900); sparkle(ctx, -800 + R() * 2800, fy + 60 + R() * 900, 4 + R() * 6, .3 + .25 * Math.sin(t * 2 + i)); }
+}
+// cartoon adder (grey-brown, dark zigzag), slithering on the ground. Head at (x, y), o.dir 1 = heading right / -1 left, s = length.
+// o: { lift (head up, world units), tongue 0..1, speed (wave phase speed), col }
+function snake3(ctx, x, y, s, t, o = {}) {
+  const dir = o.dir || 1, N = 28, w0 = s * (o.w || .075), P = [];
+  for (let i = 0; i <= N; i++) { const u = i / N, amp = s * .05 * Math.min(1, u * 3); P.push([x - dir * u * s, y + Math.sin(u * 13 - t * (o.speed || 7)) * amp * .55 - (o.lift || 0) * Math.max(0, 1 - u * 5)]); }
+  const wid = i => w0 * (i < 3 ? .8 + i * .07 : 1 - (i - 3) / (N - 3) * .92);
+  ctx.save(); ctx.lineCap = 'round';
+  ellipse(ctx, x - dir * s * .5, y + w0 * .7, s * .5, w0 * .5); ctx.fillStyle = 'rgba(50,30,60,.18)'; ctx.fill();
+  for (let pass = 0; pass < 2; pass++) for (let i = N - 1; i >= 0; i--) { ctx.beginPath(); ctx.moveTo(...P[i + 1]); ctx.lineTo(...P[i]); ctx.lineWidth = wid(i) + (pass ? 0 : 12); ctx.strokeStyle = pass ? (o.col || '#c4ae8a') : INK; ctx.stroke(); }
+  ctx.beginPath(); for (let i = 2; i < N - 2; i++) { const [ax, ay] = P[i], [bx, by] = P[i + 1], a = Math.atan2(by - ay, bx - ax) + Math.PI / 2, k = (i % 2 ? 1 : -1) * wid(i) * .3; const px = ax + Math.cos(a) * k, py = ay + Math.sin(a) * k; i === 2 ? ctx.moveTo(px, py) : ctx.lineTo(px, py); }
+  ctx.lineWidth = w0 * .2; ctx.lineJoin = 'miter'; ctx.strokeStyle = '#3b2b25'; ctx.stroke();
+  const a = Math.atan2(P[0][1] - P[2][1], P[0][0] - P[2][0]);
+  ctx.translate(P[0][0], P[0][1]); ctx.rotate(a);
+  if (o.tongue > 0) { const L = w0 * (.8 + .9 * o.tongue); ctx.beginPath(); ctx.moveTo(w0 * .9, 0); ctx.lineTo(w0 * .9 + L, 0); ctx.lineTo(w0 * 1.15 + L, -w0 * .22); ctx.moveTo(w0 * .9 + L, 0); ctx.lineTo(w0 * 1.15 + L, w0 * .22); ctx.lineWidth = w0 * .1; ctx.strokeStyle = '#e8352e'; ctx.stroke(); }
+  ellipse(ctx, w0 * .1, 0, w0 * 1.05, w0 * .72); fillStroke(ctx, o.col || '#c4ae8a', 6);
+  ctx.beginPath(); ctx.moveTo(-w0 * .6, -w0 * .22); ctx.lineTo(-w0 * .2, 0); ctx.lineTo(-w0 * .6, w0 * .22); ctx.lineWidth = w0 * .09; ctx.lineJoin = 'round'; ctx.strokeStyle = '#3b2b25'; ctx.stroke();   // open V mark on the head
+  for (const sd of [-1, 1]) { circle(ctx, w0 * .45, sd * w0 * .38, w0 * .2); fillStroke(ctx, '#ffffff', 4); ellipse(ctx, w0 * .5, sd * w0 * .38, w0 * .05, w0 * .13); ctx.fillStyle = INK; ctx.fill(); }
+  ctx.restore();
+}
+// blister pack of pills (tile icon). s = tile size
+function pillPack3(ctx, s, col = '#ffffff') {
+  ctx.save(); ctx.rotate(-.12); rrect(ctx, -s * .26, -s * .3, s * .52, s * .6, s * .05); fillStroke(ctx, '#dfe3ea', 6);
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 2; c++) { const px = (c - .5) * s * .22, py = (r - 1) * s * .17; ellipse(ctx, px, py, s * .085, s * .06); ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.stroke(); pill3(ctx, px, py, s * .05, .4, col); }
+  ctx.restore();
+}
+// wrist watch, front view: x,y = face centre, s = strap width
+function watch3(ctx, x, y, s, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  rrect(ctx, -s / 2, -s * .17, s, s * .34, s * .1); fillStroke(ctx, '#3a3f52', 6);
+  circle(ctx, 0, 0, s * .26); fillStroke(ctx, '#d9dde6', 6); circle(ctx, 0, 0, s * .19); fillStroke(ctx, '#ffffff', 3);
+  line(ctx, 0, 0, 0, -s * .13, 4); line(ctx, 0, 0, s * .09, 0, 4);
+  ctx.restore();
+}
+
+// ===== E16: winter-sun holiday beach, jellyfish =====
+// palm tree: curved trunk leaning left, fronds, coconuts. x = base, gy = ground, h = height
+function palmTree3(ctx, x, gy, h, t) {
+  const tx = x - h * .22, ty = gy - h;
+  for (let i = 0; i < 9; i++) { const u = i / 9, u2 = (i + 1) / 9, px = (k) => lerp(x, tx, k) + Math.sin(k * Math.PI) * h * .08, py = k => lerp(gy, ty, k);
+    ctx.beginPath(); ctx.moveTo(px(u), py(u)); ctx.lineTo(px(u2), py(u2)); ctx.lineCap = 'round'; ctx.lineWidth = h * (.075 - u * .03) + 12; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = h * (.075 - u * .03); ctx.strokeStyle = i % 2 ? '#b07a45' : '#9b6838'; ctx.stroke(); }
+  for (let i = 0; i < 7; i++) { const a = -Math.PI / 2 + (i - 3) * .52 + Math.sin(t * 1.5 + i) * .04, L = h * (.42 + (i % 2) * .08);
+    ctx.save(); ctx.translate(tx, ty); ctx.rotate(a);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(L * .5, -L * .22, L, L * .18); ctx.quadraticCurveTo(L * .55, L * .02, 0, 0); ctx.closePath(); fillStroke(ctx, i % 2 ? '#3fae4f' : '#2f9a45', 6);
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.quadraticCurveTo(L * .5, -L * .1, L, L * .18); ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.stroke(); ctx.restore(); }
+  for (const [dx, dy] of [[-18, 26], [20, 30], [2, 44]]) { circle(ctx, tx + dx, ty + dy, h * .035); fillStroke(ctx, '#6b4a2a', 5); }
+}
+// beach: blue sky, sun, turquoise sea with a moving foam line, wet + dry sand, palm tree. fy = where people stand (wet sand by the water)
+function drawBeach(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1250, sea = fy - 70; applyCam(ctx, cam, .25);
+  const g = ctx.createLinearGradient(0, -800, 0, fy - 420); g.addColorStop(0, '#3fb1ec'); g.addColorStop(1, '#c4f0ff'); ctx.fillStyle = g; ctx.fillRect(-2000, -2600, 5000, fy + 2700);
+  drawSun(ctx, o.sunX == null ? 1100 : o.sunX, fy - 1000, 100, t, 1);
+  for (const [cx, cy, r] of [[-300, fy - 900, 70], [420, fy - 1050, 55], [1500, fy - 820, 80]]) { ctx.fillStyle = 'rgba(255,255,255,.9)'; for (const [dx, dy, k] of [[0, 0, 1], [r * .9, r * .2, .75], [-r * .9, r * .25, .7]]) { circle(ctx, cx + dx + t * 6, cy + dy, r * k); ctx.fill(); } }
+  applyCam(ctx, cam, .45);
+  const sg = ctx.createLinearGradient(0, fy - 420, 0, sea); sg.addColorStop(0, '#1597b8'); sg.addColorStop(1, '#4fd0cb'); ctx.fillStyle = sg; ctx.fillRect(-2000, fy - 420, 5000, 600);
+  line(ctx, -2000, fy - 420, 3000, fy - 420, 4, 'rgba(255,255,255,.5)');
+  for (let i = 0; i < 16; i++) { const R = rng(i + 2100), x = -1200 + ((R() * 3600 + t * 30) % 3600), y = fy - 400 + R() * 300; ctx.beginPath(); ctx.arc(x, y, 26 + R() * 20, Math.PI * 1.15, Math.PI * 1.85); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.stroke(); }
+  applyCam(ctx, cam, 1);
+  ctx.fillStyle = '#6fdccf'; ctx.fillRect(-1800, sea - 140, 4800, 160);
+  ctx.fillStyle = '#dcbb78'; ctx.fillRect(-1800, sea, 4800, 2700); ctx.fillStyle = '#f2d592'; ctx.fillRect(-1800, sea + 110, 4800, 2700);
+  ctx.beginPath(); ctx.moveTo(-1800, sea + 110); for (let x = -1800; x <= 3000; x += 60) ctx.lineTo(x, sea + 110 + Math.sin(x * .01) * 10); ctx.lineTo(3000, sea + 140); ctx.lineTo(-1800, sea + 140); ctx.closePath(); ctx.fill();
+  const fo = Math.sin(t * 1.3) * 22;   // foam line washing in and out
+  ctx.beginPath(); ctx.moveTo(-1800, sea - 20); for (let x = -1800; x <= 3000; x += 40) ctx.lineTo(x, sea + fo + Math.sin(x * .03 + t * 2) * 8); ctx.lineTo(3000, sea - 30); ctx.closePath(); ctx.fillStyle = 'rgba(111,220,207,.85)'; ctx.fill();
+  ctx.beginPath(); for (let x = -1800; x <= 3000; x += 40) { const y = sea + fo + Math.sin(x * .03 + t * 2) * 8; x === -1800 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); } ctx.lineWidth = 12; ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineCap = 'round'; ctx.stroke();
+  for (let i = 0; i < 24; i++) { const R = rng(i + 2200); ellipse(ctx, -900 + R() * 2900, sea + 160 + R() * 1100, 6 + R() * 6, 3 + R() * 3); ctx.fillStyle = 'rgba(170,130,70,.35)'; ctx.fill(); }
+  for (let i = 0; i < 5; i++) { const R = rng(i + 2300); text(ctx, i % 2 ? '🐚' : '⭐', -500 + R() * 2000, sea + 260 + R() * 800, 40 + R() * 20, INK, null, 0, 'Poppins', 400); }
+  if (o.palm !== false) palmTree3(ctx, o.palmX == null ? -120 : o.palmX, sea + 60, 1000, t);
+}
+// cartoon moon jellyfish: see-through bell, pink rings, frilly edge, waving tentacles. x,y = middle of the bell's base, s = bell width
+function jelly3(ctx, x, y, s, t, o = {}) {
+  ctx.save(); ctx.translate(x, y + Math.sin(t * 2.2) * s * .05); ctx.globalAlpha = o.a == null ? 1 : o.a;
+  const p = 1 + Math.sin(t * 3) * .05; ctx.lineCap = 'round';
+  for (let i = 0; i < 6; i++) { const x0 = (i - 2.5) * s * .15; ctx.beginPath(); ctx.moveTo(x0, 0); for (let j = 1; j <= 9; j++) ctx.lineTo(x0 + Math.sin(j * .8 + t * 3 + i) * s * .05, j * s * .1); ctx.lineWidth = s * .026; ctx.strokeStyle = 'rgba(170,100,210,.75)'; ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(-s * .5 * p, 0); ctx.bezierCurveTo(-s * .5 * p, -s * .5 / p, s * .5 * p, -s * .5 / p, s * .5 * p, 0);
+  for (let k = 0; k < 6; k++) { const xa = s * .5 * p - k * s * p / 6, xb = xa - s * p / 6; ctx.quadraticCurveTo((xa + xb) / 2, s * .07, xb, 0); }
+  ctx.closePath(); ctx.fillStyle = 'rgba(214,186,255,.78)'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+  for (const [dx, dy] of [[-.13, -.15], [.13, -.15], [-.06, -.26], [.06, -.26]]) { circle(ctx, dx * s, dy * s, s * .06); ctx.lineWidth = s * .022; ctx.strokeStyle = 'rgba(235,110,170,.8)'; ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(-s * .1, -s * .2, s * .22, Math.PI * 1.1, Math.PI * 1.45); ctx.lineWidth = s * .03; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.stroke();
+  ctx.restore();
+}
+// lower-leg close-up (screen space): knee at (x, y), pointing along rot, s = calf length; the foot bends up at the end.
+// o: { shorts, welt 0..1 (red wiggly sting lines), bits 0..1 (see-through tentacle bits on the welt), wet 0..1 }. Returns the welt centre.
+function bigLeg(ctx, x, y, s, rot = 0, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const w = s * .27;
+  ctx.save(); ctx.translate(s * 1.0, 0); ctx.rotate(-.15); rrect(ctx, -w * .45, -w * 1.25, w * .9, w * 1.4, w * .42); fillStroke(ctx, SKIN, s * .016);
+  for (let i = 0; i < 4; i++) { circle(ctx, -w * .3 + i * w * .2, -w * 1.22, w * .11); fillStroke(ctx, SKIN, s * .01); } ctx.restore();   // foot + toes
+  rrect(ctx, -s * .1, -w / 2, s * 1.1, w, w / 2); fillStroke(ctx, SKIN, s * .016);
+  rrect(ctx, -s * .5, -w * .66, s * .44, w * 1.32, w * .3); fillStroke(ctx, o.shorts || '#d0508f', s * .016);
+  const mx = s * .5;
+  if ((o.welt || 0) > 0) { ctx.save(); ctx.globalAlpha = o.welt; ctx.lineCap = 'round';
+    for (const [dy, ph] of [[-w * .18, 0], [w * .02, 1.3], [w * .2, 2.4]]) { ctx.beginPath(); for (let k = 0; k <= 20; k++) { const xx = mx - s * .26 + k * s * .026, yy = dy + Math.sin(k * .9 + ph) * w * .07; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
+      ctx.lineWidth = s * .05; ctx.strokeStyle = 'rgba(255,120,120,.35)'; ctx.stroke(); ctx.lineWidth = s * .018; ctx.strokeStyle = '#e0444f'; ctx.stroke(); }
+    ctx.restore(); }
+  if ((o.bits || 0) > 0) { ctx.save(); ctx.globalAlpha = o.bits; for (const [bx, by, a] of [[-.12, -.05, .3], [.04, .1, -.4], [.16, -.1, .1]]) { ctx.save(); ctx.translate(mx + bx * s, by * s); ctx.rotate(a); ctx.beginPath(); for (let k = 0; k <= 8; k++) { const xx = -s * .07 + k * s * .0175, yy = Math.sin(k * 1.4) * s * .012; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.lineWidth = s * .014; ctx.strokeStyle = 'rgba(160,90,210,.85)'; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore(); } ctx.restore(); }
+  if ((o.wet || 0) > 0) { ctx.save(); ctx.globalAlpha = o.wet; for (let i = 0; i < 8; i++) { const R = rng(i + 77); ellipse(ctx, s * (.05 + R() * .9), (R() - .5) * w * .7, s * .016, s * .011); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill(); } ctx.restore(); }
+  ctx.restore();
+  return { mx: x + Math.cos(rot) * mx, my: y + Math.sin(rot) * mx };
+}
+// bank card (x,y = centre of its leading edge when rot = 0 it lies flat, edge on the right), s = width
+function bankCard3(ctx, x, y, s, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  rrect(ctx, -s, -s * .315, s, s * .63, s * .06); const g = ctx.createLinearGradient(-s, 0, 0, 0); g.addColorStop(0, '#2f6fd0'); g.addColorStop(1, '#6a4fd0'); ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
+  rrect(ctx, -s * .82, -s * .12, s * .16, s * .12, s * .02); fillStroke(ctx, '#ffd23a', 4); line(ctx, -s * .85, s * .14, -s * .3, s * .14, 6, 'rgba(255,255,255,.7)');
+  ctx.restore();
+}
+// tweezers: tips at (x, y), pointing along rot, s = length
+function tweezers3(ctx, x, y, s, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.lineCap = 'round';
+  for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(0, sd * 3); ctx.lineTo(-s * .55, sd * s * .07); ctx.lineTo(-s, sd * s * .02); ctx.lineWidth = s * .06; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = s * .035; ctx.strokeStyle = '#cfd5df'; ctx.stroke(); }
+  ctx.restore();
+}
+// tile icons: cold pack, chest pain (mini figure with a pain burst on the chest), bottle of water
+function coldPackIcon(ctx, s) { ctx.save(); ctx.rotate(-.1); rrect(ctx, -s * .3, -s * .22, s * .6, s * .44, s * .1); fillStroke(ctx, '#7fc4f0', 6); text(ctx, '❄️', 0, s * .02, s * .26, INK, null, 0, 'Poppins', 400); ctx.restore(); }
+function chestIcon(ctx, s, col = '#d0508f') {
+  rrect(ctx, -s * .17, -s * .2, s * .34, s * .46, s * .16); fillStroke(ctx, col, 6);
+  circle(ctx, 0, -s * .3, s * .12); fillStroke(ctx, '#f6f3ee', 6);
+  burst(ctx, 0, -s * .06, s * .11, 9, '#ffd23a'); for (const sd of [-1, 1]) line(ctx, sd * s * .24, -s * .14, sd * s * .32, -s * .2, 6, '#e8352e');
+}
+function bottleIcon(ctx, s) { ctx.save(); ctx.rotate(.08); rrect(ctx, -s * .13, -s * .2, s * .26, s * .5, s * .07); fillStroke(ctx, '#bfe6ff', 6); rrect(ctx, -s * .07, -s * .3, s * .14, s * .1, s * .03); fillStroke(ctx, '#2f7fe0', 5); rrect(ctx, -s * .13, -s * .02, s * .26, s * .14, 4); ctx.fillStyle = '#2f7fe0'; ctx.fill(); ctx.restore(); }

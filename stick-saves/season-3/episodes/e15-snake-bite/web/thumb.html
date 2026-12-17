@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../../engine/web/lib.js"></script><script src="../../../engine/web/chars.js"></script><script src="../../../engine/web/env.js"></script><script src="../../../engine/web/env2.js"></script><script src="../../../engine/web/common.js"></script><script src="../../../engine/web/sets.js"></script><script src="../../../engine/web/s3.js"></script><script src="../../../engine/web/sets3.js"></script><script src="../../../engine/web/cover3.js"></script>
+<script src="words.js"></script><script src="shots.js"></script>
+<script>
+// S3E15 cover: Dad on the rock, scared, holding up his bitten hand; the adder in front of him. Inset = the back of his hand with two small bite dots
+function coverShot(ctx, cam) {
+  heath(ctx, cam, 0); rock(ctx);
+  const d = dad(ctx, 0, { face: Object.assign({}, SCARED, { look: [.55, .45] }) }), hx = DX + .25 * DS, hy = d.y - .55 * DS;
+  shakeLines(ctx, hx, hy, 90, .3, 1); dots(ctx, hx + 4, hy - 4, 5);
+  snake3(ctx, snakeX(0), FY + 6, 700, 0, { tongue: .9, w: .085 });
+}
+window.COVER = { words: 'SNAKE!', emoji: '🐍', burst: '#e8352e', ty: 330, side: 'right', ix: 850, iy: 1580, ir: 175,
+  scene(ctx) { coverShot(ctx, { x: 500, y: 955, z: 1.15, r: 0 }); },
+  wideScene(ctx) { coverShot(ctx, { x: 740, y: 985, z: 1.0, r: 0 }); },
+  inset(ctx, x, y, r) { if (ctx.canvas.width > 1100) return;   // the wide thumb has no room for it
+    insetCircle(ctx, x, y, r, (c, R) => { c.scale(R / 200, R / 200); palm3(c, 0, 40, 150, BLUE, { back: 1, sleeve: 2 }); dots(c, -10, 10, 9); }, '#fff3e0'); } };
+makeCovers();
+</script></body></html>
