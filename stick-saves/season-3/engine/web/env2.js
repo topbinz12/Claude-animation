@@ -200,7 +200,7 @@ function drawPhone(ctx, cx, cy, w, st) {
   rrect(ctx, sx, sy, sw, sh, w * .09); ctx.fillStyle = '#f4f7ff'; ctx.fill();
   rrect(ctx, cx - w * .14, sy + w * .03, w * .28, w * .06, w * .03); ctx.fillStyle = '#23232b'; ctx.fill();
   if (st.mode === 'dial') {
-    text(ctx, st.digits || '', cx, sy + sh * .16, w * .2, INK);
+    text(ctx, st.digits || '', cx, sy + sh * .16, st.digits ? fitSize(ctx, st.digits, w * .2, sw * .9) : w * .2, INK);
     const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'];
     keys.forEach((k, i) => { const kx = cx + ((i % 3) - 1) * w * .26, ky = sy + sh * .33 + Math.floor(i / 4 * 4 / 3 * 0 + i / 3) * sh * .12; const on = st.press === k;
       circle(ctx, kx, ky, w * .1); fillStroke(ctx, on ? '#2f7fe0' : '#e3e8f2', 4); text(ctx, k, kx, ky + 2, w * .085, on ? '#fff' : INK); });
@@ -208,7 +208,7 @@ function drawPhone(ctx, cx, cy, w, st) {
   } else {
     circle(ctx, cx, sy + sh * .2, w * .16); fillStroke(ctx, '#e8352e', 6);
     rrect(ctx, cx - w * .035, sy + sh * .2 - w * .1, w * .07, w * .2, 4); ctx.fillStyle = '#fff'; ctx.fill(); rrect(ctx, cx - w * .1, sy + sh * .2 - w * .035, w * .2, w * .07, 4); ctx.fill();
-    text(ctx, st.digits || '911', cx, sy + sh * .4, w * .2, INK);
+    const nm = st.digits || '911'; text(ctx, nm, cx, sy + sh * .4, fitSize(ctx, nm, w * .2, sw * .9), INK);
     const dots = '.'.repeat(1 + Math.floor(t * 3) % 3);
     text(ctx, 'calling' + dots, cx, sy + sh * .5, w * .075, '#55607a', null, 0, 'Poppins', 700);
     const sp = st.speaker || 0;

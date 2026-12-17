@@ -1,16 +1,16 @@
 {
   "title": "S3E15 snake bite on a hike",
-  "vo_at": 1.0,
+  "vo_at": 1.0, "nooo": [1.0, 1.7],
   "gap": 0.45,
   "tail": 0.15,
   "lines": [
     "A snake just bit Dad. / Most people try to suck the venom out.",
     "Don't. / Don't cut it, / and don't tie anything tight around it.",
-    "Call 999 now, / or get him to A&E.",
+    "Call 911 now, / or get him to the ER.",
     "Help him stay calm, / and keep the bite still.",
-    "Take off any jewellery, / and loosen his sleeve, / in case it swells.",
+    "Take off any jewelry, / and loosen his sleeve, / in case it swells.",
     "Don't go near the snake. / If it's safe, / snap a photo from far away.",
-    "For pain: / paracetamol. / Not ibuprofen, / not aspirin.",
+    "For pain: / acetaminophen. / Not ibuprofen, / not aspirin.",
     {
       "text": "Save this for your next hike, because one day…",
       "pre": 0.15

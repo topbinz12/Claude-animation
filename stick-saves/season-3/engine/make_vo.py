@@ -9,7 +9,7 @@ KD = os.environ.get('KOKORO_DIR', '.')
 VOICE, SPEED, LEAD, TAIL = 'af_heart', 0.92, 0.04, 0.12
 SR, FRAME = 24000, 600  # one predicted duration unit = 600 samples (25 ms)
 # said right, shown right: (caption text, spoken text with misaki phoneme overrides)
-SAY = [('999', 'nine nine nine'), ('111', 'one one one'), ('A&E', '[A](/ˈA/) and [E](/ˈi/)'), ('CO', '[C](/sˈi/) [O](/ˈO/)'),
+SAY = [('911', 'nine one one'), ('ER', '[E](/ˈi/) [R](/ˈɑɹ/)'), ('999', 'nine nine nine'), ('111', 'one one one'), ('A&E', '[A](/ˈA/) and [E](/ˈi/)'), ('CO', '[C](/sˈi/) [O](/ˈO/)'),
        ('GP', '[G](/ʤˈi/) [P](/pˈi/)'), ('5 to 20', 'five to twenty'), ('20', 'twenty'), ('30', 'thirty'), ('5', 'five')]
 import kokoro_onnx
 VOCAB = json.load(open(os.path.join(os.path.dirname(kokoro_onnx.__file__), 'config.json')))['vocab']

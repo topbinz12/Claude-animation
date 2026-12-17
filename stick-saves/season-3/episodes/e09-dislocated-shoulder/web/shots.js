@@ -1,6 +1,6 @@
 // S3E9 Dislocated shoulder. Christmas ice rink at dusk: Mom falls, her left shoulder pops out (drawn squared and dropped, no bone). A friend wants to pop it back. Myth = movie clapperboard "POP IT BACK!".
 // Script follows NHS "Dislocated shoulder". Loop: last shot = Mom skating in and falling, landing on frame 1.
-window.SOURCE = 'NHS';
+window.SOURCE = 'Mayo Clinic · NHS';
 window.HOOK = { l1: 'Mom’s shoulder popped out.', l2: 'Pop it back in?', col: '#e8352e', word: 'POP\nIT?!', emoji: '⛸️', wx: 880, wy: 610, wr: 160, wrot: .1 };
 const FY = 1000, TEND = window.TOTAL, TEAL = '#2fb3a1', MOMX = 560, G = 1390, MS = 620;
 const B = [0, cueIn(0, 'most') - .1, cueIn(1, 'never') - .1, LINE(2) - .12, LINE(3) - .12, LINE(4) - .12, LINE(5) - .12, cueIn(5, 'thats') - .1, cueIn(6, 'cant') - .1,
@@ -157,19 +157,19 @@ window.SHOTS = [
   } },
   // that's A&E. someone else drives
   { start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
-    drawDentist(ctx, camAt(t, 560, 1000, .95, 1.5), t, { floor: 1240, l1: 'A&E', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
+    drawDentist(ctx, camAt(t, 560, 1000, .95, 1.5), t, { floor: 1240, l1: 'ER', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
     const k = easeOut(clamp(lt / 1.6));
     car3(ctx, lerp(-460, 600, k), 1290, 760, t, { col: '#2f7fe0', lights: 1, driver: c => {
       drawStick(c, C(DAD, { x: 140, y: -255 + .765 * 230, s: 230, t, shadow: false, face: CALM, arms: { L: [.9, -.6], R: [.9, -.6] } }));
       const m = C(MOM, { x: 40, y: -250 + .765 * 220, s: 220, t, shadow: false, sqSh: 'L', arms: ARMS.sling, face: Object.assign({ look: [.5, .2] }, WORRY) }); drawStick(c, m); sling(c, m, 1); } });
-    plate(ctx, 'That’s A&E', t - cueIn(5, 'thats') + .1, { y: 520, col: '#ffe3e3' });
+    plate(ctx, 'That’s the ER', t - cueIn(5, 'thats') + .1, { y: 520, col: '#ffe3e3' });
     label(ctx, 'someone else drives', 600, 830, 50, '#2f7fe0', clamp((t - cueIn(6, 'someone')) / .2));
   } },
   // can't get there? call 999
   { start: B[8], end: B[9], tr: 'whip', draw(ctx, lt, t) {
     card(ctx, t, .4); tint(ctx, '#9ac4ff', .25);
     plate(ctx, 'Can’t get there?', lt - .05, { y: 300, col: '#ffe3e3' });
-    phone3(ctx, t - cueIn(6, 'call') + .5, t, '999', { y: 1000 });
+    phone3(ctx, t - cueIn(6, 'call') + .5, t, '911', { y: 1000 });
   } },
   // doctors put it back, after an X-ray
   { start: B[9], end: B[10], tr: 'cut', draw(ctx, lt, t) {
@@ -194,7 +194,7 @@ sfx(cueIn(3, 'support'), 'rustle', .35, .8); sfx(cueIn(3, 'sling') + .25, 'ok', 
 sfx(B[5], 'whip', .4); sfx(cueIn(4, 'shoulder') - .05, 'thud', .25, 160); sfx(cueIn(4, 'up') - .1, 'pop', .3, 640); sfx(cueIn(4, 'up') + .3, 'tick', .3);
 sfx(B[6], 'whip', .4); sfx(cueIn(5, 'cant') - .15, 'pop', .35, 520); sfx(cueIn(5, 'move') + .1, 'x', .3); sfx(cueIn(5, 'looks') - .15, 'pop', .35, 620);
 sfx(B[7] + .1, 'car', .3, 1.5); sfx(cueIn(5, 'thats') + .1, 'pop', .3, 600);
-sfx(B[8], 'whip', .4); sfxDial(cueIn(6, 'call') - .5, '999');
+sfx(B[8], 'whip', .4); sfxDial(cueIn(6, 'call') - .5, '911');
 sfx(B[9], 'whoosh', .3); sfx(cueIn(7, 'back') + .1, 'pop', .4, 820); sfx(cueIn(7, 'back') + .35, 'ok', .4); sfx(cueIn(7, 'xray') + .25, 'pop', .3, 700);
 sfx(B[10], 'whoosh', .4); [-2.2, -1.75, -1.35].forEach(x => sfx(TEND + x, 'snow', .15)); sfx(TEND - 1.18, 'whoosh', .3); sfx(TEND - .95, 'thud', .45, 90); sfx(TEND - .93, 'pop', .4, 480);
 window.MUSIC = [[0, 'rink'], [DONT, 'none'], [B[3], 'pluck'], [B[7], 'pulse'], [B[10], 'rink']];

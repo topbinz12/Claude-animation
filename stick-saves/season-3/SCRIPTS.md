@@ -8,7 +8,9 @@ Topics, order and heroes come from the schedule table in `PLAN-30-DAY.md` and `S
 
 **Fact check:** every step below was checked on 16 Dec 2026 against the pages listed under each script. Check again on render day (plan rule). Pages that are past their NHS review date are marked ⚠️.
 
-**Emergency numbers in every description:** 911 (US) · 999 (UK) · 112 (EU). The voice says "emergency services" or "999" only where the source says 999; the on-screen text shows "999 / 911".
+**Audience is the US (user, 17 Dec).** The voice and screen say 911, "the ER", "your doctor" and Poison Control (1-800-222-1222). Never 999, A&E, NHS 111 or GP. US spelling and words (jewelry, acetaminophen, bandage, credit card, vacation, throwing up). Descriptions still end with "Emergency: 911 (US) · 999 (UK) · 112 (EU)" for viewers abroad.
+
+**Final spoken lines live in each `episodes/eNN-*/episode.json`.** The scripts below are the 16 Dec drafts in UK wording; the US switch (17 Dec) changed: 999 → 911 (all), A&E → the ER, NHS 111 → your doctor (E6, E8, E10), Poison Control (E1), the ER (E2), "See a GP, or call 111" → "See a doctor" (E11), GP → a doctor (E4), paracetamol → acetaminophen (E6, E15), plaster → bandage (E8), "at the mains" → "at the breaker" (E7), radiator → heater (E14), flat → dead battery, packet → package (E13), jewellery → jewelry (E15), "fit a CO alarm in every room with a gas fire or boiler" → "put a CO alarm in every room with a gas fireplace or furnace" (E1), "been sick" → "been throwing up", powders → drinks (E10), "feeling fluey" → "flu-like symptoms" (E11), "The NHS says no" → "Doctors say no", bank card → credit card, holiday → vacation (E16).
 
 ## Title rotation (4 patterns, never the same twice in a row)
 WI = "What if…" · W = "Would you know…" · Y = "You have…" · M = "Most people get this wrong"

@@ -1,6 +1,6 @@
 // S3E4 Panic attack. Big sister at the railing in a packed January-sales shopping centre. Sale red/yellow, settling to calm teal. Loop: last shot = frame 1.
 // The heart icon pulses smoothly (no strobe). "She's had these before" stays: the NHS advice is for known panic attacks.
-window.SOURCE = 'NHS';
+window.SOURCE = 'Cleveland Clinic · NHS';
 window.HOOK = { l1: 'Heart racing, can’t breathe…', l2: 'but she’s not hurt?', col: '#e8352e', word: 'PANIC!', emoji: '😰', wx: 850, wy: 700, wr: 180, wrot: .1 };
 const FY = 1150, TEND = window.TOTAL, TEAL = '#2fb3a1';
 const B = [0, cueIn(0, 'shaking') - .1, LINE(1) - .1, cueIn(1, 'its') - .1, LINE(2) - .1, LINE(3) - .12, LINE(4) - .12, LINE(5) - .15, LINE(6) - .1,
@@ -96,9 +96,9 @@ window.SHOTS = [
   } },
   // see a GP about them
   { start: B[12], end: B[13], tr: 'cut', draw(ctx, lt, t) {
-    drawDentist(ctx, camAt(t, 540, 860, .98 + lt * .02, 2), t, { floor: 1240, day: 1, l1: 'GP', l2: 'SURGERY', icon: (c, x, y) => text(c, '🩺', x, y, 110, INK, null, 0, 'Poppins', 400) });
+    drawDentist(ctx, camAt(t, 540, 860, .98 + lt * .02, 2), t, { floor: 1240, day: 1, l1: 'DOCTOR', l2: 'OFFICE', icon: (c, x, y) => text(c, '🩺', x, y, 110, INK, null, 0, 'Poppins', 400) });
     const k = easeOut(clamp(lt / 2.2)); drawStick(ctx, C(SIS, { x: lerp(120, 480, k), y: 1340, s: 640, t, legs: walkLegs(t * (1 - k * .7), 9, .5 * (1 - k * .6)), arms: walkArms(t, 9, .4 * (1 - k)), face: CALM }));
-    plate(ctx, 'See a GP about them', lt - .1, { y: 430, col: '#e3f0ff' });
+    plate(ctx, 'See a doctor about them', lt - .1, { y: 430, col: '#e3f0ff' });
   } },
   // loop: back to frame 1
   { start: B[13], end: B[14], tr: 'cut', draw(ctx, lt) { frame1(ctx, lt - (B[14] - B[13])); } },

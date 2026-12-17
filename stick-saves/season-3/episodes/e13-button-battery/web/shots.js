@@ -1,7 +1,7 @@
 // S3E13 Button battery swallowed. Kitchen table: Mom took a hearing-aid battery from the card next to her pill box, hand at her throat.
 // Myth = "wait for it to pass" (hourglass, ❌). Steps follow NHS trust pages (UHNM, Dorset HealthCare, Evelina London): A&E or 999 now, nothing to eat or drink,
 // don't make her sick, take the packet but don't delay, keep batteries away from pills. Adult only. Loop: last shot = Mom swallowing it = frame 1.
-window.SOURCE = 'NHS';
+window.SOURCE = 'Poison Control · NHS';
 window.HOOK = { l1: 'Mom just swallowed a battery.', l2: 'Wait for it to pass?', col: '#e8352e', word: 'BATTERY!', emoji: '🔋', wx: 830, wy: 640, wr: 150, wrot: .1 };
 const FY = 1250, TEND = window.TOTAL, CHX = 380, MS = 640, SEAT = FY - 112, TOP = FY - 205, MY = SEAT + .3 * MS;
 const B = [0, cueIn(0, 'most') - .1, cueIn(1, 'even') - .1, cueIn(1, 'go') - .1, cueIn(1, 'or') - .1, LINE(2) - .12, LINE(3) - .12, LINE(4) - .12, LINE(5) - .12,
@@ -69,21 +69,21 @@ window.SHOTS = [
   } },
   // go to A&E now
   { start: B[3], end: B[4], tr: 'whip', draw(ctx, lt, t) {
-    drawDentist(ctx, camAt(t, 560, 1000, .95, 1.5), t, { floor: 1240, l1: 'A&E', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
+    drawDentist(ctx, camAt(t, 560, 1000, .95, 1.5), t, { floor: 1240, l1: 'ER', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
     const k = easeOut(clamp(lt / 1.1));
     car3(ctx, lerp(-460, 600, k), 1290, 760, t, { col: '#2f7fe0', lights: 1, driver: c => {
       drawStick(c, C(YOU, { x: 140, y: -255 + .765 * 230, s: 230, t, shadow: false, face: Object.assign({}, WORRY, { look: [.6, 0] }), arms: { L: [.9, -.6], R: [.9, -.6] } }));
       drawStick(c, C(MOM, { x: 40, y: -250 + .765 * 220, s: 220, t, shadow: false, arms: { L: [.35, -.15], R: { ik: [.04, -.57] } }, face: Object.assign({}, WORRY, { look: [.5, .2] }) })); } });
-    plate(ctx, 'A&E, now', t - cueIn(1, 'go') + .1, { y: 520, col: '#ffe3e3' });
+    plate(ctx, 'ER, now', t - cueIn(1, 'go') + .1, { y: 520, col: '#ffe3e3' });
   } },
   // or call 999
-  { start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) { card(ctx, t, .4); phone3(ctx, t - cueIn(1, 'call') + .5, t, '999'); } },
+  { start: B[4], end: B[5], tr: 'cut', draw(ctx, lt, t) { card(ctx, t, .4); phone3(ctx, t - cueIn(1, 'call') + .5, t, '911'); } },
   // even a flat one can do serious harm in two hours
   { start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
     card(ctx, t, .5);
     const sh = cueIn(2, 'can') - .15, m = easeInOutQ(clamp((t - sh) / .5)), p = popIn(lt, 0, .3);
     if (p > 0) { ctx.save(); scr(ctx); coinCell(ctx, lerp(540, 300, m), lerp(860, 930, m), lerp(230, 150, m) * p, { glow: clamp((t - cueIn(2, 'serious')) / .6) }); ctx.restore(); }
-    levelBar(ctx, 540, 1200, 300, popIn(t - cueIn(2, 'flat') + .1, 0, .25) * (1 - m));
+    levelBar(ctx, 540, 1200, 300, popIn(t - cueIn(2, 'dead') + .1, 0, .25) * (1 - m));
     clock3(ctx, 760, 900, 170, t - sh - .15, '2 hours', { col: 'rgba(232,53,46,.35)', labCol: '#e8352e', dur: 2.4 });
     plate(ctx, 'Even a flat one', lt - .05, { y: 300, col: '#fff3e0', out: sh - B[5] });
     plate(ctx, 'Serious harm in 2 hours', t - sh, { y: 300, col: '#ffe3e3' });
@@ -110,7 +110,7 @@ window.SHOTS = [
     cellCard(ctx, cx, cy, s, 0, { rot: up * -.06 });
     povArm(ctx, 1080, 1250, lerp(1000, cx + s * .5, k), lerp(1150, cy - s * .95, k), 24, '#2fb3a1', 30);
     const ty = cueIn(5, 'type'); if (t > ty - .1) { const a = clamp((t - ty + .1) / .2); circle(ctx, cx, cy - s * 1.25 + s * 1.25 * .155, s * .28); ctx.lineWidth = 9; ctx.strokeStyle = `rgba(232,53,46,${a})`; ctx.stroke(); }
-    plate(ctx, 'Grab the packet', t - g + .05, { y: 300, col: '#e3ffe9', out: cueIn(5, 'so') - .1 - B[8] });
+    plate(ctx, 'Grab the package', t - g + .05, { y: 300, col: '#e3ffe9', out: cueIn(5, 'so') - .1 - B[8] });
     plate(ctx, '…so they know the type', t - cueIn(5, 'so') + .05, { y: 300, col: '#e3ffe9' });
   } },
   // but don't waste time looking
@@ -158,8 +158,8 @@ window.SHOTS = [
 sfx(B[1], 'whoosh', .3); for (let i = 0; i < 3; i++) sfx(cueIn(0, 'pass') + .55 + i * .32, 'tick', .5); sfx(cueIn(1, 'dont'), 'x', .5); sfx(cueIn(1, 'dont') + .02, 'hit', .3);
 sfx(B[2], 'whip', .35); sfx(B[2] + .2, 'pop', .3, 640);
 sfx(B[3], 'whoosh', .3); sfx(B[3] + .05, 'car', .35, 1.3);
-sfx(B[4], 'whip', .35); sfxDial(cueIn(1, 'call') - .5, '999');
-sfx(B[5], 'whoosh', .3); sfx(cueIn(2, 'flat') - .05, 'powerdown', .35); sfx(cueIn(2, 'can') - .15, 'pop', .35, 560); for (let i = 0; i < 5; i++) sfx(cueIn(2, 'can') + .25 + i * .5, 'tick', .3);
+sfx(B[4], 'whip', .35); sfxDial(cueIn(1, 'call') - .5, '911');
+sfx(B[5], 'whoosh', .3); sfx(cueIn(2, 'dead') - .05, 'powerdown', .35); sfx(cueIn(2, 'can') - .15, 'pop', .35, 560); for (let i = 0; i < 5; i++) sfx(cueIn(2, 'can') + .25 + i * .5, 'tick', .3);
 sfx(B[6], 'whip', .35); sfx(cueIn(3, 'eat') - .25, 'pop', .35, 520); sfx(cueIn(3, 'eat') + .15, 'x', .4); sfx(cueIn(3, 'drink') - .25, 'pop', .35, 600); sfx(cueIn(3, 'drink') + .2, 'x', .4);
 sfx(B[7], 'whoosh', .3); sfx(cueIn(4, 'sick') + .05, 'x', .45);
 sfx(B[8], 'whip', .35); sfx(cueIn(5, 'grab'), 'rustle', .35, .5); sfx(cueIn(5, 'type') - .1, 'ding', .35);

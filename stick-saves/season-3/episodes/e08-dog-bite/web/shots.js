@@ -1,7 +1,7 @@
 // S3E8 Dog bite on a walk. Winter park path: a dog nips your big sister's forearm and runs off. Myth = "just a plaster".
 // Bite = two small red dots + a soft glow (no blood on the arm). Script follows NHS "Animal and human bites". Loop: last shot = the dog running past, landing on frame 1.
-window.SOURCE = 'NHS';
-window.HOOK = { l1: 'A dog just bit her.', l2: 'Plaster and done?', col: '#e8352e', word: 'DOG\nBITE!', emoji: '🐕', wx: 830, wy: 650, wr: 165, wrot: .1 };
+window.SOURCE = 'Mayo Clinic · NHS';
+window.HOOK = { l1: 'A dog just bit her.', l2: 'Bandage and done?', col: '#e8352e', word: 'DOG\nBITE!', emoji: '🐕', wx: 830, wy: 650, wr: 165, wrot: .1 };
 const FY = 1000, TEND = window.TOTAL, TEAL = '#2fb3a1', SX = 480, SY = 1390, SS = 640;
 const B = [0, cueIn(0, 'most') - .1, cueIn(1, 'wash') - .1, LINE(2) - .12, LINE(3) - .12, cueIn(3, 'gently') - .1, LINE(4) - .12, LINE(5) - .12,
   cueIn(5, 'hot') - .3, cueIn(5, 'call') - .1, LINE(6) - .12, cueIn(6, 'go') - .1, LINE(7) - .12, TEND];
@@ -56,7 +56,7 @@ window.SHOTS = [
     const m = bigArm(ctx, 60, 1120, 720, -.04, { marks: 1, glow: .7, plaster: t > slap ? lerp(.5, 1, easeOut(k)) : 0 });
     if (hand > 0) { const hx = lerp(1300, m.mx + 60, hand), hy = lerp(500, m.my - 30, hand); povArm(ctx, 1500, 300, hx, hy, 46, TEAL, 40, .7); }
     plate(ctx, 'Most people…', lt - .05, { y: 300, col: '#fff3d6', out: cueIn(0, 'it') + .2 - B[1] });
-    myth3(ctx, 'JUST A\nPLASTER?', t - cueIn(0, 'it') - .15, { y: 600, size: 110, at: cueIn(1, 'first') - cueIn(0, 'it') - .15, tx: -110, tw: 560, xx: 300, xr: 170 });
+    myth3(ctx, 'JUST A\nBANDAGE?', t - cueIn(0, 'it') - .15, { y: 600, size: 110, at: cueIn(1, 'first') - cueIn(0, 'it') - .15, tx: -110, tw: 560, xx: 300, xr: 170 });
   } },
   // first, wash it with soap and warm water
   { start: B[2], end: B[3], tr: 'whip', draw(ctx, lt, t) {
@@ -114,7 +114,7 @@ window.SHOTS = [
     plate(ctx, 'Hot + swollen later?', t - cueIn(5, 'hot') + .1, { y: 300, col: '#ffe3e3' });
   } },
   // call 111
-  { start: B[9], end: B[10], tr: 'cut', draw(ctx, lt, t) { card(ctx, t, .4); tint(ctx, '#9ac4ff', .25); phone3(ctx, lt, t, '111'); } },
+  { start: B[9], end: B[10], tr: 'cut', draw(ctx, lt, t) { card(ctx, t, .4); tint(ctx, '#9ac4ff', .25); phone3(ctx, lt, t, 'Your doctor'); } },
   // large or deep, or won't stop bleeding?
   { start: B[10], end: B[11], tr: 'whip', draw(ctx, lt, t) {
     card(ctx, t); wash(ctx, '#ff9a9a', .15); const at = w => cueIn(6, w) - B[10];
@@ -124,11 +124,11 @@ window.SHOTS = [
   } },
   // go to A&E
   { start: B[11], end: B[12], tr: 'cut', draw(ctx, lt, t) {
-    drawDentist(ctx, camAt(t, 560, 1010, .95, 1.5), t, { floor: 1240, day: 1, l1: 'A&E', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
+    drawDentist(ctx, camAt(t, 560, 1010, .95, 1.5), t, { floor: 1240, day: 1, l1: 'ER', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
     const k = easeOut(clamp(lt / 1.5)), x = lerp(200, 560, k);
     const me = sis(ctx, t, { x, y: 1340, s: 600, face: WORRY, mark: 0 }); const [bx, by] = wpt(me, ...ARM.bite); gauzePad(ctx, bx, by, 70, ARM.ang);
     drawStick(ctx, C(YOU, { x: x - 300, y: 1350, s: 580, t, legs: walkLegs(t + .2, 9, .45 * (1 - k * .7)), arms: walkArms(t + .2, 9, .3 * (1 - k)), face: CALM }));
-    plate(ctx, 'Go to A&E', t - cueIn(6, 'go') + .05, { y: 520, col: '#ffe3e3' });
+    plate(ctx, 'Go to the ER', t - cueIn(6, 'go') + .05, { y: 520, col: '#ffe3e3' });
   } },
   // loop: the dog runs in, nips her arm, runs off = frame 1
   { start: B[12], end: B[13], tr: 'whip', draw(ctx, lt) { frame1(ctx, lt - (B[13] - B[12])); } },
@@ -143,7 +143,7 @@ sfx(cueIn(3, 'gently'), 'pop', .3, 520);
 sfx(B[6], 'whip', .4); sfx(cueIn(4, 'pat'), 'rustle', .35, .8); sfx(cueIn(4, 'cover') + .05, 'pop', .4, 600); sfx(cueIn(4, 'cover') + .3, 'ok', .4);
 sfx(B[7], 'whip', .4); ['hands', 'feet', 'face', 'head'].forEach((w, i) => sfx(cueIn(5, w) - .15, 'pop', .35, 520 + i * 60));
 sfx(cueIn(5, 'hot'), 'pop', .3, 440);
-sfxDial(B[9], '111');
+sfxDial(B[9], 'Your doctor');
 sfx(B[10], 'whip', .4); sfx(cueIn(6, 'large') - .15, 'pop', .35, 520); sfx(cueIn(6, 'wont') - .2, 'pop', .35, 640);
 sfx(B[11] + .05, 'steps', .3, 5); sfx(cueIn(6, 'go'), 'pop', .35, 600);
 sfx(B[12], 'whoosh', .4); sfx(TEND - .45, 'woof', .5); sfx(TEND - .35, 'click', .5);

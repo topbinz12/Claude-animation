@@ -1,6 +1,6 @@
 {
   "title": "S3E11 tick bite",
-  "vo_at": 1.0,
+  "vo_at": 1.0, "nooo": [1.0, 1.7],
   "gap": 0.45,
   "tail": 0.15,
   "lines": [
@@ -11,7 +11,7 @@
     "Right by the skin, / as close as you can.",
     "Pull up, / slowly.",
     "Then wash the bite, / soap and water.",
-    "Next three months: / a round rash, / or feeling fluey? / See a GP, / or call 111.",
+    "Next three months: / a round rash, / or flu-like symptoms? / See a doctor.",
     {
       "text": "And check your legs after every walk, because a tick on Grandpa's leg…",
       "pre": 0.15

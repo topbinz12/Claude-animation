@@ -1,6 +1,6 @@
 {
   "title": "S3E4 panic attack",
-  "vo_at": 1.0,
+  "vo_at": 1.0, "nooo": [1.0, 1.7],
   "gap": 0.4,
   "tail": 0.15,
   "lines": [
@@ -22,7 +22,7 @@
       "pre": 0.8
     },
     "Help her picture somewhere peaceful.",
-    "And she should see a GP about them.",
+    "And she should see a doctor about them.",
     {
       "text": "So, next time it starts…",
       "pre": 0.15

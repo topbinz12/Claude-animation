@@ -1,7 +1,7 @@
 // S3E14 Frostbite in the snow. Sledging hill at dusk: Big Sis staring at her pale, numb fingertips, wet mittens in the snow. Myth = "rub them warm" (freeze, ❌).
 // Steps follow NHS "Frostbite" (reviewed 9 Jun 2025): indoors, gloves and rings off, hands in armpits or in the helper's lap, warm (not hot) water,
 // no fire / radiator / hot bath, A&E or 999 for hard frozen skin or blisters, warm drink, no alcohol. Fingertips are pale, never black. Loop: back on the hill = frame 1.
-window.SOURCE = 'NHS';
+window.SOURCE = 'Mayo Clinic · NHS';
 window.HOOK = { l1: 'Her fingers are pale and numb.', l2: 'Rub them warm?', col: '#e8352e', word: 'NUMB!', emoji: '🥶', wx: 830, wy: 640, wr: 150, wrot: .1 };
 const FY = 1300, TEND = window.TOTAL, SX = 520, SS = 700, PALE = '#dce8f6', SLEEVE = '#ff8a3d';
 const B = [0, cueIn(0, 'most') - .1, LINE(2) - .12, cueIn(2, 'gloves') - .1, LINE(3) - .12, LINE(4) - .12, cueIn(5, 'not') - .25, cueIn(5, 'no') - .1, LINE(6) - .12,
@@ -103,7 +103,7 @@ window.SHOTS = [
   // no fire, no radiator, no hot bath
   { start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
     cardIn(ctx, t, .4); wash(ctx, '#ff9a9a', .1); const at = w => cueIn(5, w) - B[7];
-    tiles(ctx, [['🔥', 'fire', '#ffe3e3'], [radiatorIcon, 'radiator', '#ffe3e3'], ['🛁', 'hot bath', '#ffe3e3']], lt, { y: 930, s: 280, gap: 40, ts: [at('fire') - .3, at('radiator') - .35, at('bath') - .4], marks: ['x', 'x', 'x'], markAt: [at('fire') + .15, at('radiator') + .3, at('bath') + .15] });
+    tiles(ctx, [['🔥', 'fire', '#ffe3e3'], [radiatorIcon, 'heater', '#ffe3e3'], ['🛁', 'hot bath', '#ffe3e3']], lt, { y: 930, s: 280, gap: 40, ts: [at('fire') - .3, at('heater') - .35, at('bath') - .4], marks: ['x', 'x', 'x'], markAt: [at('fire') + .15, at('heater') + .3, at('bath') + .15] });
     plate(ctx, 'Don’t use', lt - .05, { y: 560, col: '#ffe3e3' });
   } },
   // hard, frozen skin, or blisters?
@@ -114,14 +114,14 @@ window.SHOTS = [
   } },
   // go to A&E, or call 999
   { start: B[9], end: B[10], tr: 'cut', draw(ctx, lt, t) {
-    drawDentist(ctx, camAt(t, 560, 1000, .95, 1.5), t, { floor: 1240, l1: 'A&E', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
+    drawDentist(ctx, camAt(t, 560, 1000, .95, 1.5), t, { floor: 1240, l1: 'ER', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
     const k = easeOut(clamp(lt / 1.1)), cl = cueIn(6, 'call');
     car3(ctx, lerp(-460, 600, k), 1290, 760, t, { col: '#2f7fe0', lights: 1, driver: c => {
       drawStick(c, C(YOU, { x: 140, y: -255 + .765 * 230, s: 230, t, shadow: false, face: Object.assign({}, WORRY, { look: [.6, 0] }), arms: { L: [.9, -.6], R: [.9, -.6] } }));
       drawStick(c, C(SIS, { x: 40, y: -250 + .765 * 220, s: 220, t, shadow: false, arms: { L: [.35, -.15], R: [.35, -.15] }, face: { eyes: 'normal', mouth: 'flat', browAng: .25, look: [.5, .2] } })); } });
-    plate(ctx, 'A&E', t - cueIn(6, 'go') + .1, { y: 520, col: '#ffe3e3', out: cl - .6 - B[9] });
+    plate(ctx, 'ER', t - cueIn(6, 'go') + .1, { y: 520, col: '#ffe3e3', out: cl - .6 - B[9] });
     wash(ctx, '#10153f', .45 * clamp((t - cl + .6) / .3));
-    phone3(ctx, t - cl + .5, t, '999');
+    phone3(ctx, t - cl + .5, t, '911');
   } },
   // a warm drink, but no alcohol
   { start: B[10], end: B[11], tr: 'whip', draw(ctx, lt, t) {
@@ -144,9 +144,9 @@ sfx(B[3], 'whoosh', .3); sfx(cueIn(2, 'gloves'), 'rustle', .35, .5); sfx(cueIn(2
 sfx(B[4], 'whip', .35); sfx(cueIn(3, 'or') - .05, 'rustle', .25, .4);
 sfx(B[5], 'whoosh', .3); for (let i = 0; i < 3; i++) sfx(B[5] + .6 + i * (cueIn(5, 'warm') - B[5] - .7) / 3, 'tick', .4); sfx(cueIn(5, 'warm') - .05, 'ok', .4);
 sfx(B[6], 'whoosh', .3); sfx(B[6] + .05, 'water', .3, .9);
-sfx(B[7], 'whip', .35); for (const w of ['fire', 'radiator', 'bath']) { sfx(cueIn(5, w) - .35, 'pop', .3, 560); sfx(cueIn(5, w) + (w === 'radiator' ? .3 : .15), 'x', .4); }
+sfx(B[7], 'whip', .35); for (const w of ['fire', 'heater', 'bath']) { sfx(cueIn(5, w) - .35, 'pop', .3, 560); sfx(cueIn(5, w) + (w === 'heater' ? .3 : .15), 'x', .4); }
 sfx(B[8], 'whoosh', .3); sfx(cueIn(6, 'hard') - .2, 'pop', .35, 520); sfx(cueIn(6, 'blisters') - .25, 'pop', .35, 620);
-sfx(B[9], 'whip', .35); sfx(B[9] + .05, 'car', .35, 1.2); sfxDial(cueIn(6, 'call') - .5, '999');
+sfx(B[9], 'whip', .35); sfx(B[9] + .05, 'car', .35, 1.2); sfxDial(cueIn(6, 'call') - .5, '911');
 sfx(B[10], 'whoosh', .3); sfx(cueIn(7, 'but') - .02, 'pop', .35, 600); sfx(cueIn(7, 'alcohol') + .1, 'x', .45);
 sfx(B[11], 'whoosh', .3); sfx(TEND - 2.25 + .45, 'snow', .4); sfx(TEND - 2.1 + .45, 'snow', .35);
 window.MUSIC = [[0, 'drone'], [fz, 'none'], [B[2], 'warm'], [B[11], 'drone']];

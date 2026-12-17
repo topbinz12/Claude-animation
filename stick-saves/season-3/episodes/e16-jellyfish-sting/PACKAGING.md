@@ -1,24 +1,24 @@
-# S3E16: Jellyfish sting on holiday
+# S3E16: Jellyfish sting on vacation
 
-Files: `e16-jellyfish-sting.mp4` (1080x1920, 30 fps, 36.1 s, -14 LUFS), `cover-9x16.jpg` (Shorts cover), `cover-16x9.jpg` (1280x720 thumbnail), `stills.jpg` (frame checks).
+Files: `e16-jellyfish-sting.mp4` (1080x1920, 30 fps, 37.6 s, -14 LUFS), `cover-9x16.jpg` (Shorts cover), `cover-16x9.jpg` (1280x720 thumbnail), `stills.jpg` (frame checks).
 Post: Wed 13 Jan, 17:00 ET (22:00 UK). Not made for kids. Same day: quiz Q7 at 12:00 ET.
 
 ## Titles
 Main: Most people get this wrong when a jellyfish stings your mom
 
 Backups:
-- What if your mom gets stung by a jellyfish on holiday?
+- What if your mom gets stung by a jellyfish on vacation?
 - Would you pee on a jellyfish sting?
 
 ## Description
-Jellyfish sting! Most people say: pee on it. Don't. The NHS says no.
+Jellyfish sting! Most people say: pee on it. Don't. Doctors say no.
 
 1. Rinse it with seawater, not fresh water.
-2. Anything stuck on (spines or tentacle bits)? Lift it off with tweezers or the edge of a bank card. Don't touch it with bare hands.
+2. Anything stuck on (spines or tentacle bits)? Lift it off with tweezers or the edge of a credit card. Don't touch it with bare hands.
 3. Then soak it in very warm water (as hot as can be tolerated) for at least 30 minutes. If you can't soak it, use hot flannels or towels.
 4. No ice, no cold pack.
-5. For pain: paracetamol or ibuprofen.
-6. Go to A&E or call 999 (UK) / 911 (US) / 112 (EU) if they have trouble breathing, chest pain, a fit or seizure, bad swelling around the sting, heavy bleeding, vomiting, feel lightheaded or pass out.
+5. For pain: acetaminophen or ibuprofen.
+6. Go to the ER or call 911 if they have trouble breathing, chest pain, a fit or seizure, bad swelling around the sting, heavy bleeding, vomiting, feel lightheaded or pass out.
 
 🧴 Sting relief wipes: [ADD AMAZON LINK] (affiliate link)
 🖨️ All 4 cheat sheets in one $12 bundle (Family, Outdoor & Travel, Home Hazards, Babysitter): tap my name → link at the top.
@@ -26,7 +26,7 @@ Jellyfish sting! Most people say: pee on it. Don't. The NHS says no.
 ⚠️ This is not medical training. Take a certified first-aid course to learn it properly.
 Emergency: 911 (US) · 999 (UK) · 112 (EU). Anywhere else, call your local emergency number.
 
-Source: NHS "Jellyfish and other sea creature stings" (reviewed 19 Jun 2024). Checked 17 Dec 2026.
+Sources: Mayo Clinic (Jellyfish stings) · NHS "Jellyfish and other sea creature stings" (reviewed 19 Jun 2024). Checked 16-17 Dec 2026.
 
 #jellyfish #jellyfishsting #beach #firstaid #shorts
 
@@ -54,3 +54,4 @@ Who still thinks you should pee on it? 👇 Get all 4 sheets in one $12 bundle (
 - The voice says 999 and A&E (UK page). The phone chip says "999 UK · 911 US", and the description lists all three numbers.
 - Affiliate: pick wipes that don't claim to "neutralise" stings, and skip any that say to rinse with fresh water (the NHS says seawater).
 - Seizure-safe: no flashing.
+- 17 Dec: switched to a US audience. Voice and screen say 911, the ER, and your doctor / Poison Control instead of 999, A&E and NHS 111. Video re-voiced and re-rendered. NOOOO! scream added at 1.0-2.7 s (voice now starts at 2.7 s). On-screen badge now leads with the US source. US ambulance.

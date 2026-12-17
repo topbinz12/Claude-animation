@@ -1,12 +1,12 @@
 // S3E7 Electric shock. Garage, wet floor: Dad picked a wet extension lead up out of a puddle and he's stuck to it. A/B = pull him off vs power off at the mains.
 // Seizure-safe: the glow and zigzags are a steady yellow that only wiggles (no flashing); the light going off is one slow dim. Loop: last shot = Dad lifting the lead, landing on frame 1.
-window.SOURCE = 'NHS · AHA';
+window.SOURCE = 'Mayo Clinic · AHA';
 window.HOOK = { l1: 'Dad’s getting a shock.', l2: 'Do you grab him?', col: '#e8352e', word: 'DON’T\nTOUCH!', emoji: '⚡', wx: 250, wy: 660, wr: 165, wrot: -.1 };
 const FY = 1150, TEND = window.TOTAL, TEAL = '#2fb3a1', DX = 640, DY = FY + 170, DS = 640;
 const B = [0, cueIn(0, 'most') - .1, cueIn(1, 'youll') - .1, LINE(2) - .12, LINE(3) - .12, LINE(4) - .12, cueIn(4, 'stay') - .1, LINE(5) - .12, LINE(6) - .12,
   LINE(7) - .12, cueIn(7, 'still') - .25, LINE(8) - .12, TEND];
 HOOK.end = B[1];
-const OFF = cueIn(3, 'mains') + .05;   // the main switch goes down
+const OFF = cueIn(3, 'breaker') + .05;   // the main switch goes down
 const SHOCK = { eyes: 'wide', mouth: 'teeth', browAng: .45 };
 const SIT = { L: [-1.8, .9], R: [1.8, -.9] };
 const toS = (ctx, x, y) => { const p = ctx.getTransform().transformPoint(new DOMPoint(x, y)), b = ctx._base || 1; return [p.x / b, p.y / b]; };
@@ -87,7 +87,7 @@ window.SHOTS = [
     const [lx, ly] = toS(ctx, cuX - 64, cuY + lerp(-15, 15, clamp((t - OFF) / .15))); scr(ctx);
     if (pan < 1) { const reach = easeOut(clamp((lt - .1) / .7)), away = easeIn(clamp((t - OFF - .1) / .25)); povArm(ctx, -260, 2200, lerp(-100, lx + 20, reach) - away * 300, lerp(1900, ly + 40, reach) + away * 500, 46, TEAL, -80, .8); }
     dimmer(ctx, clamp((t - OFF) / .4));
-    plate(ctx, 'Mains OFF', t - OFF - .1, { y: 300, col: '#e3ffe9' }); if (t > OFF + .1) slam(ctx, 'check', 830, 300, 70, t - OFF - .25);
+    plate(ctx, 'Power OFF', t - OFF - .1, { y: 300, col: '#e3ffe9' }); if (t > OFF + .1) slam(ctx, 'check', 830, 300, 70, t - OFF - .25);
   } },
   // can't reach the switch?
   { start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
@@ -120,7 +120,7 @@ window.SHOTS = [
   // not breathing? call 999
   { start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
     backdrop(ctx, c => { garage(c, camAt(t, 660, 1080, 1.45), t, { off: 1, lit: 0 }); const me = dadSit(c, t), [sx, sy] = wpt(me, .12, -.5); youKneel(c, 880, t, [sx + 10, sy + 10]); dimmer(c, 1); }, .4, 10);
-    tint(ctx, '#9ac4ff', .25); plate(ctx, 'Not breathing?', t - cueIn(6, 'not') + .05, { y: 300, col: '#ffe3e3' }); phone3(ctx, lt - .25, t, '999');
+    tint(ctx, '#9ac4ff', .25); plate(ctx, 'Not breathing?', t - cueIn(6, 'not') + .05, { y: 300, col: '#ffe3e3' }); phone3(ctx, lt - .25, t, '911');
   } },
   // even if he seems fine
   { start: B[9], end: B[10], tr: 'whip', draw(ctx, lt, t) {
@@ -150,7 +150,7 @@ sfx(B[4] + .1, 'whoosh', .3); sfx(OFF, 'click', .7); sfx(OFF + .02, 'powerdown',
 sfx(B[5], 'whip', .4); sfx(B[5] + .05, 'zap', .14, B[7] - B[5] - .1); sfx(cueIn(4, 'switch'), 'x', .45);
 sfx(cueIn(4, 'stay'), 'steps', .35, 3); sfx(cueIn(4, 'stay') + .1, 'pop', .3, 520);
 sfx(B[7], 'whip', .4); sfx(cueIn(5, 'power'), 'ok', .35); sfx(cueIn(5, 'check'), 'ding', .3);
-sfxDial(B[8] + .25, '999');
+sfxDial(B[8] + .25, '911');
 sfx(B[9], 'whip', .4); sfx(B[9] + .15, 'pop', .35, 700);
 sfx(B[10] + .05, 'steps', .3, 5); sfx(cueIn(7, 'still'), 'pop', .3, 600);
 sfx(B[11], 'whoosh', .4); sfx(TEND - 1.1, 'zap', .16, 1.1);

@@ -60,7 +60,7 @@ window.SHOTS = [
     myth3(ctx, 'RUN OUT\nTO HIM?', t - fz, { y: 470, at: d - fz, size: 96, tx: -80, tw: 560, xx: 300, xr: 150 });
   } },
   // call 999
-  { start: B[2], end: B[3], tr: 'whip', draw(ctx, lt, t) { card(ctx, t, .4); phone3(ctx, t - cueIn(1, 'call') + .5, t, '999'); } },
+  { start: B[2], end: B[3], tr: 'whip', draw(ctx, lt, t) { card(ctx, t, .4); phone3(ctx, t - cueIn(1, 'call') + .5, t, '911'); } },
   // reach, or throw. don't go.
   { start: B[3], end: B[4], tr: 'cut', draw(ctx, lt, t) {
     card(ctx, t, .45);
@@ -151,7 +151,7 @@ window.SHOTS = [
 function cam2scr(cam, x, y) { return [540 + (x - cam.x) * cam.z, 960 + (y - cam.y) * cam.z]; }
 // sound
 sfx(B[1], 'whoosh', .3); sfx(B[1] + .1, 'steps', .25, 4); sfx(cueIn(0, 'him') + .05, 'scratch', .4); sfx(cueIn(0, 'dont'), 'x', .5); sfx(cueIn(0, 'dont') + .05, 'crack', .35);
-sfx(B[2], 'whip', .4); sfxDial(cueIn(1, 'call') - .5, '999');
+sfx(B[2], 'whip', .4); sfxDial(cueIn(1, 'call') - .5, '911');
 sfx(B[3], 'whoosh', .3); sfx(cueIn(2, 'reach') - .05, 'pop', .4, 520); sfx(cueIn(2, 'or') - .05, 'pop', .4, 600); sfx(cueIn(2, 'dont') - .05, 'stamp', .45);
 sfx(B[4], 'whip', .35); sfx(cueIn(3, 'branch') - .5, 'rustle', .3, .6); sfx(cueIn(3, 'scarf') - .1, 'whoosh', .2);
 sfx(B[5], 'whoosh', .3); sfx(cueIn(4, 'throw') - .15, 'whip', .35); sfx(cueIn(4, 'throw') + .85, 'splash', .35);

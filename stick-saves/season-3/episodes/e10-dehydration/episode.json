@@ -1,17 +1,17 @@
 {
   "title": "S3E10 sickness bug and dehydration",
-  "vo_at": 1.0,
+  "vo_at": 1.0, "nooo": [1.0, 1.7],
   "gap": 0.45,
   "tail": 0.15,
   "lines": [
-    "Grandma's been sick all day. / Dry mouth. / Dizzy. / Hardly peeing.",
+    "Grandma's been throwing up all day. / Dry mouth. / Dizzy. / Hardly peeing.",
     "She's getting dehydrated.",
     "So what helps? / Big gulps of water, / or small sips?",
     "Small sips first, / then a bit more.",
-    "No tea, coffee or alcohol. / A pharmacist can recommend rehydration powders.",
-    "Very tired, / or still dizzy when she stands? / Call 111.",
-    "Confused, / hard to wake, / or cold, blotchy skin? / That's 999.",
-    {"text": "Because when Grandma's been sick all day…", "pre": 0.15}
+    "No tea, coffee or alcohol. / A pharmacist can recommend rehydration drinks.",
+    "Very tired, / or still dizzy when she stands? / Call your doctor.",
+    "Confused, / hard to wake, / or cold, blotchy skin? / That's 911.",
+    {"text": "Because when Grandma's been throwing up all day…", "pre": 0.15}
   ],
   "sound": {"key": 2, "bpm": 84}
 }

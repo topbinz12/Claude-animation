@@ -1,6 +1,6 @@
 # S3E12: Fell through the frozen pond
 
-Files: `e12-frozen-pond.mp4` (1080x1920, 30 fps, 34.6 s, -14 LUFS), `cover-9x16.jpg` (Shorts cover), `cover-16x9.jpg` (1280x720 thumbnail), `stills.jpg` (frame checks).
+Files: `e12-frozen-pond.mp4` (1080x1920, 30 fps, 36.3 s, -14 LUFS), `cover-9x16.jpg` (Shorts cover), `cover-16x9.jpg` (1280x720 thumbnail), `stills.jpg` (frame checks).
 Post: Sat 9 Jan, 17:00 ET (22:00 UK). Not made for kids.
 
 ## Titles
@@ -13,7 +13,7 @@ Backups:
 ## Description
 Dad's through the ice. Most people run out to him. Don't.
 
-1. Call 999 (UK) / 911 (US) / 112 (EU).
+1. Call 911.
 2. Reach or throw. Don't go.
 3. Reach: a branch, a scarf, anything long.
 4. Throw: something he can hold, like a water jug tied to a rope.
@@ -28,7 +28,7 @@ Dad's through the ice. Most people run out to him. Don't.
 ⚠️ This is not medical training. Take a certified first-aid course to learn it properly.
 Emergency: 911 (US) · 999 (UK) · 112 (EU)
 
-Source: American Red Cross (water-safety sheet "Would You Know What to Do?": reach or throw, don't go) · NHS (Hypothermia, page reviewed 9 Jun 2023). Checked 16 Dec 2026.
+Sources: American Red Cross (Hypothermia) · American Red Cross (water-safety sheet "Would You Know What to Do?": reach or throw, don't go) · NHS (Hypothermia, page reviewed 9 Jun 2023). Checked 16-17 Dec 2026.
 
 #thinice #frozenpond #hypothermia #firstaid #shorts
 
@@ -43,3 +43,4 @@ Reach, throw, don't go. Would you have remembered? 👇 Falling through ice is o
 - Calm, not scary: Dad holds the edge the whole time. The loop shows him walking out for the football and dropping in with a small splash, which lands on frame 1.
 - The voice says 999 (NHS page). The phone chip says "999 UK · 911 US"; the Red Cross sheet itself says 9-1-1.
 - Seizure-safe: slow snowfall, and the ambulance light in the window is a slow glow, not a flash.
+- 17 Dec: switched to a US audience. Voice and screen say 911 and the ER instead of 999 and A&E. Video re-voiced and re-rendered. NOOOO! scream added at 1.0-2.7 s (voice now starts at 2.7 s). On-screen badge now leads with the US source. US ambulance.

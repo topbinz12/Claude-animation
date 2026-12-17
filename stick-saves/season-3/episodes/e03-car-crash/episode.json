@@ -1,13 +1,13 @@
 {
   "title": "S3E3 car crash, first on scene",
-  "vo_at": 1.05,
+  "vo_at": 1.05, "nooo": [1.0, 1.7],
   "gap": 0.4,
   "tail": 0.15,
   "lines": [
     "Mom's car just got hit, / and you're the first one there. / First: / is it safe for you?",
     "Check for traffic before you go near.",
     "Then talk to her. / Is she awake? / Is she breathing?",
-    "Call 999.",
+    "Call 911.",
     {
       "text": "Neck or back might be hurt? / Most people try to pull them out of the car. / Don't.",
       "pre": 0.1

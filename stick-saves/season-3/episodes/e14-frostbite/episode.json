@@ -1,6 +1,6 @@
 {
   "title": "S3E14 frostbite in the snow",
-  "vo_at": 1.0,
+  "vo_at": 1.0, "nooo": [1.0, 1.7],
   "gap": 0.45,
   "tail": 0.15,
   "lines": [
@@ -9,8 +9,8 @@
     "Get her inside. / Gloves and rings off.",
     "Hands in her armpits, / or in your lap.",
     "Then warm them: / by the fire, / or in warm water?",
-    "Warm water. / Not hot. / No fire, no radiator, no hot bath.",
-    "Hard, frozen skin, / or blisters? / Go to A&E, or call 999.",
+    "Warm water. / Not hot. / No fire, no heater, no hot bath.",
+    "Hard, frozen skin, / or blisters? / Go to the ER, or call 911.",
     "A warm drink, / but no alcohol.",
     {
       "text": "Remember this, because one day…",

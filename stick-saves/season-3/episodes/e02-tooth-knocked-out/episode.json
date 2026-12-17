@@ -1,6 +1,6 @@
 {
   "title": "S3E2 tooth knocked out",
-  "vo_at": 1.0,
+  "vo_at": 1.0, "nooo": [1.0, 1.7],
   "gap": 0.3,
   "tail": 0.15,
   "lines": [
@@ -11,7 +11,7 @@
       "text": "Won't go back? / Keep it in milk, / not tap water.",
       "pre": 0.1
     },
-    "Then an emergency dentist, / as soon as possible. / No dentist? / Call 111.",
+    "Then an emergency dentist, / as soon as possible. / No dentist? / Go to the ER.",
     "Only for adult teeth. / Never put a baby tooth back.",
     {
       "text": "Because one day…",

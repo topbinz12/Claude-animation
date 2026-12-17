@@ -1,6 +1,6 @@
 {
   "title": "S3E1 carbon monoxide",
-  "vo_at": 1.0,
+  "vo_at": 1.0, "nooo": [1.0, 1.7],
   "gap": 0.3,
   "tail": 0.15,
   "lines": [
@@ -8,9 +8,9 @@
     "That can be carbon monoxide poisoning.",
     "Turn off the heater if you can. / Then everyone out. / Fresh air.",
     {"text": "Most people think it's just flu. / Don't go back in until you've had advice.", "pre": 0.15},
-    "Struggling to breathe, confused, or passed out? / Call 999.",
-    "Otherwise, call 111.",
-    "And fit a CO alarm in every room with a gas fire or boiler.",
+    "Struggling to breathe, confused, or passed out? / Call 911.",
+    "Otherwise, call Poison Control.",
+    "And put a CO alarm in every room with a gas fireplace or furnace.",
     {"text": "Because the next headache / might not be just a headache.", "pre": 0.1}
   ],
   "sound": {"parts": [[0, "drone"]], "key": 2, "bpm": 84, "amb": [["fire", 0, "L2", 0.5], ["wind", "L2", "L3", 0.6], ["room", "L3", "L7", 0.5], ["fire", "L7", 99, 0.5]]}

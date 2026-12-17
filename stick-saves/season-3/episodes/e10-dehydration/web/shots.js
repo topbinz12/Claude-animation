@@ -1,7 +1,7 @@
 // S3E10 Sickness bug and dehydration. Grandma's bedroom at night: sick all day, dizzy at the bathroom door with an empty glass. A/B = big gulps vs small sips.
 // Script follows NHS "Dehydration". Her face is pale green and fades as she sips. Loop: last shot = Grandma shuffling from the bed to the bathroom door = frame 1.
-window.SOURCE = 'NHS';
-window.HOOK = { l1: 'Grandma’s been sick all day.', l2: 'Is water enough?', col: '#e8352e', word: 'DRY?', emoji: '💧', wx: 850, wy: 640, wr: 160, wrot: .1 };
+window.SOURCE = 'Mayo Clinic · NHS';
+window.HOOK = { l1: 'Grandma’s been throwing up.', l2: 'Is water enough?', col: '#e8352e', word: 'DRY?', emoji: '💧', wx: 850, wy: 640, wr: 160, wrot: .1 };
 const FY = 1300, TEND = window.TOTAL, TEAL = '#2fb3a1', GX = 520, GS = 640, BEDY = FY - 300, SITX = 1010;
 const B = [0, cueIn(0, 'dry') - .1, LINE(1) - .12, LINE(2) - .12, LINE(3) - .12, LINE(4) - .12, cueIn(4, 'a') - .1, LINE(5) - .12, cueIn(5, 'call') - .1, LINE(6) - .12,
   cueIn(6, 'thats') - .1, LINE(7) - .12, TEND];
@@ -96,7 +96,7 @@ window.SHOTS = [
     plate(ctx, 'Ask a pharmacist', t - cueIn(4, 'pharmacist') + .1, { y: 520, col: '#e3ffe9' });
     const r = cueIn(4, 'rehydration'), p = popIn(t - r + .1, 0, .35);
     if (p > 0) { ctx.save(); scr(ctx); ctx.translate(560, 1010); ctx.scale(p, p); ctx.globalAlpha = clamp(p); ctx.shadowColor = 'rgba(0,0,0,.35)'; ctx.shadowBlur = 20; sachet3(ctx, -90, 0, 230, -.12); ctx.shadowColor = 'transparent'; milkCup(ctx, 140, 150, 200, .8, '#bfe2ff'); ctx.restore(); }
-    ctx.save(); scr(ctx); label(ctx, 'rehydration powder', 540, 1230, 52, '#2f7fe0', clamp((t - r - .2) / .2)); ctx.restore();
+    ctx.save(); scr(ctx); label(ctx, 'rehydration drink', 540, 1230, 52, '#2f7fe0', clamp((t - r - .2) / .2)); ctx.restore();
   } },
   // very tired, or still dizzy when she stands?
   { start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
@@ -108,7 +108,7 @@ window.SHOTS = [
     plate(ctx, 'Still dizzy when she stands?', t - cueIn(5, 'or') + .05, { y: 300, col: '#fff3d6' });
   } },
   // call 111
-  { start: B[8], end: B[9], tr: 'whip', draw(ctx, lt, t) { card(ctx, t, .4); tint(ctx, '#9ac4ff', .25); phone3(ctx, t - cueIn(5, 'call') + .5, t, '111'); } },
+  { start: B[8], end: B[9], tr: 'whip', draw(ctx, lt, t) { card(ctx, t, .4); tint(ctx, '#9ac4ff', .25); phone3(ctx, t - cueIn(5, 'call') + .5, t, 'Your doctor'); } },
   // confused, hard to wake, or cold, blotchy skin?
   { start: B[9], end: B[10], tr: 'cut', draw(ctx, lt, t) {
     card(ctx, t); wash(ctx, '#ff9a9a', .15); const at = w => cueIn(6, w) - B[9];
@@ -116,7 +116,7 @@ window.SHOTS = [
     plate(ctx, 'Any of these?', lt - .05, { y: 560, col: '#ffe3e3' });
   } },
   // that's 999
-  { start: B[10], end: B[11], tr: 'whip', draw(ctx, lt, t) { card(ctx, t, .4); wash(ctx, '#ff9a9a', .12); phone3(ctx, t - cueIn(6, 'thats') + .3, t, '999'); } },
+  { start: B[10], end: B[11], tr: 'whip', draw(ctx, lt, t) { card(ctx, t, .4); wash(ctx, '#ff9a9a', .12); phone3(ctx, t - cueIn(6, 'thats') + .3, t, '911'); } },
   // loop: Grandma shuffles from the bed to the bathroom door = frame 1
   { start: B[11], end: B[12], tr: 'whip', draw(ctx, lt) { frame1(ctx, lt - (B[12] - B[11])); } },
 ];
@@ -128,9 +128,9 @@ sfx(B[4], 'whip', .35); sfx(cueIn(3, 'sips') + .05, 'gulp', .35); sfx(cueIn(3, '
 sfx(B[5], 'whoosh', .3); ['tea', 'coffee', 'alcohol'].forEach((w, i) => { sfx(cueIn(4, w) - .2, 'pop', .3, 520 + i * 60); sfx(cueIn(4, w) + .15 + (i === 2 ? .05 : 0), 'x', .3); });
 sfx(B[6], 'whip', .35); sfx(cueIn(4, 'rehydration') - .1, 'pop', .4, 600);
 sfx(B[7], 'whoosh', .3); sfx(cueIn(5, 'stands') - .3, 'whoosh', .25);
-sfx(B[8], 'whip', .4); sfxDial(cueIn(5, 'call') - .5, '111');
+sfx(B[8], 'whip', .4); sfxDial(cueIn(5, 'call') - .5, 'Your doctor');
 sfx(B[9], 'whoosh', .3); ['confused', 'hard', 'cold'].forEach((w, i) => sfx(cueIn(6, w) - .15, 'pop', .35, 480 + i * 70));
-sfx(B[10], 'whip', .4); sfxDial(cueIn(6, 'thats') - .3, '999');
+sfx(B[10], 'whip', .4); sfxDial(cueIn(6, 'thats') - .3, '911');
 sfx(B[11], 'whoosh', .3); sfx(B[11] + .3, 'steps', .2, 6);
 window.MUSIC = [[0, 'piano'], [B[3], 'pluck'], [B[7], 'pulse'], [B[11], 'piano']];
 window.AMB = [['clock', 0, B[6], .3], ['traffic', B[6], B[7], .2], ['clock', B[7], TEND, .3]];

@@ -1,7 +1,7 @@
 // S3E15 Snake bite on a hike. Sunny winter heath: an adder slides off the trail, Dad sits on a rock holding his bitten hand. Myth = "suck the venom out" (movie scene, freeze, ❌).
 // Steps follow NHS "Snake bites" (reviewed 17 Jul 2026): don't suck, cut or tie; 999 or A&E straight away; stay calm, keep the bite still; jewellery off, loosen clothes near the bite;
 // don't go near the snake, a photo from a distance if safe; paracetamol, not ibuprofen or aspirin. Bite = two small dots, nothing graphic. Loop: back on the trail = frame 1.
-window.SOURCE = 'NHS';
+window.SOURCE = 'Mayo Clinic';
 window.HOOK = { l1: 'A snake just bit Dad.', l2: 'Suck the venom out?', col: '#e8352e', word: 'SNAKE!', emoji: '🐍', wx: 830, wy: 640, wr: 150, wrot: .1 };
 const FY = 1250, TEND = window.TOTAL, DX = 400, DS = 680, ROCK_H = .155 * DS, BLUE = '#2f6fd0';   // rock height = shin length, so Dad sits with his feet on the ground
 const B = [0, cueIn(0, 'most') - .1, cueIn(1, 'cut') - .35, LINE(2) - .12, LINE(3) - .12, LINE(4) - .12, cueIn(4, 'loosen') - .1, LINE(5) - .12, cueIn(5, 'if') - .1, LINE(6) - .12, LINE(7) - .12, TEND];
@@ -71,16 +71,16 @@ window.SHOTS = [
     const or = cueIn(2, 'or') - .15, ph0 = cueIn(2, 'call') - .5;
     if (t < or) {
       backdrop(ctx, c => { heath(c, camAt(t, 520, 1000, 1.1), t); rock(c); dad(c, t, { face: Object.assign({}, WORRY, { look: [.5, .3] }) }); }, .3, 8);
-      wash(ctx, '#10153f', .4); phone3(ctx, t - ph0, t, '999');
-      plate(ctx, 'Call 999 now', t - cueIn(2, 'call') + .05, { y: 300, col: '#ffe3e3' });
+      wash(ctx, '#10153f', .4); phone3(ctx, t - ph0, t, '911');
+      plate(ctx, 'Call 911 now', t - cueIn(2, 'call') + .05, { y: 300, col: '#ffe3e3' });
     } else {
       const u = t - or;
-      drawDentist(ctx, camAt(t, 560, 1000, .95, 1.5), t, { floor: 1240, day: 1, l1: 'A&E', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
+      drawDentist(ctx, camAt(t, 560, 1000, .95, 1.5), t, { floor: 1240, day: 1, l1: 'ER', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
       const k = easeOut(clamp(u / 1.1));
       car3(ctx, lerp(-460, 600, k), 1290, 760, t, { col: '#2fb3a1', lights: 1, driver: c => {
         drawStick(c, C(YOU, { x: 140, y: -255 + .765 * 230, s: 230, t, shadow: false, face: Object.assign({}, WORRY, { look: [.6, 0] }), arms: { L: [.9, -.6], R: [.9, -.6] } }));
         drawStick(c, C(DAD, { x: 40, y: -250 + .765 * 220, s: 220, t, shadow: false, arms: { L: [.35, -.15], R: [.35, -.15] }, face: Object.assign({}, WORRY, { look: [.5, .2] }) })); } });
-      plate(ctx, '…or A&E', u, { y: 300, col: '#e3f0ff' });
+      plate(ctx, '…or the ER', u, { y: 300, col: '#e3f0ff' });
     }
   } },
   // help him stay calm, and keep the bite still
@@ -100,7 +100,7 @@ window.SHOTS = [
   { start: B[5], end: B[6], tr: 'cut', draw(ctx, lt, t) {
     card(ctx, t, .3);
     handClose(ctx, t, clamp((lt - .25) / .6), clamp((lt - .45) / .7));
-    plate(ctx, 'Jewellery off', lt - .05, { y: 400, col: '#e3f0ff' });
+    plate(ctx, 'Jewelry off', lt - .05, { y: 400, col: '#e3f0ff' });
   } },
   // and loosen his sleeve, in case it swells
   { start: B[6], end: B[7], tr: 'whip', draw(ctx, lt, t) {
@@ -154,8 +154,8 @@ window.SHOTS = [
   // for pain: paracetamol. not ibuprofen, not aspirin
   { start: B[9], end: B[10], tr: 'cut', draw(ctx, lt, t) {
     card(ctx, t, .45); const at = w => cueIn(6, w) - B[9];
-    tiles(ctx, [[(c, s) => pillPack3(c, s, '#ffffff'), 'paracetamol', '#e3ffe9'], [(c, s) => pillPack3(c, s, '#ffb36b'), 'ibuprofen', '#ffe3e3'], [(c, s) => pillPack3(c, s, '#f4f1ea'), 'aspirin', '#ffe3e3']], lt,
-      { y: 960, s: 290, gap: 40, ts: [at('paracetamol') - .3, at('ibuprofen') - .3, at('aspirin') - .3], marks: ['check', 'x', 'x'], markAt: [at('paracetamol') + .55, at('ibuprofen') + .45, at('aspirin') + .45] });
+    tiles(ctx, [[(c, s) => pillPack3(c, s, '#ffffff'), 'acetaminophen', '#e3ffe9'], [(c, s) => pillPack3(c, s, '#ffb36b'), 'ibuprofen', '#ffe3e3'], [(c, s) => pillPack3(c, s, '#f4f1ea'), 'aspirin', '#ffe3e3']], lt,
+      { y: 960, s: 290, gap: 40, ts: [at('acetaminophen') - .3, at('ibuprofen') - .3, at('aspirin') - .3], marks: ['check', 'x', 'x'], markAt: [at('acetaminophen') + .55, at('ibuprofen') + .45, at('aspirin') + .45] });
     plate(ctx, 'For pain', lt - .05, { y: 560, col: '#fff3e0' });
   } },
   // loop: back on the trail = frame 1
@@ -166,13 +166,13 @@ const fz = cueIn(0, 'out') + .3;
 sfx(.15, 'rustle', .25, 1.4);
 sfx(B[1], 'whoosh', .3); sfx(B[1] + .05, 'stamp', .3); sfx(fz, 'scratch', .4); sfx(cueIn(1, 'dont'), 'x', .5);
 sfx(B[2], 'whip', .35); sfx(cueIn(1, 'cut') - .25, 'pop', .3, 560); sfx(cueIn(1, 'cut') + .2, 'x', .4); sfx(cueIn(1, 'tie') - .25, 'pop', .3, 620); sfx(cueIn(1, 'tight') + .15, 'x', .4);
-sfxDial(cueIn(2, 'call') - .5, '999'); sfx(cueIn(2, 'or') - .15, 'whoosh', .3); sfx(cueIn(2, 'or') - .1, 'car', .35, 1.2);
+sfxDial(cueIn(2, 'call') - .5, '911'); sfx(cueIn(2, 'or') - .15, 'whoosh', .3); sfx(cueIn(2, 'or') - .1, 'car', .35, 1.2);
 sfx(B[4], 'whip', .35); sfx(cueIn(3, 'calm') - .1, 'exhale', .35); sfx(cueIn(3, 'keep') - .05, 'ok', .3);
 sfx(B[5], 'whoosh', .3); sfx(B[5] + .7, 'pop', .3, 900); sfx(B[5] + .9, 'click', .35);
 sfx(B[6], 'whip', .35); sfx(cueIn(4, 'loosen'), 'zip', .35); sfx(cueIn(4, 'swells') - .1, 'pop', .25, 400);
 sfx(B[7], 'whoosh', .3); sfx(B[7] + .25, 'down', .35);
 sfx(B[8], 'whip', .35); sfx(cueIn(5, 'snap'), 'shutter', .5);
-sfx(B[9], 'whoosh', .3); sfx(cueIn(6, 'paracetamol') - .3, 'pop', .3, 600); sfx(cueIn(6, 'paracetamol') + .55, 'ok', .4);
+sfx(B[9], 'whoosh', .3); sfx(cueIn(6, 'acetaminophen') - .3, 'pop', .3, 600); sfx(cueIn(6, 'acetaminophen') + .55, 'ok', .4);
 sfx(cueIn(6, 'ibuprofen') - .3, 'pop', .3, 560); sfx(cueIn(6, 'ibuprofen') + .45, 'x', .4); sfx(cueIn(6, 'aspirin') - .3, 'pop', .3, 520); sfx(cueIn(6, 'aspirin') + .45, 'x', .4);
 sfx(B[10], 'whoosh', .3); sfx(B[10] + .2, 'rustle', .25, 1.5); sfx(TEND + BITE, 'hit', .4); sfx(TEND + BITE + .05, 'gasp', .4);
 window.MUSIC = [[0, 'twang'], [fz, 'none'], [B[2], 'twang']];

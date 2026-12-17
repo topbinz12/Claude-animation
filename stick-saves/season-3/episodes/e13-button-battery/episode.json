@@ -1,15 +1,15 @@
 {
   "title": "S3E13 button battery swallowed",
-  "vo_at": 1.0,
+  "vo_at": 1.0, "nooo": [1.0, 1.7],
   "gap": 0.45,
   "tail": 0.15,
   "lines": [
     "Mom just swallowed a battery. / Most people wait for it to pass.",
-    "Don't wait, / even if she seems fine. / Go to A&E now, / or call 999.",
-    "Even a flat one / can do serious harm in two hours.",
+    "Don't wait, / even if she seems fine. / Go to the ER now, / or call 911.",
+    "Even a dead one / can do serious harm in two hours.",
     "Nothing to eat or drink.",
     "Don't make her sick.",
-    "Grab the packet, so the hospital knows the type. / But don't waste time looking.",
+    "Grab the package, so the hospital knows the type. / But don't waste time looking.",
     "Keep batteries away from pills, / and check pills before you swallow them.",
     {
       "text": "Because one day, Mom just swallowed…",

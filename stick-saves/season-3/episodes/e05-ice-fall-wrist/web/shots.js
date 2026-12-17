@@ -1,6 +1,6 @@
 // S3E5 Ice fall, bent wrist. Grandma slipped on the icy front path on a sunny frosty morning, milk bottle knocked over. Myth = "straighten it". Loop: last shot = frame 1.
 // The wrist is a cartoon kink (no bone, no blood). Script follows British Red Cross "Broken bones and fractures"; no cold pack in the video (the page doesn't mention one).
-window.SOURCE = 'British Red Cross';
+window.SOURCE = 'Mayo Clinic · Red Cross';
 window.HOOK = { l1: 'Grandma’s wrist looks bent.', l2: 'Do you straighten it?', col: '#e8352e', word: 'WRIST\nBENT!', emoji: '🧊', wx: 830, wy: 650, wr: 180, wrot: .1 };
 const FY = 1150, TEND = window.TOTAL, GX = 470, GY = 1450, GS = 720, TEAL = '#2fb3a1', LILAC = '#a77be0';
 const B = [0, cueIn(0, 'most') - .1, LINE(1) - .1, LINE(2) - .12, LINE(3) - .12, cueIn(3, 'a') - .1, LINE(4) - .12, LINE(5) - .12, LINE(6) - .12,
@@ -104,7 +104,7 @@ window.SHOTS = [
   } },
   // then get her to hospital
   { start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
-    drawDentist(ctx, camAt(t, 540, 860, .98 + lt * .02, 2), t, { floor: 1240, day: 1, l1: 'A&E', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
+    drawDentist(ctx, camAt(t, 540, 860, .98 + lt * .02, 2), t, { floor: 1240, day: 1, l1: 'ER', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
     const k = easeOut(clamp(lt / 2.1)), x = lerp(200, 580, k), wl = walkLegs(t * (1 - k * .6), 9, .45 * (1 - k * .6));
     drawStick(ctx, C(GRANDMA, { x, y: 1340, s: 600, t, legs: wl, arms: { L: { ik: [.16, -.385] }, R: { ik: RW, bend: -1 } }, face: WORRY, scarf: '#ff5fa8', prop: (c, side, p, b) => { if (side === 'R') kink(c, p, b, t, 0); } }));
     drawStick(ctx, C(YOU, { x: x - 300, y: 1350, s: 620, t, legs: walkLegs(t + .2, 9, .45 * (1 - k * .6)), arms: walkArms(t, 9, .3 * (1 - k)), face: CALM }));
@@ -119,7 +119,7 @@ window.SHOTS = [
   // call 999
   { start: B[9], end: B[10], tr: 'cut', draw(ctx, lt, t) {
     backdrop(ctx, c => { icy(c, cam0(t), t); bottle(c); gran(c, t, { face: Object.assign({ look: [.55, .35] }, HURT) }); }, .4, 10); tint(ctx, '#9ac4ff', .25);
-    phone3(ctx, lt, t, '999');
+    phone3(ctx, lt, t, '911');
   } },
   // keep supporting it until help arrives: ambulance pulls up behind the garden wall
   { start: B[10], end: B[11], tr: 'whip', draw(ctx, lt, t) {
@@ -147,7 +147,7 @@ sfx(cueIn(3, 'cushion') - .15, 'pop', .35, 560); sfx(cueIn(3, 'cushion') + .35, 
 sfx(B[6], 'whip', .4); sfx(cueIn(4, 'above') - .2, 'pop', .35, 560); sfx(cueIn(4, 'below') - .2, 'pop', .35, 680); sfx(cueIn(4, 'injury'), 'ding', .3);
 sfx(B[7] + .05, 'steps', .35, 6); sfx(B[7] + .15, 'pop', .3, 600);
 sfx(B[8], 'whip', .4); sfx(cueIn(6, 'lot') - .2, 'pop', .35, 520); sfx(cueIn(6, 'cant') - .2, 'pop', .35, 640);
-sfxDial(B[9], '999');
+sfxDial(B[9], '911');
 sfx(B[10], 'whip', .35); sfx(cueIn(7, 'help') - .9, 'siren', .22, 2.4); sfx(B[10] + .1, 'pop', .3, 620);
 sfx(B[11], 'whoosh', .35);
 sfx(B[12] - .1, 'whoosh', .35);
