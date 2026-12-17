@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../../engine/web/lib.js"></script><script src="../../../engine/web/chars.js"></script><script src="../../../engine/web/env.js"></script><script src="../../../engine/web/env2.js"></script><script src="../../../engine/web/common.js"></script><script src="../../../engine/web/sets.js"></script><script src="../../../engine/web/s3.js"></script><script src="../../../engine/web/sets3.js"></script><script src="../../../engine/web/cover3.js"></script>
+<script src="words.js"></script><script src="shots.js"></script>
+<script>
+// S3E13 cover: Mom's scared face, hand at her throat, "?!"; inset = the hearing-aid battery card with one cell gone (ringed red)
+function coverShot(ctx, cam) { scene(ctx, cam, .3, { gone: 0, mark: .85 }); momSit(ctx, .3); const [qx, qy] = cam2scr(cam, CHX - 40, MY - 1.06 * MS); pop3(ctx, '?!', qx, qy, 150, 1, { col: '#ffd23a', rot: -.12 }); }
+window.COVER = { words: 'BATTERY!', emoji: '🔋', burst: '#e8352e', ty: 330, side: 'right', ix: 830, iy: 1190, ir: 190,
+  scene(ctx) { coverShot(ctx, { x: 484, y: 810, z: 1.7, r: 0 }); },
+  wideScene(ctx) { coverShot(ctx, { x: 611, y: 811, z: 1.4, r: 0 }); },
+  inset(ctx, x, y, r) { if (ctx.canvas.width > 1100) return;   // wide thumb shows the card in the scene instead
+    insetCircle(ctx, x, y, r, (c, R) => { c.scale(R / 200, R / 200); cellCard(c, 0, 150, 240, 0, { mark: 1 }); }, '#fff3e0'); } };
+makeCovers();
+</script></body></html>

@@ -946,3 +946,80 @@ function rubIcon(ctx, s, t) {
   const hx = Math.sin(t * 9) * s * .12; ellipse(ctx, hx, -s * .1, s * .14, s * .11); fillStroke(ctx, '#ffe0b8', 6);
   for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(hx, -s * .1, s * .22, sd < 0 ? Math.PI * .8 : -.25, sd < 0 ? Math.PI * 1.15 : .15); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.stroke(); }
 }
+
+// ===== E13: kitchen table, pills and button batteries =====
+// kitchen table, side view: top from x0 to x1 at y = top, legs down to the floor gy
+function table3(ctx, x0, x1, top, gy, col = '#d99a5e') {
+  for (const lx of [x0 + 60, x1 - 60]) { rrect(ctx, lx - 17, top + 20, 34, gy - top - 20, 8); fillStroke(ctx, '#a86c3c', 6); }
+  rrect(ctx, x0, top, x1 - x0, 40, 12); fillStroke(ctx, col, 7); line(ctx, x0 + 20, top + 12, x1 - 20, top + 12, 5, 'rgba(255,255,255,.35)');
+}
+// button battery face-on: silver disc with a + (o.tab = coloured sticker, as on hearing-aid cells; o.glow 0..1 = orange warning glow)
+function coinCell(ctx, x, y, r, o = {}) {
+  ctx.save();
+  if (o.glow > 0) { const g = ctx.createRadialGradient(x, y, r * .8, x, y, r * 2.2); g.addColorStop(0, `rgba(255,140,40,${.55 * o.glow})`); g.addColorStop(1, 'rgba(255,140,40,0)'); ctx.fillStyle = g; ctx.fillRect(x - r * 2.3, y - r * 2.3, r * 4.6, r * 4.6); }
+  const g = ctx.createLinearGradient(x - r, y - r, x + r, y + r); g.addColorStop(0, '#f6f8fb'); g.addColorStop(.5, '#b4bbc8'); g.addColorStop(1, '#e6e9ef');
+  circle(ctx, x, y, r); ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = Math.max(3, r * .09); ctx.strokeStyle = INK; ctx.stroke();
+  circle(ctx, x, y, r * .78); ctx.lineWidth = Math.max(2, r * .04); ctx.strokeStyle = 'rgba(60,70,90,.4)'; ctx.stroke();
+  if (o.tab) { circle(ctx, x, y, r * .55); fillStroke(ctx, o.tab, Math.max(2, r * .06)); rrect(ctx, x + r * .3, y - r * .2, r * .62, r * .4, r * .15); fillStroke(ctx, o.tab, Math.max(2, r * .06)); }
+  else text(ctx, '+', x, y + r * .05, r * .95, 'rgba(40,50,70,.8)');
+  ctx.beginPath(); ctx.arc(x, y, r * .86, -2.6, -1.9); ctx.lineWidth = Math.max(2, r * .07); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.restore();
+}
+// hearing-aid battery card, front view: coloured band with the size, 2 x 3 cells. y = bottom, s = width, gone = index of the missing cell (-1 none)
+function cellCard(ctx, x, y, s, gone = -1, o = {}) {
+  const h = s * 1.25, L = x - s / 2, T = y - h, col = o.col || '#ff8a1f', lab = o.lab || '13';
+  ctx.save(); ctx.translate(x, y); ctx.rotate(o.rot || 0); ctx.translate(-x, -y);
+  ctx.shadowColor = 'rgba(0,0,0,.25)'; ctx.shadowBlur = s * .08; ctx.shadowOffsetY = s * .03; rrect(ctx, L, T, s, h, s * .08); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.save(); rrect(ctx, L, T, s, h, s * .08); ctx.clip(); ctx.fillStyle = col; ctx.fillRect(L, T, s, h * .3); ctx.restore();
+  rrect(ctx, L, T, s, h, s * .08); fillStroke(ctx, null, Math.max(3, s * .03));
+  text(ctx, lab, x, T + h * .155, s * .27, '#ffffff', INK, s * .06); text(ctx, lab, x, T + h * .155, s * .27, '#ffffff');
+  for (let i = 0; i < 6; i++) {
+    const cx = L + s * (.22 + (i % 3) * .28), cy = T + h * (.5 + Math.floor(i / 3) * .3), r = s * .115;
+    if (i === gone) { ctx.save(); ctx.setLineDash([r * .4, r * .3]); circle(ctx, cx, cy, r); ctx.lineWidth = Math.max(2, s * .02); ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.stroke(); ctx.restore();
+      if (o.mark > 0) { circle(ctx, cx, cy, r * 1.5); ctx.lineWidth = s * .035; ctx.strokeStyle = `rgba(232,53,46,${o.mark})`; ctx.stroke(); } continue; }
+    coinCell(ctx, cx, cy, r, { tab: col });
+  }
+  ctx.restore();
+}
+// weekly pill box, front view: 7 lids with day letters. y = bottom, s = width, open = index of the open lid (-1 none)
+function pillOrg(ctx, x, y, s, open = -1, col = '#8fc3ff') {
+  const w = s / 7, h = s * .24, L = x - s / 2;
+  if (open >= 0) { const cx = L + w * (open + .5); ctx.save(); ctx.translate(cx, y - h); ctx.rotate(-.25); rrect(ctx, -w * .45, -w * .95, w * .9, w * .9, w * .14); fillStroke(ctx, col, Math.max(3, s * .012)); ctx.restore(); }
+  rrect(ctx, L, y - h, s, h, s * .03); fillStroke(ctx, '#ffffff', Math.max(3, s * .016));
+  'MTWTFSS'.split('').forEach((d, i) => {
+    const cx = L + w * (i + .5);
+    if (i === open) { rrect(ctx, cx - w * .4, y - h * .92, w * .8, h * .8, w * .12); fillStroke(ctx, '#eef3fa', Math.max(2, s * .01)); for (let j = 0; j < 2; j++) { ellipse(ctx, cx - w * .14 + j * w * .28, y - h * .78, w * .15, w * .1, j ? .4 : -.4); fillStroke(ctx, j ? '#ffd23a' : '#ffffff', Math.max(2, s * .008)); } return; }
+    rrect(ctx, cx - w * .42, y - h * .94, w * .84, h * .82, w * .12); fillStroke(ctx, col, Math.max(2, s * .01)); text(ctx, d, cx, y - h * .52, w * .48, INK);
+  });
+}
+// round white tablet (looks a lot like a button battery at a glance)
+function pill3(ctx, x, y, r, rot = 0, col = '#ffffff') { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); circle(ctx, 0, 0, r); fillStroke(ctx, col, Math.max(3, r * .09)); line(ctx, -r * .62, 0, r * .62, 0, Math.max(2, r * .08), 'rgba(0,0,0,.22)'); ctx.restore(); }
+// hourglass: k = share of the sand already fallen (0..1). x,y = centre, s = height
+function hourglass3(ctx, x, y, s, k) {
+  const w = s * .3, h = s * .45; ctx.save(); ctx.translate(x, y);
+  const glass = () => { ctx.beginPath(); ctx.moveTo(-w, -h); ctx.lineTo(w, -h); ctx.bezierCurveTo(w, -h * .35, w * .12, -h * .15, w * .1, 0); ctx.bezierCurveTo(w * .12, h * .15, w, h * .35, w, h); ctx.lineTo(-w, h); ctx.bezierCurveTo(-w, h * .35, -w * .12, h * .15, -w * .1, 0); ctx.bezierCurveTo(-w * .12, -h * .15, -w, -h * .35, -w, -h); ctx.closePath(); };
+  glass(); ctx.fillStyle = 'rgba(225,242,255,.75)'; ctx.fill();
+  ctx.save(); glass(); ctx.clip(); ctx.fillStyle = '#f2b94a';
+  const up = (1 - k) * h * .8, dn = k * h * .75; if (up > 1) ctx.fillRect(-w, -up, w * 2, up);
+  if (dn > 1) { ctx.fillRect(-w, h - dn, w * 2, dn); path(ctx, [[-w * .8, h - dn + 2], [0, h - dn - h * .14 * Math.min(1, k * 5)], [w * .8, h - dn + 2]]); ctx.fill(); }
+  ctx.restore();
+  if (k > 0 && k < 1) line(ctx, 0, -2, 0, h - dn - h * .1, Math.max(3, s * .014), '#e0a13a');
+  glass(); ctx.lineWidth = s * .025; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-w * .7, -h * .85); ctx.quadraticCurveTo(-w * .75, -h * .4, -w * .2, -h * .12); ctx.lineWidth = s * .018; ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineCap = 'round'; ctx.stroke();
+  for (const sx of [-1, 1]) { rrect(ctx, sx * w * 1.18 - s * .025, -h, s * .05, h * 2, s * .02); fillStroke(ctx, '#b07a4a', s * .015); }
+  for (const sy of [-1, 1]) { rrect(ctx, -w * 1.4, sy * h - s * .05, w * 2.8, s * .1, s * .035); fillStroke(ctx, '#c98a52', s * .02); }
+  ctx.restore();
+}
+// open drawer, seen from the front and a little above; junk flies out while k > 0. x,y = centre of the drawer front, s = width
+function drawer3(ctx, x, y, s, t, k = 1) {
+  const h = s * .3;
+  path(ctx, [[x - s * .5, y - h * .5], [x + s * .5, y - h * .5], [x + s * .44, y - h * 1.35], [x - s * .44, y - h * 1.35]]); fillStroke(ctx, '#8a5a36', Math.max(3, s * .012));
+  path(ctx, [[x - s * .44, y - h * 1.35], [x + s * .44, y - h * 1.35], [x + s * .4, y - h * 1.55], [x - s * .4, y - h * 1.55]]); fillStroke(ctx, '#6e4426', Math.max(3, s * .012));
+  ['🥄', '🔑', '📎', '🧷', '🔦', '🧻', '✏️'].forEach((em, i) => {
+    const R = rng(i + 90), ph = ((t * 1.25 + R()) % 1 + 1) % 1, a = -Math.PI / 2 + (R() - .5) * 1.8, d = ph * s * .75;
+    if (k <= 0) return; ctx.save(); ctx.globalAlpha = k * (1 - ph * ph);
+    ctx.translate(x + Math.cos(a) * d, y - h + Math.sin(a) * d + ph * ph * s * .55); ctx.rotate(ph * 7 * (R() - .5)); text(ctx, em, 0, 0, s * .13, INK, null, 0, 'Poppins', 400); ctx.restore();
+  });
+  rrect(ctx, x - s * .5, y - h * .5, s, h, s * .03); fillStroke(ctx, '#38c4b1', Math.max(3, s * .012));
+  rrect(ctx, x - s * .13, y - h * .1, s * .26, h * .2, h * .1); fillStroke(ctx, '#ffd36e', Math.max(2, s * .008));
+}
