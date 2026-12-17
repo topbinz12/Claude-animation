@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../../engine/web/lib.js"></script><script src="../../../engine/web/chars.js"></script><script src="../../../engine/web/env.js"></script><script src="../../../engine/web/env2.js"></script><script src="../../../engine/web/common.js"></script><script src="../../../engine/web/sets.js"></script><script src="../../../engine/web/s3.js"></script><script src="../../../engine/web/sets3.js"></script><script src="../../../engine/web/cover3.js"></script>
+<script src="words.js"></script><script src="shots.js"></script>
+<script>
+function coverShot(ctx, cam) { room(ctx, cam, .3); bucket3(ctx, 760, FY - 50, 130); gran(ctx, .3, { glass: 1, door: 1, wob: .8 }); tint(ctx, '#d8f5c8', .18); }
+window.COVER = { words: 'DRY?', emoji: '💧', burst: '#e8352e', ty: 330, side: 'right',
+  scene(ctx) { coverShot(ctx, { x: 567, y: 863, z: 1.9, r: 0 }); },
+  wideScene(ctx) { coverShot(ctx, { x: 775, y: 870, z: 1.1, r: 0 }); } };
+makeCovers();
+</script></body></html>

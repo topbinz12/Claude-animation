@@ -176,9 +176,9 @@ function milkCarton(ctx, x, y, s, rot = 0) {   // y = bottom
   rrect(ctx, -s * .3, -s * .62, s * .6, s * .3, 0); fillStroke(ctx, '#2f7fe0', s * .03); text(ctx, 'MILK', 0, -s * .46, s * .18, '#ffffff');
   ctx.restore();
 }
-function milkCup(ctx, x, y, s, fill = .7) {   // y = bottom, clear glass
+function milkCup(ctx, x, y, s, fill = .7, col = '#fbfbf6') {   // y = bottom, clear glass (col = drink)
   path(ctx, [[x - s * .32, y - s], [x + s * .32, y - s], [x + s * .26, y], [x - s * .26, y]]); ctx.fillStyle = 'rgba(220,240,255,.55)'; ctx.fill();
-  const fy = y - s * fill; path(ctx, [[x - s * (.26 + .06 * fill), fy], [x + s * (.26 + .06 * fill), fy], [x + s * .26, y], [x - s * .26, y]]); ctx.fillStyle = '#fbfbf6'; ctx.fill();
+  const fy = y - s * fill; path(ctx, [[x - s * (.26 + .06 * fill), fy], [x + s * (.26 + .06 * fill), fy], [x + s * .26, y], [x - s * .26, y]]); ctx.fillStyle = col; ctx.fill();
   path(ctx, [[x - s * .32, y - s], [x + s * .32, y - s], [x + s * .26, y], [x - s * .26, y]]); ctx.lineWidth = s * .04; ctx.strokeStyle = INK; ctx.stroke();
   line(ctx, x - s * .2, y - s * .85, x - s * .17, y - s * .2, s * .03, 'rgba(255,255,255,.8)');
 }
@@ -726,5 +726,76 @@ function xray3(ctx, x, y, w, k) {
   ctx.beginPath(); ctx.arc(w * .14, -h * .06, w * .14, -Math.PI * .42, Math.PI * .5); ctx.lineWidth = w * .055; ctx.strokeStyle = bone; ctx.stroke();
   const bx = lerp(-w * .06, w * .11, k), by = lerp(h * .14, -h * .06, k);
   line(ctx, bx - w * .01, by + w * .05, bx - w * .08, h * .46, w * .13, bone); circle(ctx, bx, by, w * .1); ctx.fillStyle = bone; ctx.fill();
+  ctx.restore();
+}
+
+// ===== E10: Grandma's bedroom at night (lit en-suite door on the left, bedside lamp, bed on the right) =====
+function bucket3(ctx, x, gy, s, col = '#2f7fe0') {   // empty plastic bucket, gy = floor
+  ctx.save(); ctx.translate(x, gy); ctx.scale(s / 200, s / 200);
+  ellipse(ctx, 0, 2, 95, 14); ctx.fillStyle = 'rgba(0,0,0,.25)'; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, -150, 92, 118, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke();   // handle
+  path(ctx, [[-85, -150], [85, -150], [66, 0], [-66, 0]]); fillStroke(ctx, col, 6);
+  ellipse(ctx, 0, -150, 85, 18); fillStroke(ctx, '#1f4f9a', 6); line(ctx, -52, -112, -42, -28, 9, 'rgba(255,255,255,.3)');
+  ctx.restore();
+}
+function drawBedroom(ctx, cam, t, o = {}) {
+  const fy = o.floor || 1300, lamp = o.lamp == null ? 1 : o.lamp; applyCam(ctx, cam, 1);
+  ctx.fillStyle = '#3b3a70'; ctx.fillRect(-1600, fy - 2600, 4300, 2600);
+  for (let x = -1600; x < 2700; x += 110) line(ctx, x, fy - 2600, x, fy, 4, 'rgba(255,255,255,.04)');
+  const lx = o.lampX || 560, gl = ctx.createRadialGradient(lx, fy - 500, 0, lx, fy - 500, 760); gl.addColorStop(0, `rgba(255,196,120,${.42 * lamp})`); gl.addColorStop(1, 'rgba(255,196,120,0)'); ctx.fillStyle = gl; ctx.fillRect(lx - 760, fy - 1300, 1520, 1300);
+  const wx = o.winX || 1050;   // window, moon, curtains
+  rrect(ctx, wx - 220, fy - 1380, 440, 420, 10); fillStroke(ctx, '#151d4d', 8);
+  circle(ctx, wx + 95, fy - 1260, 46); ctx.fillStyle = '#fff3cf'; ctx.fill();
+  for (let i = 0; i < 9; i++) { const R = rng(i + 1200); circle(ctx, wx - 195 + R() * 390, fy - 1360 + R() * 380, 2.5 + R() * 3); ctx.fillStyle = 'rgba(255,255,255,.7)'; ctx.fill(); }
+  line(ctx, wx, fy - 1380, wx, fy - 960, 8); line(ctx, wx - 220, fy - 1170, wx + 220, fy - 1170, 8);
+  rrect(ctx, wx - 300, fy - 1450, 600, 26, 12); fillStroke(ctx, '#c98a52', 6);
+  for (const sd of [-1, 1]) { path(ctx, [[wx + sd * 285, fy - 1430], [wx + sd * 160, fy - 1430], [wx + sd * 200, fy - 1150], [wx + sd * 175, fy - 900], [wx + sd * 290, fy - 900]]); fillStroke(ctx, '#8a4f9a', 7); }
+  photoFrame(ctx, o.lampX || 560, fy - 760, 170, 210, '#c98a52');   // photo over the bedside table
+  const dx = o.doorX || 160, dw = 340, dh = 820;   // en-suite door, light on
+  rrect(ctx, dx - dw / 2 - 26, fy - dh - 26, dw + 52, dh + 26, 6); fillStroke(ctx, '#f2ece2', 7);
+  ctx.fillStyle = '#fff1c8'; ctx.fillRect(dx - dw / 2, fy - dh, dw, dh);
+  for (let yy = fy - dh + 60; yy < fy; yy += 70) line(ctx, dx - dw / 2, yy, dx + dw / 2, yy, 3, 'rgba(120,160,190,.3)');
+  for (let xx = dx - dw / 2 + 70; xx < dx + dw / 2; xx += 70) line(ctx, xx, fy - dh, xx, fy, 3, 'rgba(120,160,190,.3)');
+  rrect(ctx, dx + 10, fy - 470, 160, 42, 14); fillStroke(ctx, '#ffffff', 6); line(ctx, dx + 90, fy - 428, dx + 90, fy - 300, 12, '#d8dee8');   // sink
+  path(ctx, [[dx - dw / 2, fy - dh], [dx - dw / 2 + 110, fy - dh + 44], [dx - dw / 2 + 110, fy - 34], [dx - dw / 2, fy]]); fillStroke(ctx, '#e6ddcd', 6); circle(ctx, dx - dw / 2 + 88, fy - dh / 2, 11); fillStroke(ctx, '#c9a24a', 4);
+  ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.strokeRect(dx - dw / 2, fy - dh, dw, dh);
+  ctx.fillStyle = '#4a3a66'; ctx.fillRect(-1600, fy - 36, 4300, 36); line(ctx, -1600, fy - 36, 2700, fy - 36, 4, 'rgba(0,0,0,.3)');   // skirting
+  ctx.fillStyle = '#5b4472'; ctx.fillRect(-1600, fy, 4300, 1600); line(ctx, -1600, fy, 2700, fy, 6);
+  const sp = ctx.createLinearGradient(0, fy, 0, fy + 650); sp.addColorStop(0, 'rgba(255,236,180,.45)'); sp.addColorStop(1, 'rgba(255,236,180,0)'); ctx.fillStyle = sp;
+  path(ctx, [[dx - dw / 2, fy], [dx + dw / 2, fy], [dx + dw / 2 + 300, fy + 650], [dx - dw / 2 - 140, fy + 650]]); ctx.fill();   // light spill
+  ellipse(ctx, 980, fy + 250, 540, 92); fillStroke(ctx, '#7a5c96', 6); ellipse(ctx, 980, fy + 250, 440, 64); ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.stroke();   // rug
+  // bedside table: lamp + clock
+  rrect(ctx, lx - 110, fy - 300, 220, 300, 10); fillStroke(ctx, '#a8714a', 6); line(ctx, lx - 110, fy - 170, lx + 110, fy - 170, 5); circle(ctx, lx, fy - 235, 9); fillStroke(ctx, '#e8c04a', 4); circle(ctx, lx, fy - 105, 9); fillStroke(ctx, '#e8c04a', 4);
+  rrect(ctx, lx - 50, fy - 330, 100, 30, 8); fillStroke(ctx, '#8a5a3a', 5); line(ctx, lx - 20, fy - 330, lx - 20, fy - 440, 8);
+  path(ctx, [[lx - 95, fy - 440], [lx + 55, fy - 440], [lx + 25, fy - 540], [lx - 65, fy - 540]]); fillStroke(ctx, lamp > .5 ? '#ffe2a6' : '#d8c8a8', 6);
+  rrect(ctx, lx + 30, fy - 380, 74, 50, 10); fillStroke(ctx, '#2b2730', 5); text(ctx, o.time || '3:12', lx + 67, fy - 354, 26, '#ff6b4a');
+  // bed: side view, headboard on the right
+  const bx = o.bedX || 1060;
+  rrect(ctx, bx + 330, fy - 560, 70, 560, 14); fillStroke(ctx, '#8a5a3a', 7);   // headboard
+  rrect(ctx, bx - 400, fy - 120, 50, 120, 8); fillStroke(ctx, '#8a5a3a', 6); rrect(ctx, bx + 290, fy - 120, 50, 120, 8); fillStroke(ctx, '#8a5a3a', 6);
+  rrect(ctx, bx - 420, fy - 300, 760, 190, 30); fillStroke(ctx, '#f4f0ff', 7);   // mattress
+  rrect(ctx, bx + 120, fy - 380, 200, 110, 46); fillStroke(ctx, '#ffffff', 6);   // pillow
+  ctx.beginPath(); ctx.moveTo(bx - 430, fy - 290); ctx.quadraticCurveTo(bx - 120, fy - 340, bx + 140, fy - 300); ctx.lineTo(bx + 140, fy - 70); ctx.quadraticCurveTo(bx - 140, fy - 50, bx - 440, fy - 90); ctx.closePath(); fillStroke(ctx, '#b48ad8', 7);   // duvet
+  for (let i = 0; i < 5; i++) { circle(ctx, bx - 360 + i * 110, fy - 190 + (i % 2) * 40, 14); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fill(); }
+}
+// water-drop gauge: level 1 full .. 0 empty (blue -> red when low)
+function dropMeter(ctx, x, y, s, level, lt = 1) {
+  const p = popIn(lt, 0, .3); if (p <= 0) return; const lv = clamp(level);
+  ctx.save(); ctx.translate(x, y); ctx.scale(p, p); ctx.globalAlpha = clamp(p);
+  const drop = () => { ctx.beginPath(); ctx.moveTo(0, -s * .62); ctx.bezierCurveTo(s * .14, -s * .38, s * .42, -s * .1, s * .42, s * .14); ctx.arc(0, s * .14, s * .42, 0, Math.PI); ctx.bezierCurveTo(-s * .42, -s * .1, -s * .14, -s * .38, 0, -s * .62); ctx.closePath(); };
+  ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 8; drop(); ctx.fillStyle = '#ffffff'; ctx.fill(); ctx.shadowColor = 'transparent';
+  ctx.save(); drop(); ctx.clip(); const top = s * .56 - lv * s * 1.18; ctx.fillStyle = lv > .35 ? '#5fb6ff' : '#ff6b4a'; ctx.fillRect(-s, top, s * 2, s * 2);
+  ctx.beginPath(); ctx.moveTo(-s, top); for (let i = 0; i <= 20; i++) ctx.lineTo(-s + i * s / 10, top + Math.sin(i * 1.3 + lt * 5) * s * .015); ctx.lineWidth = s * .02; ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.stroke(); ctx.restore();
+  drop(); ctx.lineWidth = s * .05; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore();
+}
+// oral rehydration sachet (no brand): s = width
+function sachet3(ctx, x, y, s, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  rrect(ctx, -s / 2, -s * .7, s, s * 1.4, s * .06); fillStroke(ctx, '#ffffff', s * .03);
+  for (let i = 0; i < 9; i++) line(ctx, -s / 2 + 8 + i * (s - 16) / 8, -s * .7 + 4, -s / 2 + 8 + i * (s - 16) / 8, -s * .62, s * .012, 'rgba(0,0,0,.25)');   // crimp
+  rrect(ctx, -s / 2, -s * .3, s, s * .42, 0); ctx.fillStyle = '#2f7fe0'; ctx.fill();
+  text(ctx, 'REHYDRATION', 0, -s * .09, fitSize(ctx, 'REHYDRATION', s * .14, s * .86), '#ffffff');
+  ctx.beginPath(); ctx.moveTo(0, s * .22); ctx.bezierCurveTo(s * .06, s * .3, s * .14, s * .38, s * .14, s * .46); ctx.arc(0, s * .46, s * .14, 0, Math.PI); ctx.bezierCurveTo(-s * .14, s * .38, -s * .06, s * .3, 0, s * .22); ctx.fillStyle = '#5fb6ff'; ctx.fill(); ctx.lineWidth = s * .02; ctx.strokeStyle = INK; ctx.stroke();
+  rrect(ctx, -s / 2, -s * .7, s, s * 1.4, s * .06); ctx.lineWidth = s * .03; ctx.strokeStyle = INK; ctx.stroke();
   ctx.restore();
 }
