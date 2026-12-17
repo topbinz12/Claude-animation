@@ -49,17 +49,6 @@ function levelBar(ctx, x, y, w, a) {
   rrect(ctx, x - w / 2 + 16, y - w * .2 + 16, w * .07, w * .4 - 32, 6); ctx.fillStyle = '#e8352e'; ctx.fill();
   text(ctx, 'FLAT', x + w * .06, y + 4, w * .2, '#e8352e'); ctx.restore();
 }
-// open hand, palm to camera (screen space): x,y = palm centre, s = palm width
-function palm3(ctx, x, y, s, sleeve = '#d0508f') {
-  rrect(ctx, x - s * .46, y + s * .3, s * .92, s * 1.8, s * .2); fillStroke(ctx, sleeve, 8);
-  for (let i = 0; i < 4; i++) { const fx = x - s * .33 + i * s * .22, len = s * (i === 1 || i === 2 ? .78 : .66), a = -Math.PI / 2 + (i - 1.5) * .13, tx = fx + Math.cos(a) * len, ty = y - s * .3 + Math.sin(a) * len;
-    line(ctx, fx, y - s * .2, tx, ty, s * .2 + 16); line(ctx, fx, y - s * .2, tx, ty, s * .2, SKIN); }
-  line(ctx, x + s * .38, y + s * .18, x + s * .72, y - s * .26, s * .22 + 16); line(ctx, x + s * .38, y + s * .18, x + s * .72, y - s * .26, s * .22, SKIN);
-  rrect(ctx, x - s * .5, y - s * .42, s, s * .92, s * .3); fillStroke(ctx, SKIN, 8);
-  ctx.save(); ctx.lineCap = 'round'; ctx.strokeStyle = 'rgba(160,100,70,.35)'; ctx.lineWidth = 6;
-  ctx.beginPath(); ctx.moveTo(x - s * .38, y - s * .16); ctx.quadraticCurveTo(x, y - s * .26, x + s * .34, y - s * .12); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(x + s * .05, y - s * .16); ctx.quadraticCurveTo(x - s * .02, y + s * .2, x + s * .22, y + s * .42); ctx.stroke(); ctx.restore();
-}
 const PILL = [425, 965], BATT = [655, 1075];   // diagonal, so the palm never reads as a face
 function palmItems(ctx) { palm3(ctx, 540, 1060, 400); pill3(ctx, PILL[0], PILL[1], 50, .3); coinCell(ctx, BATT[0], BATT[1], 50); }
 window.SHOTS = [

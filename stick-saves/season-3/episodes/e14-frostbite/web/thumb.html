@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../../engine/web/lib.js"></script><script src="../../../engine/web/chars.js"></script><script src="../../../engine/web/env.js"></script><script src="../../../engine/web/env2.js"></script><script src="../../../engine/web/common.js"></script><script src="../../../engine/web/sets.js"></script><script src="../../../engine/web/s3.js"></script><script src="../../../engine/web/sets3.js"></script><script src="../../../engine/web/cover3.js"></script>
+<script src="words.js"></script><script src="shots.js"></script>
+<script>
+// S3E14 cover: Big Sis's scared face over her two raised hands, fingertips pale; wet mittens dropped in the snow
+function coverShot(ctx, cam) {
+  const k = cam.z / 1.2, [hx, hy] = cam2scr(cam, SX, FY - .765 * SS);
+  hill(ctx, cam, 0); sledge3(ctx, 200, FY + 10, 420);
+  mitten3(ctx, 880, 1318, 130, -.5 + Math.PI / 2, '#3f7fd0', { wet: 1, t: 0 }); mitten3(ctx, 965, 1300, 130, .7 + Math.PI / 2, '#3f7fd0', { wet: 1, t: .4 });
+  sis(ctx, 0); breath3(ctx, SX + .14 * SS, FY - .74 * SS, 60, .8, 1, 1);
+  bigHands(ctx, 0, 0, 1, 200 * k, [hx - 145 * k, hx + 168 * k], hy + 420 * k);
+  snowfall(ctx, 0, 34, .7, 9, 1);
+}
+window.COVER = { words: 'NUMB!', emoji: '🥶', burst: '#e8352e', ty: 330, side: 'right',
+  scene(ctx) { coverShot(ctx, { x: 612, y: 900, z: 1.2, r: 0 }); },
+  wideScene(ctx) { coverShot(ctx, { x: 810, y: 925, z: 1.0, r: 0 }); } };
+makeCovers();
+</script></body></html>
