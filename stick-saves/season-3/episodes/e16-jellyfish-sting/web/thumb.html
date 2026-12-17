@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Poppins;font-weight:700;src:url(../../../engine/web/fonts/Poppins-Bold.ttf)}body{margin:0;background:#222}</style></head><body>
+<canvas id="wide" width="1280" height="720"></canvas><canvas id="tall" width="1080" height="1920"></canvas>
+<script src="../../../engine/web/lib.js"></script><script src="../../../engine/web/chars.js"></script><script src="../../../engine/web/env.js"></script><script src="../../../engine/web/env2.js"></script><script src="../../../engine/web/common.js"></script><script src="../../../engine/web/sets.js"></script><script src="../../../engine/web/s3.js"></script><script src="../../../engine/web/sets3.js"></script><script src="../../../engine/web/cover3.js"></script>
+<script src="words.js"></script><script src="shots.js"></script>
+<script>
+// S3E16 cover: Mom hopping in the shallows holding her stung leg (scared), the jellyfish beside her, Dad with the towel. Inset = the red wiggly welt with tentacle bits
+function coverShot(ctx, cam, o = {}) {
+  beach(ctx, cam, 0); jelly3(ctx, o.jx || 800, 1150, 160, .4);
+  if (o.dad !== false) dad(ctx, 0);
+  const lx = MX + .22 * MS, ly = FY - .25 * MS; burst(ctx, lx, ly, 56, 9, '#ffd23a'); shakeLines(ctx, lx, ly, 120, .3, 1, '#e8352e');
+  mom(ctx, 0, { face: Object.assign({}, SCARED, { look: [.4, .6] }) });
+  shallows(ctx, 0);
+}
+window.COVER = { words: 'STUNG!', emoji: '🪼', burst: '#e8352e', ty: 330, side: 'right', ix: 850, iy: 1580, ir: 175,
+  scene(ctx) { coverShot(ctx, { x: 520, y: 862, z: 1.05, r: 0 }); },
+  wideScene(ctx) { coverShot(ctx, { x: 831, y: 860, z: .9, r: 0 }, { jx: 760, dad: false }); },
+  inset(ctx, x, y, r) { if (ctx.canvas.width > 1100) return;   // the wide thumb has no room for it
+    insetCircle(ctx, x, y, r, (c, R) => { c.scale(R / 200, R / 200); calf3(c, -235, 10, 360, -.1, { welt: 1, bits: 3, shorts: PINK }); }, '#e3f6ff'); } };
+makeCovers();
+</script></body></html>

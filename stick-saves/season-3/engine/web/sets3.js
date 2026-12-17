@@ -1244,35 +1244,34 @@ function jelly3(ctx, x, y, s, t, o = {}) {
   ctx.beginPath(); ctx.arc(-s * .1, -s * .2, s * .22, Math.PI * 1.1, Math.PI * 1.45); ctx.lineWidth = s * .03; ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.stroke();
   ctx.restore();
 }
-// lower-leg close-up (screen space): knee at (x, y), pointing along rot, s = calf length; the foot bends up at the end.
-// o: { shorts, welt 0..1 (red wiggly sting lines), bits 0..1 (see-through tentacle bits on the welt), wet 0..1 }. Returns the welt centre.
-function bigLeg(ctx, x, y, s, rot = 0, o = {}) {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const w = s * .27;
+// one see-through tentacle bit (purple squiggle), centre (x, y), length s, angle a
+function jellyBit3(ctx, x, y, s, a = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(a); ctx.beginPath(); for (let k = 0; k <= 8; k++) { const xx = -s / 2 + k * s / 8, yy = Math.sin(k * 1.4) * s * .09; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
+  ctx.lineWidth = s * .14; ctx.strokeStyle = 'rgba(150,80,200,.9)'; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(); ctx.restore();
+}
+// lower-leg close-up (screen space): knee at (x, y), pointing along rot, s = calf length; the foot bends up at the end. The sting is low on the shin (soaks in a foot bowl).
+// o: { shorts, welt 0..1 (red wiggly sting lines), bits 0..3 (how many tentacle bits are still on), wet 0..1 }. Returns the welt centre and each bit's centre, in screen space.
+function calf3(ctx, x, y, s, rot = 0, o = {}) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); const w = s * .27, mx = s * .68, BITS = [[.02, .1, -.4], [-.12, -.06, .3], [.12, -.09, .1]];
   ctx.save(); ctx.translate(s * 1.0, 0); ctx.rotate(-.15); rrect(ctx, -w * .45, -w * 1.25, w * .9, w * 1.4, w * .42); fillStroke(ctx, SKIN, s * .016);
   for (let i = 0; i < 4; i++) { circle(ctx, -w * .3 + i * w * .2, -w * 1.22, w * .11); fillStroke(ctx, SKIN, s * .01); } ctx.restore();   // foot + toes
   rrect(ctx, -s * .1, -w / 2, s * 1.1, w, w / 2); fillStroke(ctx, SKIN, s * .016);
   rrect(ctx, -s * .5, -w * .66, s * .44, w * 1.32, w * .3); fillStroke(ctx, o.shorts || '#d0508f', s * .016);
-  const mx = s * .5;
   if ((o.welt || 0) > 0) { ctx.save(); ctx.globalAlpha = o.welt; ctx.lineCap = 'round';
-    for (const [dy, ph] of [[-w * .18, 0], [w * .02, 1.3], [w * .2, 2.4]]) { ctx.beginPath(); for (let k = 0; k <= 20; k++) { const xx = mx - s * .26 + k * s * .026, yy = dy + Math.sin(k * .9 + ph) * w * .07; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
-      ctx.lineWidth = s * .05; ctx.strokeStyle = 'rgba(255,120,120,.35)'; ctx.stroke(); ctx.lineWidth = s * .018; ctx.strokeStyle = '#e0444f'; ctx.stroke(); }
+    for (const [dy, ph] of [[-w * .18, 0], [w * .02, 1.3], [w * .2, 2.4]]) { ctx.beginPath(); for (let k = 0; k <= 16; k++) { const xx = mx - s * .19 + k * s * .0225, yy = dy + Math.sin(k * .9 + ph) * w * .07; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
+      ctx.lineWidth = s * .045; ctx.strokeStyle = 'rgba(255,120,120,.3)'; ctx.stroke(); ctx.lineWidth = s * .016; ctx.strokeStyle = '#e0444f'; ctx.stroke(); }
     ctx.restore(); }
-  if ((o.bits || 0) > 0) { ctx.save(); ctx.globalAlpha = o.bits; for (const [bx, by, a] of [[-.12, -.05, .3], [.04, .1, -.4], [.16, -.1, .1]]) { ctx.save(); ctx.translate(mx + bx * s, by * s); ctx.rotate(a); ctx.beginPath(); for (let k = 0; k <= 8; k++) { const xx = -s * .07 + k * s * .0175, yy = Math.sin(k * 1.4) * s * .012; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); } ctx.lineWidth = s * .014; ctx.strokeStyle = 'rgba(160,90,210,.85)'; ctx.lineCap = 'round'; ctx.stroke(); ctx.restore(); } ctx.restore(); }
+  BITS.forEach(([bx, by, a], i) => { const al = clamp((o.bits || 0) - i); if (al <= 0) return; ctx.save(); ctx.globalAlpha = al; jellyBit3(ctx, mx + bx * s, by * s, s * .13, a); ctx.restore(); });
   if ((o.wet || 0) > 0) { ctx.save(); ctx.globalAlpha = o.wet; for (let i = 0; i < 8; i++) { const R = rng(i + 77); ellipse(ctx, s * (.05 + R() * .9), (R() - .5) * w * .7, s * .016, s * .011); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill(); } ctx.restore(); }
   ctx.restore();
-  return { mx: x + Math.cos(rot) * mx, my: y + Math.sin(rot) * mx };
+  const P = (px, py) => [x + Math.cos(rot) * px - Math.sin(rot) * py, y + Math.sin(rot) * px + Math.cos(rot) * py], [wx, wy] = P(mx, 0);
+  return { mx: wx, my: wy, bits: BITS.map(([bx, by]) => P(mx + bx * s, by * s)) };
 }
 // bank card (x,y = centre of its leading edge when rot = 0 it lies flat, edge on the right), s = width
 function bankCard3(ctx, x, y, s, rot = 0) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
   rrect(ctx, -s, -s * .315, s, s * .63, s * .06); const g = ctx.createLinearGradient(-s, 0, 0, 0); g.addColorStop(0, '#2f6fd0'); g.addColorStop(1, '#6a4fd0'); ctx.fillStyle = g; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.stroke();
   rrect(ctx, -s * .82, -s * .12, s * .16, s * .12, s * .02); fillStroke(ctx, '#ffd23a', 4); line(ctx, -s * .85, s * .14, -s * .3, s * .14, 6, 'rgba(255,255,255,.7)');
-  ctx.restore();
-}
-// tweezers: tips at (x, y), pointing along rot, s = length
-function tweezers3(ctx, x, y, s, rot = 0) {
-  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.lineCap = 'round';
-  for (const sd of [-1, 1]) { ctx.beginPath(); ctx.moveTo(0, sd * 3); ctx.lineTo(-s * .55, sd * s * .07); ctx.lineTo(-s, sd * s * .02); ctx.lineWidth = s * .06; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = s * .035; ctx.strokeStyle = '#cfd5df'; ctx.stroke(); }
   ctx.restore();
 }
 // tile icons: cold pack, chest pain (mini figure with a pain burst on the chest), bottle of water

@@ -1,0 +1,24 @@
+{
+  "title": "S3E16 jellyfish sting on holiday",
+  "vo_at": 1.0,
+  "gap": 0.45,
+  "tail": 0.15,
+  "lines": [
+    "Jellyfish sting! / Most people say: pee on it.",
+    "Don't. / The NHS says no.",
+    "Rinse it with: / bottled water, / or seawater?",
+    "Seawater. / Not fresh water.",
+    "Anything stuck on? / Lift it off with tweezers, / or the edge of a bank card. / Not bare hands.",
+    "Then soak it in very warm water, / for at least 30 minutes.",
+    "No ice, / no cold pack.",
+    "Trouble breathing, / chest pain, / or passing out? / Go to A&E, or call 999.",
+    {
+      "text": "Send this to that friend, because one day…",
+      "pre": 0.15
+    }
+  ],
+  "sound": {
+    "key": 9,
+    "bpm": 104
+  }
+}
