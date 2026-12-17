@@ -1,6 +1,6 @@
 # S3E15: Snake bite on a hike
 
-Files: `e15-snake-bite.mp4` (1080x1920, 30 fps, 34.8 s, -14 LUFS), `cover-9x16.jpg` (Shorts cover), `cover-16x9.jpg` (1280x720 thumbnail), `stills.jpg` (frame checks).
+Files: `e15-snake-bite.mp4` (1080x1920, 30 fps, 36.7 s, -14 LUFS), `cover-9x16.jpg` (Shorts cover), `cover-16x9.jpg` (1280x720 thumbnail), `stills.jpg` (frame checks).
 Post: Tue 12 Jan, 17:00 ET (22:00 UK). Not made for kids.
 
 ## Titles
@@ -14,11 +14,11 @@ Backups:
 A snake just bit Dad. Most people try to suck the venom out. Don't.
 
 1. Don't suck it, cut it, or tie anything tight around it.
-2. Call 999 (UK) / 911 (US) / 112 (EU) now, or get him to A&E.
-3. Help him stay calm, and keep the bitten part as still as you can. Most snake bites in the UK aren't serious and can be treated.
-4. Take off any jewellery and loosen clothes near the bite, in case it swells.
-5. Don't go near the snake or try to catch it. If it's safe, take a photo from a distance, or remember its colour and pattern.
-6. For pain: paracetamol. Not ibuprofen or aspirin (they can make bleeding worse).
+2. Call 911 now, or get him to the ER.
+3. Help him stay calm, and keep the bitten part as still as you can. Most snake bites can be treated, so get help fast.
+4. Take off any jewelry and loosen clothes near the bite, in case it swells.
+5. Don't go near the snake or try to catch it. If it's safe, take a photo from a distance, or remember its color and pattern.
+6. For pain: acetaminophen. Not ibuprofen or aspirin (they can make bleeding worse).
 
 🩹 Walking first-aid kit: [ADD AMAZON LINK] (affiliate link)
 🖨️ Outdoor & Travel Cheat Sheet (snake bites, frostbite and more): tap my name → link at the top.
@@ -26,7 +26,7 @@ A snake just bit Dad. Most people try to suck the venom out. Don't.
 ⚠️ This is not medical training. Take a certified first-aid course to learn it properly.
 Emergency: 911 (US) · 999 (UK) · 112 (EU). Anywhere else, call your local emergency number.
 
-Source: NHS "Snake bites" (reviewed 17 Jul 2026). Checked 17 Dec 2026.
+Sources: Mayo Clinic (Snakebites: First aid) · NHS "Snake bites" (reviewed 17 Jul 2026). Checked 16-17 Dec 2026.
 
 #snakebite #adder #hiking #firstaid #shorts
 
@@ -48,3 +48,4 @@ Would you have tried to suck it out? Be honest 🐍 Snake bites are on the Outdo
 - Not graphic: the bite is two small red dots. The adder is a cartoon (grey-brown, dark zigzag). The knife is only an emoji tile with ❌.
 - The voice says 999 and A&E (UK page). The phone chip says "999 UK · 911 US", and the description lists all three numbers.
 - Seizure-safe: no flashing. The photo "snap" is one soft fade.
+- 17 Dec: switched to a US audience. Voice and screen say 911, the ER, and your doctor / Poison Control instead of 999, A&E and NHS 111. Video re-voiced and re-rendered. NOOOO! scream added at 1.0-2.7 s (voice now starts at 2.7 s). On-screen badge now leads with the US source. US ambulance.

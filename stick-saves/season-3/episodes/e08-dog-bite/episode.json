@@ -1,16 +1,16 @@
 {
   "title": "S3E8 dog bite",
-  "vo_at": 1.0,
+  "vo_at": 1.0, "nooo": [1.0, 1.7],
   "gap": 0.45,
   "tail": 0.15,
   "lines": [
-    "A dog just bit her. / Most people slap a plaster on it.",
+    "A dog just bit her. / Most people slap a bandage on it.",
     "First, / wash it with soap and warm water.",
     "Bleeding a lot? / Press a clean pad on it.",
     "Not bleeding? / Gently squeeze it, / so it bleeds a little.",
     "Then pat it dry, / and cover it.",
-    "Bitten on the hands, / feet, / face, / or head? / Or hot and swollen later? / Call 111.",
-    "Large or deep, / or won't stop bleeding? / Go to A&E.",
+    "Bitten on the hands, / feet, / face, / or head? / Or hot and swollen later? / Call your doctor.",
+    "Large or deep, / or won't stop bleeding? / Go to the ER.",
     {"text": "So next time a dog bites her…", "pre": 0.15}
   ],
   "sound": {"key": 5, "bpm": 96}

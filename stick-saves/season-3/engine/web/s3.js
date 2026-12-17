@@ -13,7 +13,7 @@ const CALM = { eyes: 'normal', mouth: 'smile', browAng: 0 };
 // sound cues, collected while shots.js loads (times come from the voice timeline); engine/sound3.py renders them
 const SFX = []; window.SFX = SFX;
 function sfx(t, kind, g = 1, p = null) { if (isFinite(t)) SFX.push([Math.round(t * 1000) / 1000, kind, g, p]); }
-function sfxDial(t0, num = '999') { for (let i = 0; i < num.length; i++) sfx(t0 + .45 + i * .16, 'dtmf', .7, num[i]); sfx(t0 + .5 + num.length * .16 + .25, 'ring', .45); }
+function sfxDial(t0, num = '911') { if (!/^\d+$/.test(num)) num = ''; for (let i = 0; i < num.length; i++) sfx(t0 + .45 + i * .16, 'dtmf', .7, num[i]); sfx(t0 + .5 + num.length * .16 + .25, 'ring', .45); }
 
 const scr = ctx => ctx.setTransform(1, 0, 0, 1, 0, 0);
 function fitSize(ctx, str, size, maxW, weight = 700) { ctx.font = `${weight} ${size}px Poppins`; const w = ctx.measureText(str).width; return w > maxW ? size * maxW / w : size; }
@@ -68,6 +68,7 @@ function myth3(ctx, str, lt, o = {}) {
 function hookAlpha(t, dur) {
   const HK = window.HOOK; if (!HK) return 0;
   const end = HK.end != null ? HK.end : clamp(LINE_END(0) + .15, 2.2, 4.6), back = HK.back != null ? HK.back : .45;
+  const NO = window.NOOO; if (NO && t >= NO[0] && t < NO[0] + NO[1]) return 0;   // banner off while YOU screams
   return Math.max(t < end ? clamp((end - t) / .25) : 0, back > 0 ? clamp((t - (dur - back)) / (back * .7)) : 0);
 }
 function coverWord(ctx, str, x, y, r, rot = .12, a = 1, emoji = '') {
@@ -99,17 +100,17 @@ function sourceBadge(ctx) {
   rrect(ctx, 36, 1420, w, 60, 30); ctx.fillStyle = 'rgba(255,255,255,.94)'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = INK; ctx.stroke();
   text(ctx, str, 36 + w / 2, 1451, 34, INK); ctx.restore();
 }
-// phone: dials num, then calls. Chip says which country uses the number (voice says 999; US viewers see 911)
-function phone3(ctx, lt, t, num = '999', o = {}) {
-  const x = o.x || 540, y = o.y || 930, w = o.w || 400, n = num.length, dt = .16;
+// phone: dials num, then calls. A name instead of digits ("Your doctor") skips the keypad and goes straight to calling.
+function phone3(ctx, lt, t, num = '911', o = {}) {
+  const x = o.x || 540, y = o.y || 930, w = o.w || 400, n = /^\d+$/.test(num) ? num.length : -3, dt = .16;
   const rise = easeOut(inv(0, .4, lt)), k = Math.floor((lt - .45) / dt);
-  const digits = lt < .45 ? '' : num.slice(0, Math.min(n, k + 1)), press = lt >= .45 && k < n && ((lt - .45) % dt) < .1 ? num[k] : '';
+  const digits = lt < .45 || n < 0 ? '' : num.slice(0, Math.min(n, k + 1)), press = lt >= .45 && k < n && ((lt - .45) % dt) < .1 ? num[k] : '';
   const call = lt > .5 + n * dt + .2;
   ctx.save(); scr(ctx); ctx.translate(x, lerp(2500, y, rise)); ctx.rotate(lerp(.25, -.04, rise) + Math.sin(t * 1.3) * .01);
   drawPhone(ctx, 0, 0, w, { mode: call ? 'call' : 'dial', digits: call ? num : digits, press, speaker: o.speaker || 0, t });
   ctx.restore();
-  const chip = o.chip != null ? o.chip : num === '999' ? '999 UK  ·  911 US' : num === '111' ? 'NHS 111  ·  UK' : '';
-  if (chip) label(ctx, chip, x, y - w * 1.14, 46, num === '999' ? '#e8352e' : '#2f7fe0', clamp((lt - .25) / .2));
+  const chip = o.chip || '';
+  if (chip) label(ctx, chip, x, y - w * 1.14, 46, num === '911' ? '#e8352e' : '#2f7fe0', clamp((lt - .25) / .2));
 }
 // emoji tiles popping in one by one: items = [[emoji, label, tileColour], ...]; o: { y, s, gap, cols, ts, labCol }
 function tiles(ctx, items, lt, o = {}) {
@@ -141,8 +142,8 @@ function clock3(ctx, x, y, r, lt, str, o = {}) {
   ctx.restore();
   if (str) label(ctx, str, x, y + r + 70, o.size || 56, o.labCol || '#2f7fe0', clamp(p));
 }
-// A&E / hospital sign
-function aeSign(ctx, x, y, s, str = 'A&E', lt = 1) {
+// ER / hospital sign
+function aeSign(ctx, x, y, s, str = 'ER', lt = 1) {
   const p = popIn(lt, 0, .3); if (p <= 0) return;
   ctx.save(); ctx.translate(x, y); ctx.scale(p, p); ctx.globalAlpha = clamp(p);
   ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6; rrect(ctx, -s / 2, -s * .21, s, s * .42, s * .05); ctx.fillStyle = '#1f5fc4'; ctx.fill(); ctx.shadowColor = 'transparent';
@@ -152,17 +153,24 @@ function aeSign(ctx, x, y, s, str = 'A&E', lt = 1) {
   ctx.restore();
 }
 // UK ambulance, side view (yellow/green chequers), blue light glows steadily (no flashing). gy = ground, s = length
+// blue six-armed Star of Life (US EMS mark)
+function starOfLife(ctx, x, y, r) {
+  ctx.save(); ctx.translate(x, y);
+  for (let i = 0; i < 3; i++) { ctx.save(); ctx.rotate(i * Math.PI / 3); rrect(ctx, -r * .26, -r, r * .52, r * 2, r * .06); fillStroke(ctx, '#1f5fc4', 4); ctx.restore(); }
+  for (let i = 0; i < 3; i++) { ctx.save(); ctx.rotate(i * Math.PI / 3); rrect(ctx, -r * .26 + 3, -r + 3, r * .52 - 6, r * 2 - 6, r * .05); ctx.fillStyle = '#1f5fc4'; ctx.fill(); ctx.restore(); }
+  line(ctx, 0, -r * .7, 0, r * .7, 5, '#ffffff'); ctx.restore();
+}
 function ambulance(ctx, x, gy, s, t, o = {}) {
   ctx.save(); ctx.translate(x, gy); ctx.scale((o.flip || 1) * s / 600, s / 600);
   const glow = .6 + .25 * Math.sin(t * 2.4);   // slow pulse, under 1 Hz
-  const g = ctx.createRadialGradient(150, -330, 0, 150, -330, 260); g.addColorStop(0, `rgba(80,150,255,${.55 * glow})`); g.addColorStop(1, 'rgba(80,150,255,0)'); ctx.fillStyle = g; ctx.fillRect(-120, -600, 540, 520);
+  const g = ctx.createRadialGradient(150, -330, 0, 150, -330, 260); g.addColorStop(0, `rgba(255,70,60,${.55 * glow})`); g.addColorStop(1, 'rgba(255,70,60,0)'); ctx.fillStyle = g; ctx.fillRect(-120, -600, 540, 520);
   rrect(ctx, -300, -300, 470, 250, 18); fillStroke(ctx, '#fbfbf2', 8);
   path(ctx, [[170, -300], [230, -300], [300, -190], [300, -50], [170, -50]]); fillStroke(ctx, '#fbfbf2', 8);
   path(ctx, [[186, -282], [228, -282], [278, -196], [186, -196]]); fillStroke(ctx, '#9fd3ff', 6);
-  ctx.save(); rrect(ctx, -300, -150, 600, 46, 0); ctx.clip(); for (let i = 0; i < 16; i++) { ctx.fillStyle = i % 2 ? '#3fae4f' : '#ffd23a'; ctx.fillRect(-300 + i * 38, -150, 38, 23); ctx.fillStyle = i % 2 ? '#ffd23a' : '#3fae4f'; ctx.fillRect(-300 + i * 38, -127, 38, 23); } ctx.restore();
+  ctx.fillStyle = '#d8262b'; ctx.fillRect(-300, -150, 600, 46);   // US: white body, red stripe
   line(ctx, -300, -150, 300, -150, 5); line(ctx, -300, -104, 300, -104, 5);
-  rrect(ctx, 120, -330, 70, 30, 10); fillStroke(ctx, `rgb(${70 + 60 * glow},${130 + 60 * glow},255)`, 6);
-  rrect(ctx, -250, -270, 150, 90, 10); fillStroke(ctx, '#d8ecff', 6); text(ctx, 'AMBULANCE', -20, -225, 40, '#1f5fc4');
+  rrect(ctx, 100, -330, 50, 30, 8); fillStroke(ctx, `rgb(255,${50 + 60 * glow},${40 + 50 * glow})`, 6); rrect(ctx, 150, -330, 50, 30, 8); fillStroke(ctx, '#fff4e0', 6);
+  starOfLife(ctx, -175, -225, 58); ctx.save(); ctx.translate(20, -225); ctx.scale(o.flip || 1, 1); text(ctx, 'AMBULANCE', 0, 0, 40, '#d8262b'); ctx.restore();
   for (const wx of [-190, 190]) { circle(ctx, wx, -50, 58); fillStroke(ctx, '#2b2730', 8); circle(ctx, wx, -50, 24); fillStroke(ctx, '#c9cfe0', 5); }
   ctx.restore();
 }

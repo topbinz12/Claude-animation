@@ -1,6 +1,6 @@
 {
   "title": "S3E5 ice fall, bent wrist",
-  "vo_at": 1.0,
+  "vo_at": 1.0, "nooo": [1.0, 1.7],
   "gap": 0.4,
   "tail": 0.15,
   "lines": [
@@ -9,8 +9,8 @@
     "Don't move it more than you have to.",
     "Support it, / with her other hand, / a cushion, / or a rolled-up coat.",
     "Support above and below the injury if you can.",
-    "Then get her to hospital.",
-    "In a lot of pain, or can't move? / Call 999.",
+    "Then get her to the hospital.",
+    "In a lot of pain, or can't move? / Call 911.",
     "Keep supporting it until help arrives.",
     {
       "text": "Because if Grandma's wrist looks bent…",

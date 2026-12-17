@@ -5,6 +5,8 @@ import json
 EP = json.load(open('episode.json'))
 t, gap = EP.get('vo_at', 1.0), EP.get('gap', .3)
 words, lines = [], []
+NO = EP.get('nooo')   # [start, length]: the viewer-friend screams NOOOO! right after the 1 s hook; the voice waits for it
+if NO: t += NO[1]; words.append({'w': 'NOOOO!', 's': round(NO[0] + .1, 3), 'e': round(NO[0] + NO[1] - .2, 3), 'line': -1})
 def merge(ws):
     out = []
     for w in ws:
@@ -25,5 +27,5 @@ for i, L in enumerate(EP['lines']):
 END = round(lines[-1][0] + lines[-1][1] + EP.get('tail', .12), 3)
 TOTAL = END
 json.dump({'lines': lines, 'end': END, 'total': TOTAL}, open('audio/timeline.json', 'w'), indent=1)
-open('web/words.js', 'w').write('const WORDS=' + json.dumps(words) + ';\nwindow.WORDS=WORDS;\nwindow.LINES=' + json.dumps(lines) + ';\nwindow.END=' + str(END) + ';window.TOTAL=' + str(TOTAL) + ';\n')
+open('web/words.js', 'w').write('const WORDS=' + json.dumps(words) + ';\nwindow.WORDS=WORDS;\nwindow.NOOO=' + json.dumps(NO) + ';\nwindow.LINES=' + json.dumps(lines) + ';\nwindow.END=' + str(END) + ';window.TOTAL=' + str(TOTAL) + ';\n')
 print('lines', [l[0] for l in lines]); print('end', END)

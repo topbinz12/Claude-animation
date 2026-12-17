@@ -1,18 +1,18 @@
 {
   "title": "S3E6 snowball in the eye",
-  "vo_at": 1.0,
+  "vo_at": 1.0, "nooo": [1.0, 1.7],
   "gap": 0.35,
   "tail": 0.15,
   "lines": [
     "Snowball, / right in Grandpa's eye. / Most people laugh it off.",
     "First, check his eye.",
     "Blood in the eye? / Odd-shaped pupil? / Double vision, / or he can't move it?",
-    "That's A&E. / Someone else drives, or call 999.",
+    "That's the ER. / Someone else drives, or call 911.",
     "No? / Wrap an ice pack in a cloth.",
     "Ten to twenty minutes on the bruise.",
     "Never ice straight on the skin. / And don't rub it.",
-    "Paracetamol for pain. / No aspirin, unless a doctor prescribed it.",
-    "Headache that won't go, / or blurry vision? / Call 111.",
+    "Acetaminophen for pain. / No aspirin, unless a doctor prescribed it.",
+    "Headache that won't go, / or blurry vision? / Call your doctor.",
     {
       "text": "So, next time a snowball hits…",
       "pre": 0.15

@@ -1,6 +1,6 @@
 {
   "title": "S3E9 dislocated shoulder",
-  "vo_at": 1.0,
+  "vo_at": 1.0, "nooo": [1.0, 1.7],
   "gap": 0.45,
   "tail": 0.15,
   "lines": [
@@ -9,8 +9,8 @@
     "Keep it still. / Don't move her upper arm.",
     "Support it in a sling, / or a towel.",
     "Ice pack on the shoulder. / Up to 20 minutes.",
-    "Can't move her arm, / or it looks out of place? / That's A&E.",
-    "Someone else drives. / Can't get there? / Call 999.",
+    "Can't move her arm, / or it looks out of place? / That's the ER.",
+    "Someone else drives. / Can't get there? / Call 911.",
     "Doctors put it back, / after an X-ray.",
     {"text": "So if Mom's shoulder pops out…", "pre": 0.15}
   ],

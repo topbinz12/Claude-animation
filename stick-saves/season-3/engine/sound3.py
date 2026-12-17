@@ -4,7 +4,7 @@
 #                        "amb": [[kind, start, end, gain], ...], "music_gain": .22, "amb_gain": .5}
 # shots.js may set window.MUSIC (= parts) and window.AMB (= amb) instead, timed from its cuts.
 # start/end = seconds, or "L3" (line 3 starts) / "E3" (line 3 ends). Styles: drone pulse piano pluck bounce steel rink strings twang warm
-import json, numpy as np
+import json, os, numpy as np
 from audio_lib import *
 TL = load_timeline(); TOTAL = TL['total']; N = int(round(TOTAL * SR))
 EP = json.load(open('episode.json')); S = EP.get('sound', {})
@@ -232,6 +232,8 @@ for i, (st, du, at) in enumerate(TL['lines']):
 VO = hp(VO, 90); envv = lp(np.abs(signal.hilbert(VO)), 20)
 VO = VO * np.where(envv > .15, (.15 / np.maximum(envv, 1e-6)) ** .4, 1.0); VO = VO / np.max(np.abs(VO)) * .9
 vtrack = np.clip(lp(np.abs(VO), 6) / .05, 0, 1)
+if EP.get('nooo'):   # NOOOO! right after the hook (Season 1-2 scream sample)
+    a0, d0 = EP['nooo']; VO = VO + scream_track(N, a0 + .05, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scream.wav'), 1.12, a0 + d0 - .1) * .5
 m = VO + music * S.get('music_gain', .22) * (1 - .55 * vtrack) + fx * .7 * (1 - .35 * vtrack) + ambb * S.get('amb_gain', .5) * (1 - .25 * vtrack)
 e = int(.008 * SR); m[:e] *= np.linspace(0, 1, e); m[-e:] *= np.linspace(1, 0, e)
 out = np.stack([m, m.copy()], 1); out = out / np.max(np.abs(out)) * .89

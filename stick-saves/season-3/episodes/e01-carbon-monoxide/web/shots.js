@@ -1,5 +1,5 @@
 // S3E1 Carbon monoxide at home. Dad + Mom, evening lounge with a gas fire. Warm fire glow vs cold grey haze. Loop: last shot = frame 1.
-window.SOURCE = 'NHS';
+window.SOURCE = 'CDC · NHS';
 window.HOOK = { l1: 'Everyone feels sick…', l2: 'only at home?', col: '#e8352e', word: 'HEADACHE?', emoji: '☠️', wx: 210, wy: 790, wr: 205, wrot: -.1 };
 const FY = 1150, TEND = window.TOTAL;
 const B = [0, cueIn(0, 'and') - .1, LINE(1) - .1, LINE(2) - .1, cueIn(2, 'then') - .1, LINE(3) - .12, cueIn(3, 'dont') - .1, LINE(4) - .12,
@@ -83,10 +83,10 @@ window.SHOTS = [
     tiles(ctx, [['🫁', 'breathing'], ['😵‍💫', 'confused'], ['💤', 'passed out']], lt, { y: 880, ts: [cue('breathe', 18.9) - B[7], cue('confused', 19.4) - B[7], cue('passed', 20.2) - B[7]], s: 260 });
     plate(ctx, 'Any of these?', lt, { col: '#ffe3e3' });
   } },
-  { start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) { backdrop(ctx, c => { lounge(c, cam0(t), t); }, .4); tint(ctx, '#ff9a9a', .3); phone3(ctx, lt, t, '999'); } },
+  { start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) { backdrop(ctx, c => { lounge(c, cam0(t), t); }, .4); tint(ctx, '#ff9a9a', .3); phone3(ctx, lt, t, '911'); } },
   { start: B[9], end: B[10], tr: 'whip', draw(ctx, lt, t) {
     backdrop(ctx, c => { outside(c, cam0(t), t, { open: .1 }); }, .3); tint(ctx, '#9ac4ff', .3);
-    phone3(ctx, lt, t, '111', { y: 980 }); plate(ctx, 'Otherwise', lt - .05, { col: '#dff0ff' });
+    phone3(ctx, lt, t, 'Poison Control', { y: 980, chip: '1-800-222-1222' }); plate(ctx, 'Otherwise', lt - .05, { col: '#dff0ff' });
   } },
   // fit a CO alarm: clicks on
   { start: B[10], end: B[11], tr: 'cut', draw(ctx, lt, t) {
@@ -100,8 +100,8 @@ window.SHOTS = [
   { start: B[11], end: B[12], tr: 'whip', draw(ctx, lt, t) {
     ctx.fillStyle = '#2b2f5e'; ctx.fillRect(0, 0, W, H);
     const card = (x, d, draw, lab) => { const p = popIn(lt, d); if (p <= 0) return; ctx.save(); ctx.translate(x, 900); ctx.scale(p, p); rrect(ctx, -230, -330, 460, 560, 36); fillStroke(ctx, '#b8aed8', 8); ctx.save(); rrect(ctx, -230, -330, 460, 560, 36); ctx.clip(); draw(); ctx.restore(); rrect(ctx, -230, -330, 460, 560, 36); fillStroke(ctx, null, 8); label(ctx, lab, 0, 290, 48, '#e8352e'); ctx.restore(); };
-    card(290, 0, () => { gasFire(ctx, 0, 160, 300, t, 1); coAlarm(ctx, 0, -230, 130, 1, t); }, 'gas fire');
-    card(790, cue('boiler', 29) - B[11] - .1, () => { boiler(ctx, 0, -160, 330); coAlarm(ctx, 150, -260, 110, 1, t); }, 'boiler');
+    card(290, 0, () => { gasFire(ctx, 0, 160, 300, t, 1); coAlarm(ctx, 0, -230, 130, 1, t); }, 'gas fireplace');
+    card(790, cue('furnace', 29) - B[11] - .1, () => { boiler(ctx, 0, -160, 330); coAlarm(ctx, 150, -260, 110, 1, t); }, 'furnace');
     plate(ctx, 'Every room with one', lt, { col: '#e3ffe9' });
   } },
   // loop: back to frame 1
@@ -114,8 +114,8 @@ sfx(B[4] + .05, 'door', .45); sfx(B[4] + .2, 'steps', .5, 5); sfx(cueIn(2, 'fres
 sfx(B[5] + .05, 'pop', .4, 520); sfx(cue('flu', 14.65) + .1, 'stamp', .8);
 sfx(B[6] + .95, 'x', .6); sfx(cueIn(3, 'until') - .05, 'pop', .35, 700);
 [cue('breathe', 18.9), cue('confused', 19.4), cue('passed', 20.2)].forEach((c, i) => sfx(c - .05, 'pop', .45, 520 + i * 90));
-sfxDial(B[8], '999'); sfxDial(B[9], '111');
-sfx(cueIn(6, 'alarm'), 'click', .7); sfx(cueIn(6, 'alarm') + .1, 'beep', .35, 1); sfx(B[11] + .05, 'pop', .4, 600); sfx(cue('boiler', 29) - .1, 'pop', .4, 720); sfx(cue('boiler', 29) + .3, 'ok', .35);
+sfxDial(B[8], '911'); sfxDial(B[9], 'Poison Control');
+sfx(cueIn(6, 'alarm'), 'click', .7); sfx(cueIn(6, 'alarm') + .1, 'beep', .35, 1); sfx(B[11] + .05, 'pop', .4, 600); sfx(cue('furnace', 29) - .1, 'pop', .4, 720); sfx(cue('furnace', 29) + .3, 'ok', .35);
 sfx(B[12] - .1, 'whoosh', .4);
 window.MUSIC = [[0, 'drone']];
 window.AMB = [['fire', 0, B[1], .5], ['wind', B[1], B[2], .55], ['fire', B[2], B[4], .5], ['wind', B[4], B[7], .55], ['room', B[7], B[12], .4], ["fire", B[12], TEND, .5]];

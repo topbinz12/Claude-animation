@@ -1,6 +1,6 @@
 // S3E6 Snowball in the eye (black eye). Snowball fight in a snowy back garden; your throw hits Grandpa right in the eye. A/B = ice on bare skin vs wrapped in a cloth.
 // Cartoon bruise ring only, no blood on the face. The red patch appears only on the drawn warning-sign eye icon. Loop: the last shot is your throw, landing on frame 1.
-window.SOURCE = 'NHS';
+window.SOURCE = 'Mayo Clinic · NHS';
 window.HOOK = { l1: 'Snowball, right in Grandpa’s eye.', l2: 'Laugh it off?', col: '#e8352e', word: 'RIGHT IN\nTHE EYE!', emoji: '❄️', wx: 270, wy: 700, wr: 165, wrot: -.1 };
 const FY = 1150, TEND = window.TOTAL, TEAL = '#2fb3a1', BRUISE = '#9b6bd6';
 const B = [0, cueIn(0, 'most') - .1, LINE(1) - .1, LINE(2) - .12, cueIn(2, 'double') - .1, LINE(3) - .12, cueIn(3, 'or') - .1, LINE(4) - .12, LINE(5) - .12,
@@ -80,17 +80,17 @@ window.SHOTS = [
   } },
   // that's A&E. someone else drives
   { start: B[5], end: B[6], tr: 'whip', draw(ctx, lt, t) {
-    drawDentist(ctx, camAt(t, 560, 1000, .95, 1.5), t, { floor: 1240, day: 1, l1: 'A&E', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
+    drawDentist(ctx, camAt(t, 560, 1000, .95, 1.5), t, { floor: 1240, day: 1, l1: 'ER', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
     const k = easeOut(clamp(lt / 1.5));
     car3(ctx, lerp(-460, 600, k), 1290, 760, t, { col: '#2f7fe0', driver: c => {
       drawStick(c, C(YOU, { x: 140, y: -255 + .765 * 230, s: 230, t, shadow: false, face: CALM, arms: { L: [.3, -.2], R: [.3, -.2] } }));
       drawStick(c, C(GP, { x: 40, y: -250 + .765 * 220, s: 220, t, shadow: false, face: Object.assign({ eyesL: 'squint' }, WORRY), arms: { L: { ik: [EYE[0], EYE[1]] }, R: [.3, -.2] } }));
       circle(c, 40 - EYE[0] * 220, -250 + .765 * 220 + EYE[1] * 220, .05 * 220); c.fillStyle = INK; c.fill(); } });
-    plate(ctx, 'That’s A&E', t - cueIn(3, 'ae') + .1, { y: 520, col: '#ffe3e3' });
+    plate(ctx, 'That’s the ER', t - cueIn(3, 'er') + .1, { y: 520, col: '#ffe3e3' });
     label(ctx, 'someone else drives', 600, 830, 50, '#2f7fe0', clamp((t - cueIn(3, 'someone')) / .2));
   } },
   // or call 999
-  { start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) { card(ctx, t); tint(ctx, '#9ac4ff', .25); phone3(ctx, lt, t, '999'); } },
+  { start: B[6], end: B[7], tr: 'cut', draw(ctx, lt, t) { card(ctx, t); tint(ctx, '#9ac4ff', .25); phone3(ctx, lt, t, '911'); } },
   // A/B: ice it on bare skin, or wrapped in a cloth?
   { start: B[7], end: B[8], tr: 'whip', draw(ctx, lt, t) {
     card(ctx, t); plate(ctx, 'No signs? Ice it:', lt - .05, { y: 560, col: '#e3f0ff' });
@@ -116,13 +116,13 @@ window.SHOTS = [
   // paracetamol for pain
   { start: B[10], end: B[11], tr: 'cut', draw(ctx, lt, t) {
     card(ctx, t); const p = popIn(lt, .05, .3);
-    if (p > 0) { ctx.save(); scr(ctx); ctx.translate(540, 900); ctx.scale(p, p); pillBox(ctx, 0, 0, 520, 'PARACETAMOL', TEAL, -.05); slam(ctx, 'check', 230, -170, 90, lt - (cueIn(7, 'pain') - B[10])); ctx.restore(); }
+    if (p > 0) { ctx.save(); scr(ctx); ctx.translate(540, 900); ctx.scale(p, p); pillBox(ctx, 0, 0, 520, 'ACETAMINOPHEN', TEAL, -.05); slam(ctx, 'check', 230, -170, 90, lt - (cueIn(7, 'pain') - B[10])); ctx.restore(); }
     plate(ctx, 'For pain', t - cueIn(7, 'for') + .1, { y: 560, col: '#dff7f3' });
   } },
   // no aspirin, unless a doctor prescribed it
   { start: B[11], end: B[12], tr: 'whip', draw(ctx, lt, t) {
     card(ctx, t); const at = w => cueIn(7, w) - B[11];
-    tiles(ctx, [[boxIcon('PARACETAMOL', TEAL), 'paracetamol', '#e3ffe9'], [boxIcon('ASPIRIN', '#e8352e'), 'aspirin', '#ffe3e3']], lt,
+    tiles(ctx, [[boxIcon('ACETAMINOPHEN', TEAL), 'acetaminophen', '#e3ffe9'], [boxIcon('ASPIRIN', '#e8352e'), 'aspirin', '#ffe3e3']], lt,
       { y: 860, s: 320, gap: 70, ts: [0, at('aspirin') - .2], marks: ['check', 'x'], markAt: [.2, at('aspirin') + .25] });
     label(ctx, 'unless a doctor prescribed it', 540, 1200, 44, '#e8352e', clamp((t - cueIn(7, 'unless')) / .2));
     plate(ctx, 'No aspirin', t - cueIn(7, 'no') + .1, { y: 520, col: '#ffe3e3' });
@@ -136,7 +136,7 @@ window.SHOTS = [
   } },
   // call 111
   { start: B[13], end: B[14], tr: 'cut', draw(ctx, lt, t) {
-    backdrop(ctx, c => { drawCottage(c, camAt(t, 640, 800, 1.1), t, { floor: 1250 }); armchair(c, 560, 1250, 480); }, .4, 10); tint(ctx, '#9ac4ff', .25); phone3(ctx, lt, t, '111');
+    backdrop(ctx, c => { drawCottage(c, camAt(t, 640, 800, 1.1), t, { floor: 1250 }); armchair(c, 560, 1250, 480); }, .4, 10); tint(ctx, '#9ac4ff', .25); phone3(ctx, lt, t, 'Your doctor');
   } },
   // loop: next time a snowball hits… (your throw, landing on frame 1)
   { start: B[14], end: B[15], tr: 'whip', draw(ctx, lt) { frame1(ctx, lt - (B[15] - B[14])); } },
@@ -154,15 +154,15 @@ sfx(B[1] + .05, 'boing', .3); sfx(cueIn(0, 'laugh') - .1, 'pop', .35, 700); sfx(
 sfx(B[2], 'whip', .4); sfx(B[2] + .05, 'pop', .35, 600); sfx(cueIn(1, 'check'), 'ding', .3);
 sfx(B[3] + .05, 'pop', .35, 520); sfx(cueIn(2, 'blood'), 'pop', .35, 440); sfx(cueIn(2, 'oddshaped'), 'pop', .35, 560);
 sfx(cueIn(2, 'double') - .15, 'pop', .35, 620); sfx(cueIn(2, 'cant') - .15, 'pop', .35, 700);
-sfx(B[5], 'whip', .4); sfx(B[5] + .05, 'car', .35, 1.4); sfx(cueIn(3, 'ae') - .05, 'pop', .4, 520);
-sfxDial(B[6], '999');
+sfx(B[5], 'whip', .4); sfx(B[5] + .05, 'car', .35, 1.4); sfx(cueIn(3, 'er') - .05, 'pop', .4, 520);
+sfxDial(B[6], '911');
 sfx(B[7], 'whip', .4); sfx(B[7] + .05, 'pop', .35, 560); [0, 1, 2].forEach(i => sfx(B[7] + .4 + i * (cueIn(4, 'cloth') - B[7] - .3) / 3, 'tick', .35)); sfx(cueIn(4, 'cloth') + .1, 'ok', .5);
 sfx(B[8] + .05, 'pop', .35, 620); [0, 1, 2, 3].forEach(i => sfx(B[8] + .5 + i * .5, 'tick', .25));
 sfx(B[9], 'whip', .4); sfx(cueIn(6, 'never') - .15, 'pop', .35, 520); sfx(cueIn(6, 'skin'), 'x', .45); sfx(cueIn(6, 'and') - .15, 'pop', .35, 640); sfx(cueIn(6, 'rub') + .1, 'x', .45);
 sfx(B[10] + .05, 'pop', .35, 600); sfx(cueIn(7, 'pain'), 'ok', .4);
 sfx(B[11], 'whip', .35); sfx(cueIn(7, 'aspirin') - .2, 'pop', .35, 520); sfx(cueIn(7, 'aspirin') + .25, 'x', .45); sfx(cueIn(7, 'unless'), 'pop', .25, 700);
 sfx(B[12], 'whoosh', .4); sfx(cueIn(8, 'headache') - .15, 'pop', .35, 520); sfx(cueIn(8, 'blurry') - .2, 'pop', .35, 640);
-sfxDial(B[13], '111');
+sfxDial(B[13], 'Your doctor');
 sfx(TEND - .6, 'whoosh', .4);
 window.MUSIC = [[0, 'bounce'], [B[3], 'pulse'], [B[7], 'bounce'], [B[12], 'pulse'], [B[14], 'bounce']];
 window.AMB = [['wind', 0, B[5], .3], ['traffic', B[5], B[7], .25], ['wind', B[7], B[12], .3], ['room', B[12], B[14], .3], ['wind', B[14], TEND, .3]];

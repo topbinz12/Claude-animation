@@ -1,6 +1,6 @@
 // S3E11 Tick bite. Kitchen after a woodland walk: a tick on Grandpa's leg, under a magnifying glass. A/B = grab the fat body vs right by the skin.
 // Script follows NHS "Lyme disease" (tick removal + when to see a GP). The voice never says burn or smother. Loop: last shot = Grandpa back in the kitchen chair = frame 1.
-window.SOURCE = 'NHS';
+window.SOURCE = 'CDC · NHS';
 window.HOOK = { l1: 'A tick on Grandpa’s leg.', l2: 'Pull it, squeeze it, burn it?', col: '#e8352e', word: 'TICK!', emoji: '🔍', wx: 840, wy: 620, wr: 150, wrot: .1 };
 const FY = 1250, TEND = window.TOTAL, GS = 640, CHX = 330, SEAT = FY - 112;
 const B = [0, cueIn(0, 'most') - .1, LINE(1) - .12, LINE(2) - .12, LINE(3) - .12, LINE(4) - .12, LINE(5) - .12, LINE(6) - .12, LINE(7) - .12, cueIn(7, 'see') - .1,
@@ -102,13 +102,12 @@ window.SHOTS = [
   { start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
     card(ctx, t); plate(ctx, 'Next 3 months', t - cueIn(7, 'next') + .05, { y: 300, col: '#fff3d6' });
     ctx.save(); scr(ctx); months3(ctx, 540, 620, 360, t - cueIn(7, 'three') + .1); ctx.restore();
-    tiles(ctx, [[(c, s) => rashIcon(c, s), 'round rash', '#ffe3e3'], ['🤒', 'feeling fluey', '#ffe3e3']], lt, { y: 1030, s: 280, gap: 60, ts: [cueIn(7, 'round') - .15 - B[8], cueIn(7, 'fluey') - .2 - B[8]] });
+    tiles(ctx, [[(c, s) => rashIcon(c, s), 'round rash', '#ffe3e3'], ['🤒', 'flu-like', '#ffe3e3']], lt, { y: 1030, s: 280, gap: 60, ts: [cueIn(7, 'round') - .15 - B[8], cueIn(7, 'flulike') - .2 - B[8]] });
   } },
-  // see a GP, or call 111
+  // see a doctor
   { start: B[9], end: B[10], tr: 'whip', draw(ctx, lt, t) {
-    card(ctx, t, .4); const c = cueIn(7, 'call');
-    if (t < c - .25) { tiles(ctx, [['🩺', '', '#e3f0ff']], lt, { y: 900, s: 380 }); plate(ctx, 'See a GP', lt - .05, { y: 520, col: '#e3f0ff' }); }
-    phone3(ctx, t - c + .5, t, '111');
+    card(ctx, t, .4);
+    tiles(ctx, [['🩺', '', '#e3f0ff']], lt, { y: 900, s: 380 }); plate(ctx, 'See a doctor', lt - .05, { y: 520, col: '#e3f0ff' });
   } },
   // and check your legs after every walk
   { start: B[10], end: B[11], tr: 'cut', draw(ctx, lt, t) {
@@ -134,8 +133,8 @@ sfx(B[4], 'whoosh', .3); sfx(cueIn(3, 'the') - .2, 'pop', .3, 520); sfx(cueIn(3,
 sfx(B[5], 'whip', .35); sfx(cueIn(4, 'skin'), 'click', .45); sfx(cueIn(4, 'skin') + .1, 'ding', .3);
 sfx(B[6], 'whoosh', .25); sfx(cueIn(5, 'up'), 'riser', .25); sfx(cueIn(5, 'up') + 1.5, 'pop', .35, 700);
 sfx(B[7], 'whip', .35); sfx(B[7] + .1, 'water', .3, 2.6); sfx(cueIn(6, 'soap') - .1, 'bubbles', .35);
-sfx(B[8], 'whoosh', .3); [0, .18, .36].forEach(d => sfx(cueIn(7, 'three') - .1 + d, 'pop', .3, 500 + d * 400)); sfx(cueIn(7, 'round') - .15, 'pop', .35, 520); sfx(cueIn(7, 'fluey') - .2, 'pop', .35, 600);
-sfx(B[9], 'whip', .35); sfx(B[9] + .05, 'pop', .35, 560); sfxDial(cueIn(7, 'call') - .5, '111');
+sfx(B[8], 'whoosh', .3); [0, .18, .36].forEach(d => sfx(cueIn(7, 'three') - .1 + d, 'pop', .3, 500 + d * 400)); sfx(cueIn(7, 'round') - .15, 'pop', .35, 520); sfx(cueIn(7, 'flulike') - .2, 'pop', .35, 600);
+sfx(B[9], 'whip', .35); sfx(B[9] + .05, 'pop', .35, 560); sfx(cueIn(7, 'see'), 'pop', .35, 560);
 sfx(B[10], 'whoosh', .3); sfx(B[10] + .1, 'steps', .2, 4); sfx(cueIn(8, 'legs') - .05, 'pop', .35, 600); sfx(cueIn(8, 'every') + .1, 'ding', .35);
 sfx(B[11], 'whoosh', .3); sfx(TEND - 2.0, 'pop', .35, 560);
 window.MUSIC = [[0, 'pluck'], [B[4], 'bounce'], [B[8], 'pulse'], [B[10], 'pluck']];

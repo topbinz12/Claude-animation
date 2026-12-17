@@ -1,6 +1,6 @@
 # S3E14: Frostbite in the snow
 
-Files: `e14-frostbite.mp4` (1080x1920, 30 fps, 33.6 s, -14 LUFS), `cover-9x16.jpg` (Shorts cover), `cover-16x9.jpg` (1280x720 thumbnail), `stills.jpg` (frame checks).
+Files: `e14-frostbite.mp4` (1080x1920, 30 fps, 34.9 s, -14 LUFS), `cover-9x16.jpg` (Shorts cover), `cover-16x9.jpg` (1280x720 thumbnail), `stills.jpg` (frame checks).
 Post: Mon 11 Jan, 17:00 ET (22:00 UK). Not made for kids. Same day: quiz Q6 at 12:00 ET.
 
 ## Titles
@@ -16,8 +16,8 @@ Her fingers are pale and numb. Most people rub them. Don't rub them.
 1. Get her inside, or somewhere sheltered.
 2. Take off her gloves and rings.
 3. Warm her hands in her armpits, or in your lap.
-4. Then warm water. Not hot. No fire, no radiator, no hot water bottle, no hot bath.
-5. Go to A&E, or call 999 (UK) / 911 (US) / 112 (EU), if she has hard, frozen skin, swelling and loss of feeling, blisters, or signs of hypothermia (shivering, slurred speech, slow breathing, tired and confused).
+4. Then warm water. Not hot. No fire, no heater, no hot water bottle, no hot bath.
+5. Go to the ER, or call 911, if she has hard, frozen skin, swelling and loss of feeling, blisters, or signs of hypothermia (shivering, slurred speech, slow breathing, tired and confused).
 6. A warm drink, but no alcohol.
 
 🧤 Insulated gloves: [ADD AMAZON LINK] (affiliate link)
@@ -26,7 +26,7 @@ Her fingers are pale and numb. Most people rub them. Don't rub them.
 ⚠️ This is not medical training. Take a certified first-aid course to learn it properly.
 Emergency: 911 (US) · 999 (UK) · 112 (EU)
 
-Source: NHS "Frostbite" (reviewed 9 Jun 2025). Checked 17 Dec 2026.
+Sources: Mayo Clinic (Frostbite: First aid) · NHS "Frostbite" (reviewed 9 Jun 2025). Checked 16-17 Dec 2026.
 
 #frostbite #wintersafety #sledging #firstaid #shorts
 
@@ -47,3 +47,4 @@ Did you know you shouldn't rub frostbite? 🧤 Frostbite and hypothermia are on 
 - Not graphic: no black skin, no wounds. Blisters are clear cartoon bubbles on a small hand icon. Big Sis is drawn the same size as You.
 - The voice says A&E and 999 (UK page). The phone chip says "999 UK · 911 US", and the description lists all three numbers.
 - Seizure-safe: no flashing. Snow and sparkles drift slowly.
+- 17 Dec: switched to a US audience. Voice and screen say 911 and the ER instead of 999 and A&E. Video re-voiced and re-rendered. NOOOO! scream added at 1.0-2.7 s (voice now starts at 2.7 s). On-screen badge now leads with the US source. US ambulance.

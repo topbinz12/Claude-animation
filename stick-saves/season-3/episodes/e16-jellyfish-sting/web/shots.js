@@ -1,10 +1,10 @@
 // S3E16 Jellyfish sting on holiday. Winter-sun beach: a jellyfish drifts off, Mom hops in the shallows holding her stung leg, Dad lifts a beach towel (the "pee on it" friend, PG). Myth = pee on it (freeze, ❌).
 // Steps follow NHS "Jellyfish and other sea creature stings" (reviewed 19 Jun 2024): don't pee on it; rinse with seawater, not fresh water; tweezers or a bank card edge, never bare hands;
 // soak in very warm water for at least 30 minutes; no ice or cold pack; A&E or 999 for trouble breathing, chest pain, passing out. Welt = red wiggly lines, nothing graphic. Loop: back to the beach = frame 1.
-window.SOURCE = 'NHS';
+window.SOURCE = 'Mayo Clinic · NHS';
 window.HOOK = { l1: 'Jellyfish sting!', l2: 'Pee on it?', col: '#e8352e', word: 'STUNG!', emoji: '🪼', wx: 860, wy: 640, wr: 150, wrot: .1 };
 const FY = 1250, SEA = FY + 40, TEND = window.TOTAL, MX = 520, MS = 680, DADX = 170, PINK = '#d0508f';
-const B = [0, cueIn(0, 'most') - .1, cueIn(1, 'the') - .15, LINE(2) - .12, cueIn(3, 'not') - .12, LINE(4) - .12, cueIn(4, 'or') - .1, cueIn(4, 'not') - .12, LINE(5) - .12,
+const B = [0, cueIn(0, 'most') - .1, cueIn(1, 'doctors') - .15, LINE(2) - .12, cueIn(3, 'not') - .12, LINE(4) - .12, cueIn(4, 'or') - .1, cueIn(4, 'not') - .12, LINE(5) - .12,
   LINE(6) - .12, LINE(7) - .12, cueIn(7, 'go') - .1, LINE(8) - .12, TEND];
 HOOK.end = B[1];
 const beach = (c, cam, tt, o) => drawBeach(c, cam, tt, Object.assign({ floor: SEA + 70 }, o));   // water's edge below the feet: people stand in the shallows
@@ -65,7 +65,7 @@ window.SHOTS = [
   // don't. the NHS says no.
   { start: B[2], end: B[3], tr: 'whip', draw(ctx, lt, t) {
     card(ctx, t, .45);
-    myth3(ctx, '“Do not pee\non the sting.”', lt, { y: 760, at: 99, size: 92, tag: 'THE NHS SAYS' });
+    myth3(ctx, '“Do not pee\non the sting.”', lt, { y: 760, at: 99, size: 92, tag: 'DOCTORS SAY' });
   } },
   // rinse it with: bottled water, or seawater? -> seawater
   { start: B[3], end: B[4], tr: 'cut', draw(ctx, lt, t) {
@@ -103,7 +103,7 @@ window.SHOTS = [
     const [bx, by] = along(m, push, -.06 * S); ctx.globalAlpha = 1 - clamp((d - db) / (.3 * S)); jellyBit3(ctx, bx, by, S * .13, .3 + (push - db) * .004); ctx.globalAlpha = 1;
     const [cx, cy] = along(m, d, -.06 * S); bankCard3(ctx, cx, cy, 250, LEG[3] + Math.PI / 2 - .5);
     ctx.restore();
-    plate(ctx, '…or the edge of a bank card', lt - .05, { y: 400, col: '#e3ffe9' });
+    plate(ctx, '…or the edge of a credit card', lt - .05, { y: 400, col: '#e3ffe9' });
   } },
   // not bare hands
   { start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
@@ -136,14 +136,14 @@ window.SHOTS = [
   } },
   // go to A&E, or call 999
   { start: B[11], end: B[12], tr: 'cut', draw(ctx, lt, t) {
-    drawDentist(ctx, camAt(t, 560, 1000, .95, 1.5), t, { floor: 1240, day: 1, l1: 'A&E', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
+    drawDentist(ctx, camAt(t, 560, 1000, .95, 1.5), t, { floor: 1240, day: 1, l1: 'ER', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
     const k = easeOut(clamp(lt / 1.1)), cl = cueIn(7, 'call');
     car3(ctx, lerp(-460, 600, k), 1290, 760, t, { col: '#2f6fd0', lights: 1, driver: c => {
       drawStick(c, C(DAD, { x: 140, y: -255 + .765 * 230, s: 230, t, shadow: false, face: Object.assign({}, WORRY, { look: [.6, 0] }), arms: { L: [.9, -.6], R: [.9, -.6] } }));
       drawStick(c, C(MOM, { x: 40, y: -250 + .765 * 220, s: 220, t, shadow: false, arms: { L: [.35, -.15], R: [.35, -.15] }, face: Object.assign({}, WORRY, { look: [.5, .2] }) })); } });
-    plate(ctx, 'A&E', t - cueIn(7, 'go') + .1, { y: 520, col: '#ffe3e3', out: cl - .6 - B[11] });
+    plate(ctx, 'ER', t - cueIn(7, 'go') + .1, { y: 520, col: '#ffe3e3', out: cl - .6 - B[11] });
     wash(ctx, '#10153f', .45 * clamp((t - cl + .6) / .3));
-    phone3(ctx, t - cl + .5, t, '999');
+    phone3(ctx, t - cl + .5, t, '911');
   } },
   // loop: back to the beach = frame 1
   { start: B[12], end: B[13], tr: 'whip', draw(ctx, lt) { frame1(ctx, lt - (B[13] - B[12])); } },
@@ -160,7 +160,7 @@ sfx(B[7], 'whoosh', .3); sfx(cueIn(4, 'bare') + .05, 'x', .45);
 sfx(B[8], 'whip', .35); sfx(B[8] + .05, 'water', .35, 1.2); sfx(cueIn(5, 'for') - .2, 'tick', .3); sfx(cueIn(5, 'for') + .4, 'tick', .3); sfx(cueIn(5, 'for') + 1, 'tick', .3);
 sfx(B[9], 'whoosh', .3); sfx(cueIn(6, 'ice') - .3, 'pop', .3, 600); sfx(cueIn(6, 'ice') + .15, 'x', .4); sfx(cueIn(6, 'cold') - .3, 'pop', .3, 560); sfx(cueIn(6, 'pack') + .1, 'x', .4);
 sfx(B[10], 'whip', .35); for (const w of ['trouble', 'chest', 'passing']) sfx(cueIn(7, w) - .2, 'pop', .35, 540);
-sfx(B[11], 'whoosh', .3); sfx(B[11] + .05, 'car', .35, 1.2); sfxDial(cueIn(7, 'call') - .5, '999');
+sfx(B[11], 'whoosh', .3); sfx(B[11] + .05, 'car', .35, 1.2); sfxDial(cueIn(7, 'call') - .5, '911');
 sfx(B[12], 'whoosh', .3); sfx(TEND + STING, 'zap', .3); sfx(TEND + STING + .05, 'gasp', .4);
 window.MUSIC = [[0, 'steel'], [fz, 'none'], [B[2], 'steel']];
 window.AMB = [['sea', 0, B[11], .35], ['traffic', B[11], B[12], .3], ['sea', B[12], TEND, .35]];

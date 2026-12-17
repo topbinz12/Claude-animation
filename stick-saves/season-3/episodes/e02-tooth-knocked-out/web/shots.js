@@ -1,5 +1,5 @@
 // S3E2 Tooth knocked out. Dad at a floodlit, frosty 5-a-side cage at night. White floodlight + icy blue turf. Loop: last shot = frame 1.
-window.SOURCE = 'NHS · AHA';
+window.SOURCE = 'Mayo Clinic · NHS';
 window.HOOK = { l1: "Dad's tooth is OUT.", l2: 'Can you save it?', col: '#e8352e', word: 'TOOTH\nOUT!', emoji: '🦷', wx: 800, wy: 760, wr: 200, wrot: .1 };
 const FY = 1000, TEND = window.TOTAL;
 const B = [0, cueIn(0, 'pick') - .1, LINE(1) - .1, LINE(2) - .1, cueIn(2, 'he') - .1, LINE(3) - .12, LINE(4) - .12, cueIn(4, 'no') - .1, LINE(5) - .1, LINE(6) - .12, TEND];
@@ -95,8 +95,8 @@ window.SHOTS = [
   } },
   // no dentist? call 111
   { start: B[7], end: B[8], tr: 'cut', draw(ctx, lt, t) {
-    backdrop(ctx, c => drawDentist(c, cam0(t), t, { floor: 1240 }), .35, 10); tint(ctx, '#9ac4ff', .3);
-    phone3(ctx, lt, t, '111', { y: 1000 }); plate(ctx, 'No dentist?', lt - .05, { col: '#dff0ff' });
+    drawDentist(ctx, camAt(t, 560, 1000, .95, 1.5), t, { floor: 1240, day: 1, l1: 'ER', l2: 'HOSPITAL', icon: (c, x, y) => { rrect(c, x - 55, y - 55, 110, 110, 18); fillStroke(c, '#1f5fc4', 6); text(c, 'H', x, y + 4, 86, '#ffffff'); } });
+    plate(ctx, 'No dentist?', lt - .05, { y: 520, col: '#dff0ff', out: cueIn(4, 'go') - B[7] }); plate(ctx, 'Go to the ER', t - cueIn(4, 'go') + .1, { y: 520, col: '#ffe3e3' });
   } },
   // adult teeth only, never a baby tooth
   { start: B[8], end: B[9], tr: 'cut', draw(ctx, lt, t) {
@@ -117,7 +117,7 @@ sfx(B[3], 'whip', .5); sfx(cueIn(2, 'push') + .7, 'click', .8); sfx(cueIn(2, 'pu
 sfx(B[4] + .05, 'rustle', .35, .5); sfx(B[4] + .2, 'pop', .3, 600);
 sfx(B[5] + .1, 'pop', .4, 520); [0, .5, 1].forEach(d => sfx(B[5] + .1 + d, 'tick', .4)); sfx(cueIn(3, 'milk') - .1, 'ok', .5); sfx(cueIn(3, 'not'), 'x', .3);
 sfx(B[6], 'whip', .5); sfx(B[6] + .1, 'steps', .45, 6); sfx(cueIn(4, 'soon') - .1, 'tick', .4);
-sfxDial(B[7], '111');
+sfx(cueIn(4, 'go'), 'pop', .4, 520);
 sfx(cueIn(5, 'adult') - .2, 'pop', .4, 600); sfx(cueIn(5, 'teeth'), 'ok', .4); sfx(cueIn(5, 'never') - .1, 'pop', .4, 520); sfx(cueIn(5, 'back'), 'x', .45);
 sfx(B[9] - .1, 'whoosh', .4);
 window.MUSIC = [[0, 'pluck']];

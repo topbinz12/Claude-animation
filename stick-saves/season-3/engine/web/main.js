@@ -26,13 +26,13 @@ const CHUNKS = (() => {
 })();
 // caption style: all lowercase, no punctuation (hyphens become spaces; letters, digits and % stay)
 const capText = s => s.toLowerCase().replace(/[-\u2013\u2014]/g, ' ').replace(/[^\p{L}\p{N}%& ]/gu, '').replace(/\s+/g, ' ').trim()
-  .replace(/\b(a&e|gp|co)\b/g, m => m.toUpperCase());   // S3: keep A&E, GP, CO in capitals
+  .replace(/\b(a&e|gp|co|er|no+)\b/g, m => m.toUpperCase());   // S3: keep ER, CO in capitals
 function drawCaption(ctx, t) {
   const c = CHUNKS.find(c => t >= c.s && t < c.e); if (!c) return;
   const k = clamp((t - c.s) / .1); const sc = .82 + .18 * backOut(k);
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.translate(540, 1345); ctx.scale(sc, sc);
   ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 5;
-  const col = /\d|A&E/.test(capText(c.text)) ? '#ffd23a' : '#fff';   // S3: numbers in yellow
+  const col = /\d|A&E|\bER\b/.test(capText(c.text)) ? '#ffd23a' : '#fff';   // S3: numbers in yellow
   text(ctx, capText(c.text), 0, 0, 70, col, '#111', 13, 'Poppins', 700);
   ctx.shadowColor = 'transparent'; text(ctx, capText(c.text), 0, 0, 70, col, '#111', 0, 'Poppins', 700);
   ctx.restore();
@@ -62,6 +62,7 @@ function renderFrame(f) {
   const prev = SHOTS[i - 1];
   if (prev && prev.tr === 'whip' && t < s.start + WT) { const p = 1 - easeOut((t - s.start) / WT); dx = p * 420; blur = p * 260; }
   renderShot(bctx, i, t);
+  const NO = window.NOOO; if (NO && tNew >= NO[0] && tNew < NO[0] + NO[1]) { bctx.save(); screamShot(bctx, tNew - NO[0], tNew, { who: YOU, bg: c => { c.save(); frame1(c, NO[0]); c.restore(); } }); bctx.restore(); }
   blit(buf, dx, blur);
   // grade: vignette + grain
   out.save(); out.setTransform(1, 0, 0, 1, 0, 0);

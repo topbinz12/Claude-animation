@@ -445,7 +445,7 @@ function pillBox(ctx, x, y, s, lab, col = '#2f7fe0', rot = 0) {
 function consumerUnit(ctx, x, y, s, o = {}) {
   ctx.save(); ctx.translate(x, y); const u = s / 400; ctx.scale(u, u);
   rrect(ctx, -200, -150, 400, 300, 24); fillStroke(ctx, '#f4f4ef', 9);
-  text(ctx, 'MAIN SWITCH', -112, -108, 26, INK);
+  text(ctx, 'BREAKER BOX', -112, -108, 26, INK);
   rrect(ctx, -180, -78, 360, 156, 14); fillStroke(ctx, '#d9dce3', 6);
   rrect(ctx, -168, -66, 112, 132, 12); fillStroke(ctx, '#e8352e', 6);   // big red main switch
   const k = clamp(o.off || 0), ly = lerp(-26, 26, k);
