@@ -1,0 +1,25 @@
+{
+  "title": "S3E12 fell through the frozen pond",
+  "vo_at": 1.0,
+  "gap": 0.45,
+  "tail": 0.15,
+  "lines": [
+    "Dad's through the ice. / Most people run out to him. / Don't.",
+    "Call 999.",
+    "Reach, / or throw. / Don't go.",
+    "Reach with a branch, / a scarf, / anything long.",
+    "Or throw him something, / like a water jug on a rope.",
+    "Once he's out: / get him inside, / wet clothes off, / wrap him up.",
+    "A warm drink, / but no alcohol.",
+    "No hot bath, / and don't rub his arms or legs.",
+    "Keep talking to him, / until help arrives.",
+    {
+      "text": "Because when Dad's through the ice…",
+      "pre": 0.15
+    }
+  ],
+  "sound": {
+    "key": 9,
+    "bpm": 92
+  }
+}

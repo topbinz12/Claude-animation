@@ -883,3 +883,66 @@ function months3(ctx, x, y, s, lt) {
     rrect(ctx, -s * .3, -s * .36, s * .6, s * .72, s * .06); fillStroke(ctx, '#ffffff', s * .025); rrect(ctx, -s * .3, -s * .36, s * .6, s * .18, s * .06); fillStroke(ctx, '#e8352e', s * .025);
     text(ctx, 'MONTH', 0, -s * .27, s * .085, '#ffffff'); text(ctx, String(i + 1), 0, s * .1, s * .3, INK); ctx.restore(); }
 }
+// ---- S3E12 frozen pond ----
+// snowy park with a frozen pond. o: hx, hy (hole), hole (false = no hole), crack 0..1, snow
+function drawPond(ctx, cam, t, o = {}) {
+  const py = o.pondY || 1150, hx = o.hx == null ? 560 : o.hx, hy = o.hy == null ? py - 30 : o.hy;
+  applyCam(ctx, cam, .3);
+  const g = ctx.createLinearGradient(0, -600, 0, 640); g.addColorStop(0, '#8fb2da'); g.addColorStop(1, '#e8eff7'); ctx.fillStyle = g; ctx.fillRect(-2000, -2600, 5000, 3400);
+  applyCam(ctx, cam, .55);
+  ellipse(ctx, 200, 700, 1500, 170); ctx.fillStyle = '#e4ecf5'; ctx.fill();
+  for (let i = 0; i < 12; i++) bareTree(ctx, -1200 + i * 300 + (i % 2) * 70, 660, 260 + (i % 3) * 60, i + 21, '#8a8199');
+  applyCam(ctx, cam, 1);
+  ctx.fillStyle = '#f5f8fc'; ctx.fillRect(-2000, 640, 5000, 3000);
+  for (let i = 0; i < 6; i++) { const R = rng(i + 90); ellipse(ctx, -600 + i * 420 + R() * 100, 700 + R() * 60, 260, 40); ctx.fillStyle = 'rgba(160,190,220,.18)'; ctx.fill(); }
+  line(ctx, 90, 760, 90, 420, 14); line(ctx, 90, 760, 90, 420, 7, '#3f4a5e'); rrect(ctx, 60, 380, 60, 60, 12); fillStroke(ctx, '#fff3c9', 6);   // park lamp
+  rrect(ctx, 880, 690, 260, 26, 8); fillStroke(ctx, '#a0663c', 6); rrect(ctx, 880, 640, 260, 22, 8); fillStroke(ctx, '#a0663c', 6); line(ctx, 900, 716, 900, 760, 10); line(ctx, 1120, 716, 1120, 760, 10);   // bench
+  ellipse(ctx, 560, py, 1250, 330); const ig = ctx.createLinearGradient(0, py - 330, 0, py + 330); ig.addColorStop(0, '#c6e2f3'); ig.addColorStop(1, '#e6f4fb'); ctx.fillStyle = ig; ctx.fill(); ctx.lineWidth = 12; ctx.strokeStyle = '#9cc3dd'; ctx.stroke();
+  ctx.save(); ellipse(ctx, 560, py, 1250, 330); ctx.clip(); for (let i = 0; i < 9; i++) { const R = rng(i + 30), x0 = -500 + R() * 2000, y0 = py - 250 + R() * 500; line(ctx, x0, y0, x0 + 160 + R() * 160, y0 - 18, 5, 'rgba(255,255,255,.7)'); } ctx.restore();
+  for (let i = 0; i < 7; i++) { const x = 1500 + i * 26, h = 120 + (i % 3) * 40, sw = Math.sin(t + i) * 6; line(ctx, x, py - 120, x + sw, py - 120 - h, 6, '#8a7a4a'); ellipse(ctx, x + sw, py - 120 - h, 9, 22); ctx.fillStyle = '#7a4f2a'; ctx.fill(); }
+  const ck = o.crack == null ? 1 : o.crack;
+  if (ck > 0) { ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; for (let i = 0; i < 9; i++) { const R = rng(i + 7), a0 = i / 9 * TAU + R() * .4; let x = hx + Math.cos(a0) * 150, y = hy + Math.sin(a0) * 45; ctx.beginPath(); ctx.moveTo(x, y); const len = (160 + R() * 260) * ck; for (let j = 0; j < 5; j++) { const a = a0 + (R() - .5) * .9; x += Math.cos(a) * len / 5; y += Math.sin(a) * len / 5 * .32; ctx.lineTo(x, y); } ctx.lineWidth = 5; ctx.strokeStyle = '#6f9cc0'; ctx.stroke(); } ctx.restore(); }
+  if (o.hole !== false) { ellipse(ctx, hx, hy, 190, 56); ctx.fillStyle = '#1f4a74'; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = '#5f8fb8'; ctx.stroke(); }
+}
+// front lip of the ice hole, drawn over whoever is in it; wy = water line
+function holeFront(ctx, hx, hy, wy, t) {
+  for (let i = 0; i < 3; i++) { const k = ((t * .5 + i / 3) % 1 + 1) % 1; ctx.beginPath(); ctx.ellipse(hx, wy, 70 + k * 100, 10 + k * 14, 0, .15, Math.PI - .15); ctx.lineWidth = 4; ctx.strokeStyle = `rgba(190,225,255,${.7 * (1 - k)})`; ctx.stroke(); }
+  ctx.beginPath(); ctx.ellipse(hx, hy, 190, 56, 0, .5, Math.PI - .5); ctx.lineWidth = 26; ctx.strokeStyle = '#e6f4fb'; ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(hx, hy + 13, 203, 63, 0, .5, Math.PI - .5); ctx.lineWidth = 5; ctx.strokeStyle = '#8fb9d8'; ctx.stroke();
+  for (const [dx, dy, r] of [[-120, 74, 24], [110, 78, 20], [10, 92, 16]]) { path(ctx, [[hx + dx - r, hy + dy], [hx + dx - r * .3, hy + dy - r * .7], [hx + dx + r, hy + dy - r * .2], [hx + dx + r * .6, hy + dy + r * .5]]); fillStroke(ctx, '#eef8fd', 4, '#8fb9d8'); }
+}
+// snowy near shore (side view) covering everything right of x0; gy = its top
+function shore3(ctx, x0, gy) { ctx.beginPath(); ctx.moveTo(x0 - 420, gy + 900); ctx.bezierCurveTo(x0 - 260, gy + 300, x0 - 120, gy + 10, x0 + 120, gy - 8); ctx.lineTo(x0 + 4000, gy - 10); ctx.lineTo(x0 + 4000, gy + 900); ctx.closePath(); ctx.fillStyle = '#f5f8fc'; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x0 - 250, gy + 260); ctx.quadraticCurveTo(x0 - 110, gy + 5, x0 + 120, gy - 8); ctx.lineTo(x0 + 4000, gy - 10); ctx.lineWidth = 7; ctx.strokeStyle = '#b9cde0'; ctx.stroke(); for (let i = 0; i < 5; i++) { ellipse(ctx, x0 + 200 + i * 300, gy + 80 + (i % 2) * 50, 120, 18); ctx.fillStyle = 'rgba(160,190,220,.2)'; ctx.fill(); } }
+function ball3(ctx, x, y, r, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); circle(ctx, 0, 0, r); fillStroke(ctx, '#ffffff', r * .1);
+  const pent = (cx, cy, rr) => { ctx.beginPath(); for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * TAU / 5; ctx.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } ctx.closePath(); ctx.fillStyle = INK; ctx.fill(); };
+  ctx.save(); circle(ctx, 0, 0, r); ctx.clip(); pent(0, 0, r * .3); for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * TAU / 5 + TAU / 10; pent(Math.cos(a) * r * .95, Math.sin(a) * r * .95, r * .3); } ctx.restore();
+  circle(ctx, 0, 0, r); ctx.lineWidth = r * .1; ctx.strokeStyle = INK; ctx.stroke(); ctx.restore();
+}
+// empty plastic water jug (s = height, centred)
+function jug3(ctx, x, y, s, rot = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+  ctx.beginPath(); ctx.moveTo(s * .08, -s * .36); ctx.quadraticCurveTo(s * .46, -s * .42, s * .34, -s * .02); ctx.lineWidth = s * .08; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = s * .045; ctx.strokeStyle = '#d6ecff'; ctx.stroke();
+  rrect(ctx, -s * .3, -s * .38, s * .6, s * .84, s * .14); fillStroke(ctx, '#d6ecff', s * .04);
+  rrect(ctx, -s * .12, -s * .56, s * .24, s * .2, s * .05); fillStroke(ctx, '#2f7fe0', s * .04);
+  rrect(ctx, -s * .2, -s * .26, s * .08, s * .56, s * .04); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fill();
+  ctx.restore();
+}
+function rope3(ctx, x0, y0, x1, y1, sag = 80) { const mx = (x0 + x1) / 2, my = Math.max(y0, y1) + sag; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mx, my, x1, y1); ctx.lineWidth = 12; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.stroke(); ctx.lineWidth = 6; ctx.strokeStyle = '#e0b25a'; ctx.stroke(); }
+function branch3(ctx, x0, y0, x1, y1) {
+  line(ctx, x0, y0, x1, y1, 28); line(ctx, x0, y0, x1, y1, 17, '#8a5a3a');
+  for (const k of [.35, .62]) { const x = lerp(x0, x1, k), y = lerp(y0, y1, k); line(ctx, x, y, x + 40, y - 60, 14); line(ctx, x, y, x + 40, y - 60, 7, '#8a5a3a'); }
+}
+// tartan blanket wrapped round someone sitting: x = centre, top = shoulder line, w, h
+function blanket3(ctx, x, top, w, h, col = '#c8443c') {
+  ctx.save(); rrect(ctx, x - w / 2, top, w, h, w * .28); ctx.fillStyle = col; ctx.fill(); ctx.clip();
+  for (let i = -3; i < 6; i++) { ctx.fillStyle = 'rgba(255,230,160,.35)'; ctx.fillRect(x - w / 2 + i * w * .22, top, w * .06, h); ctx.fillStyle = 'rgba(40,20,30,.18)'; ctx.fillRect(x - w / 2, top + i * h * .18, w, h * .05); }
+  ctx.restore(); rrect(ctx, x - w / 2, top, w, h, w * .28); ctx.lineWidth = 7; ctx.strokeStyle = INK; ctx.stroke(); line(ctx, x + w * .12, top + h * .1, x + w * .02, top + h * .9, 5, 'rgba(0,0,0,.3)');
+}
+// arm being rubbed (tile icon)
+function rubIcon(ctx, s, t) {
+  rrect(ctx, -s * .38, -s * .08, s * .76, s * .2, s * .1); fillStroke(ctx, '#ffe0b8', 6);
+  const hx = Math.sin(t * 9) * s * .12; ellipse(ctx, hx, -s * .1, s * .14, s * .11); fillStroke(ctx, '#ffe0b8', 6);
+  for (const sd of [-1, 1]) { ctx.beginPath(); ctx.arc(hx, -s * .1, s * .22, sd < 0 ? Math.PI * .8 : -.25, sd < 0 ? Math.PI * 1.15 : .15); ctx.lineWidth = 6; ctx.strokeStyle = INK; ctx.lineCap = 'round'; ctx.stroke(); }
+}
