@@ -3,3 +3,16 @@
 {"id": "15012a28-4912-57da-b9b3-739f0736f0db:2026-12-15T00:16:52Z:grilling:claude", "ts": "2026-12-15T00:16:52Z", "skill": "grilling", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "hook"}
 {"id": "15012a28-4912-57da-b9b3-739f0736f0db:2026-12-15T00:30:31Z:apple-design:apple-design:claude", "ts": "2026-12-15T00:30:31Z", "skill": "apple-design:apple-design", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "hook"}
 {"id": "15012a28-4912-57da-b9b3-739f0736f0db:2026-12-16T04:22:30Z:caveman:caveman:claude", "ts": "2026-12-16T04:22:30Z", "skill": "caveman:caveman", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "hook"}
+{"id": "15012a28-4912-57da-b9b3-739f0736f0db:2026-12-17T18:57:34Z:skill-ranker:skill-ranker:claude", "ts": "2026-12-17T18:57:34Z", "skill": "skill-ranker:skill-ranker", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "hook"}
+{"id": "toolu_01EX1uCvgKiTNvKHvAri1Ezp", "ts": "2026-12-13T03:21:01Z", "skill": "caveman:caveman", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "transcript"}
+{"id": "toolu_01SZdZ9ZgUyxQV5Hr246vPgL", "ts": "2026-12-13T03:34:09Z", "skill": "claude-api", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "transcript"}
+{"id": "toolu_01UPaZFKS46xe6xoBEVGcrnB", "ts": "2026-12-13T04:20:58Z", "skill": "claude-api", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "transcript"}
+{"id": "toolu_01GK6HqMPgot8g2unvZeSoGq", "ts": "2026-12-13T04:41:05Z", "skill": "founder:competitor-matrix", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "transcript"}
+{"id": "toolu_01UPh2X3z2Z3rS7nZCgTMwge", "ts": "2026-12-14T06:13:39Z", "skill": "youtube-transcript:youtube-transcript", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "transcript"}
+{"id": "toolu_018hYffw9cWWoc516yqkGAMy", "ts": "2026-12-14T20:13:55Z", "skill": "claude-api", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "transcript"}
+{"id": "toolu_01VfBVvqhQc9htX15MJa5jyo", "ts": "2026-12-15T00:16:52Z", "skill": "grilling", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "transcript"}
+{"id": "toolu_019jbUMXZ3YynpjJxFqxseYY", "ts": "2026-12-15T00:30:31Z", "skill": "apple-design:apple-design", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "transcript"}
+{"id": "toolu_01JMHDdtB61fxJecn7JvHFuA", "ts": "2026-12-16T04:22:30Z", "skill": "caveman:caveman", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "transcript"}
+{"id": "toolu_0143gWYd6QCVNpUVRd5526Xn", "ts": "2026-12-17T18:57:34Z", "skill": "skill-ranker:skill-ranker", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "transcript"}
+{"id": "15012a28-4912-57da-b9b3-739f0736f0db:2026-12-17T19:13:27Z:huashu-design:claude", "ts": "2026-12-17T19:13:27Z", "skill": "huashu-design", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "hook"}
+{"id": "15012a28-4912-57da-b9b3-739f0736f0db:2026-12-17T19:16:37Z:research:claude", "ts": "2026-12-17T19:16:37Z", "skill": "research", "how": "claude", "session": "15012a28-4912-57da-b9b3-739f0736f0db", "source": "hook"}
