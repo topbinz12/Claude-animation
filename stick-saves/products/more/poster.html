@@ -23,13 +23,13 @@ function card(id) {
   return `<div class="card" style="--c:${c.col};--t:${tintOf(c.col)}"><div class="hd"><div class="n">${N0}</div><h2>${c.title}</h2></div>
     <div class="bd"><canvas data-icon="${id}" width="448" height="336"></canvas><ol>${li}</ol></div><div class="src">Source: ${c.src}</div></div>`;
 }
-const footBar = (p, n) => `<div class="foot"><span>⚠ Not medical training. Take a certified first-aid course. · Emergency: <b>911</b> US · <b>999</b> UK · <b>112</b> EU</span><span>Stick Saves · youtube.com/@StickSaves · ${p}/${n}</span></div>`;
+const footBar = (p, n) => `<div class="foot"><span>⚠ Not medical training. Take a certified first-aid course. · Emergency: <b>911</b> · Poison Control: <b>1-800-222-1222</b></span><span>Stick Saves · youtube.com/@StickSaves · ${p}/${n}</span></div>`;
 const topBar = sec => `<div class="top"><div class="logo"><div class="cross"></div>STICK SAVES</div><div class="sec">${sec}</div></div>`;
 const hero = (t, p, cls = '') => `<div class="hero ${cls}"><canvas class="mascot" width="600" height="448"></canvas><div><h1>${t}</h1><p>${p}</p></div></div>`;
-const callbar = `<div class="callbar"><div class="num"><b>911</b><span>US</span></div><div class="num"><b>999</b><span>UK</span></div><div class="num"><b>112</b><span>EU</span></div>
+const callbar = `<div class="callbar"><div class="num"><b>911</b><span>Emergency</span></div><div class="num" style="flex:1.6"><b style="font-size:20px;line-height:26px">1-800-222-1222</b><span>Poison Control</span></div>
   <div class="rules"><b>1. Stay safe. 2. Call. 3. Do the steps.</b>Put the phone on speaker and follow the call handler. They can talk you through it.</div></div>`;
 const F = (a, cls = '') => `<div class="field ${cls}"><span>${a}</span><i></i></div>`;
-const disc = `<div class="disc">This sheet is a reminder, not training or medical advice. In an emergency, call your local emergency number and follow the call handler. Take a certified first-aid course to learn it properly. Version 1, checked December 2026. Guidance can change, so check your local health service's website.</div>`;
+const disc = `<div class="disc">This sheet is a reminder, not training or medical advice. In an emergency, call 911 and follow the call handler. Take a certified first-aid course to learn it properly. Version 2 (US), checked December 2026. Guidance can change, so check the American Red Cross or AHA website.</div>`;
 const srcbox = k => `<div class="srcbox"><p><b>Sources</b> (each card names its own):</p>${SOURCES2[k].map(s => `<p>${s}</p>`).join('')}</div>`;
 const grid = (ids, cls) => `<div class="grid ${cls}">${ids.map(card).join('')}</div>`;
 
@@ -42,15 +42,15 @@ const PRODUCTS = {
   },
   home() {
     const N = 2;
-    return `<div class="page">${topBar('HOME HAZARDS')}${hero('Home Hazards<br>Cheat Sheet', 'Gas, electricity, batteries, and the scares that happen at home. What to do in the first minutes, in plain words. Print it and stick it by the boiler or on the fridge.')}${callbar}${grid(['co', 'shock', 'battery', 'panic'], 'r2 big')}${footBar(1, N)}</div>`
+    return `<div class="page">${topBar('HOME HAZARDS')}${hero('Home Hazards<br>Cheat Sheet', 'Gas, electricity, batteries, and the scares that happen at home. What to do in the first minutes, in plain words. Print it and stick it by the furnace or on the fridge.')}${callbar}${grid(['co', 'shock', 'battery', 'panic'], 'r2 big')}${footBar(1, N)}</div>`
       + `<div class="page">${topBar('MORE AT HOME')}<div class="grid big" style="flex:none;height:3.7in">${['tooth', 'poison'].map(card).join('')}</div>
-        <div class="info" style="flex:1"><h3>Our home info</h3><div class="sub">Fill this in now, while it's calm.</div>${F('Our address')}<div class="two">${F('Mains electric switch is')}${F('Gas shut-off valve is')}${F('Gas emergency line')}${F('Power cut / electric emergency')}${F('CO alarms are in')}${F('Alarm last tested')}${F('Poison help line')}${F('Non-emergency (UK: 111)')}${F('Contact 1')}${F('Phone')}${F('Contact 2')}${F('Phone')}${F('First-aid kit is kept')}${F('Nearest AED (defibrillator)')}</div>${F('Medical conditions / allergies in our home')}</div>
+        <div class="info" style="flex:1"><h3>Our home info</h3><div class="sub">Fill this in now, while it's calm.</div>${F('Our address')}<div class="two">${F('Breaker box is')}${F('Gas shut-off valve is')}${F('Gas emergency line')}${F('Power outage line')}${F('CO detectors are in')}${F('Detectors last tested')}${F('Poison Control: 1-800-222-1222')}${F('Urgent care / nurse line')}${F('Contact 1')}${F('Phone')}${F('Contact 2')}${F('Phone')}${F('First-aid kit is kept')}${F('Nearest AED (defibrillator)')}</div>${F('Medical conditions / allergies in our home')}</div>
         <div class="check"><h3>5-minute home safety check</h3><ul>
-          <li>A <b>CO alarm</b> in every room with a gas, oil, coal or wood appliance. Test it.</li>
+          <li>A <b>CO detector</b> in every room with a gas, oil, coal or wood appliance. Test it.</li>
           <li>Button batteries and spare remotes <b>out of reach</b>, away from pills.</li>
           <li>Laundry pods and cleaners <b>up high, ideally locked</b>.</li>
-          <li>Everyone knows where the <b>mains switch</b> is.</li>
-          <li>Everyone knows the emergency number: <b>911 / 999 / 112</b>.</li>
+          <li>Everyone knows where the <b>breaker box</b> is.</li>
+          <li>Everyone knows the emergency number: <b>911</b>.</li>
           <li>This sheet is <b>on the fridge</b>, and everyone knows it's there.</li></ul></div>
         ${srcbox('home')}${disc}${footBar(2, N)}</div>`;
   },
@@ -59,11 +59,11 @@ const PRODUCTS = {
     return `<div class="page">${topBar('FOR THE BABYSITTER')}${hero('Babysitter<br>Emergency Sheet', 'Everything a babysitter, nanny or grandparent needs if something goes wrong. Parents: fill in this page. Sitters: page 2 says what to do.')}${callbar}
       <div class="info" style="flex:none"><h3>Where you are</h3><div class="sub">Fill this in before you go out. In an emergency, read the address to the call handler.</div>
         ${F('Our address')}${F('Nearest cross street / landmark')}
-        <div class="two">${F('Parent 1')}${F('Phone')}${F('Parent 2')}${F('Phone')}${F('Backup adult / neighbour')}${F('Phone')}</div>
+        <div class="two">${F('Parent 1')}${F('Phone')}${F('Parent 2')}${F('Phone')}${F('Backup adult / neighbor')}${F('Phone')}</div>
         <h3 style="margin-top:14px">The children</h3>
         <div class="kid">${F('Name')}${F('Age')}${F('Allergies')}${F('Medicines + when')}${F('Name')}${F('Age')}${F('Allergies')}${F('Medicines + when')}</div>
         ${F('Medical conditions (asthma, epilepsy, diabetes...)')}${F('Inhaler / auto-injector / medicines are kept')}
-        <div class="two">${F('Doctor')}${F('Phone')}${F('Poison help line')}${F('Non-emergency (UK: 111)')}${F('First-aid kit is kept')}${F('Bedtime')}</div>
+        <div class="two">${F('Doctor')}${F('Phone')}${F('Poison Control: 1-800-222-1222')}${F('Urgent care / nurse line')}${F('First-aid kit is kept')}${F('Bedtime')}</div>
         ${F('House rules / notes')}${F('')}</div>
         <div class="check"><h3>Before the parents leave</h3><ul>
           <li>Sitter knows the <b>address</b> by heart, or where this sheet is.</li>
